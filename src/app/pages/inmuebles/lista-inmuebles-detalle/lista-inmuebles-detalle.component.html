@@ -1,0 +1,240 @@
+<div class="inm-detalle" *ngIf="row">
+  <nav class="inm-detalle__tabs" aria-label="Secciones del inmueble">
+    <button type="button" class="inm-detalle__tab" [class.inm-detalle__tab--active]="detalleTab === 0"
+      [class.inm-detalle__tab--loading]="tabEstaCargando(0)" [disabled]="cargandoTabPanel"
+      (click)="cambiarTab(0)">
+      <span class="inm-detalle__tab-label">Zonas ({{ zonas.length }}) · Locales ({{ totalLocales() }})</span>
+      <span class="inm-detalle__tab-spinner" *ngIf="tabEstaCargando(0)" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="inm-detalle__tab" [class.inm-detalle__tab--active]="detalleTab === 1"
+      [class.inm-detalle__tab--loading]="tabEstaCargando(1)" [disabled]="cargandoTabPanel"
+      (click)="cambiarTab(1)">
+      <span class="inm-detalle__tab-label">Servicios ({{ servicios.length }})</span>
+      <span class="inm-detalle__tab-spinner" *ngIf="tabEstaCargando(1)" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="inm-detalle__tab" [class.inm-detalle__tab--active]="detalleTab === 2"
+      [class.inm-detalle__tab--loading]="tabEstaCargando(2)" [disabled]="cargandoTabPanel"
+      (click)="cambiarTab(2)">
+      <span class="inm-detalle__tab-label">Documentos ({{ archivos.length }})</span>
+      <span class="inm-detalle__tab-spinner" *ngIf="tabEstaCargando(2)" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <div class="inm-detalle__panel-stage">
+    <div class="inm-detalle__panel-loader" *ngIf="mostrarCargaPanel" role="status" aria-live="polite">
+      <span class="inm-detalle__panel-loader-ring" aria-hidden="true"></span>
+      <span class="inm-detalle__panel-loader-text">{{ mensajeCargaPanel }}</span>
+    </div>
+
+  <div class="inm-detalle__panel inm-detalle__panel--zonas" *ngIf="detalleTab === 0 && !mostrarCargaPanel">
+    <div class="inm-zonas-resumen" *ngIf="zonas.length">
+      <span class="inm-chip inm-chip--muted">
+        <i class="fa fa-object-group"></i> Superficie total: {{ superficieTotalZonas() | number:'1.0-2' }} m²
+      </span>
+      <span class="inm-chip inm-chip--muted">
+        <i class="fa fa-square-o"></i> Disponible: {{ superficieDisponibleTotal() | number:'1.0-2' }} m²
+      </span>
+      <span class="inm-chip inm-chip--muted">
+        <i class="fa fa-store"></i> {{ totalLocales() }}
+        {{ totalLocales() === 1 ? 'Local' : 'Locales' }}
+      </span>
+    </div>
+
+    <div class="inm-zonas-toolbar" *ngIf="zonas.length && totalLocales()">
+      <label class="inm-zonas-toolbar__label" for="inm-filtro-local">Buscar local</label>
+      <input id="inm-filtro-local" type="search" class="inm-zonas-toolbar__input" [(ngModel)]="filtroLocal"
+        placeholder="Local, estatus, renta, mantenimiento o giro…" autocomplete="off" />
+      <span class="inm-zonas-toolbar__hint" *ngIf="filtroLocal.trim()">
+        {{ totalLocalesVisibles() }} de {{ totalLocales() }} visibles
+      </span>
+    </div>
+
+    <div class="inm-zonas-scroll" *ngIf="zonas.length; else sinZonas">
+      <div class="inm-zonas-accordion">
+      <details class="inm-zona-panel" *ngFor="let z of zonasOrdenadas"
+        [hidden]="filtroLocal.trim() && !zonaTieneLocalesVisibles(z)"
+        [attr.open]="zonasOrdenadas.length <= 6 ? true : null">
+        <summary class="inm-zona-panel__summary">
+          <span class="inm-zona-panel__title">
+            <span class="inm-zona-panel__num">Zona {{ z.numeroZona ?? '—' }}</span>
+            <span class="inm-chip inm-chip--muted">{{ z.zonaPrincipal || 'Sin nombre' }}</span>
+          </span>
+          <span class="inm-zona-panel__stats">
+            <span class="inm-zona-panel__stat">
+              <span class="inm-zona-panel__stat-label">Superficie</span>
+              <span class="inm-zona-panel__stat-value">{{ z.superficieZonaM2 ?? '—' }} m²</span>
+            </span>
+            <span class="inm-zona-panel__stat">
+              <span class="inm-zona-panel__stat-label">Disponible</span>
+              <span class="inm-zona-panel__stat-value">{{ z.superficieDisponibleM2 ?? '—' }} m²</span>
+            </span>
+            <span class="inm-zona-panel__stat">
+              <span class="inm-zona-panel__stat-label">Locales</span>
+              <span class="inm-zona-panel__stat-value">{{ localesDeZona(z).length }}</span>
+            </span>
+          </span>
+        </summary>
+
+        <div class="inm-zona-panel__body" *ngIf="localesZona(z).length; else sinLocalesZona">
+          <div class="inm-locales-table-wrap">
+            <table class="inm-locales-table">
+              <thead>
+                <tr>
+                  <th scope="col">Local</th>
+                  <th scope="col">Fachada</th>
+                  <th scope="col">Estatus</th>
+                  <th scope="col">Renta</th>
+                  <th scope="col">Mantenimiento</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Giro</th>
+                  <th scope="col" class="inm-locales-table__acciones">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let loc of localesZona(z)">
+                  <td class="inm-locales-table__nombre" [attr.data-label]="'Local'">
+                    {{ loc.nombre || 'Sin nombre' }}
+                  </td>
+                  <td class="inm-locales-table__fachada" [attr.data-label]="'Fachada'">
+                    <button
+                      *ngIf="urlFachadaLocal(loc) && !fotoLocalRota(loc); else sinFachadaLocal"
+                      type="button"
+                      class="inm-local-fachada-btn"
+                      (click)="abrirDocumento(urlFachadaLocal(loc), loc.nombre || 'Fachada')"
+                      [title]="'Ver fachada — ' + (loc.nombre || 'Local')"
+                    >
+                      <img
+                        [src]="urlFachadaLocal(loc)"
+                        [alt]="'Fachada — ' + (loc.nombre || 'Local')"
+                        loading="lazy"
+                        (error)="onErrorFotoLocal(loc)"
+                      />
+                    </button>
+                    <ng-template #sinFachadaLocal>
+                      <span class="inm-local-fachada-ph" aria-hidden="true">
+                        <mat-icon>storefront</mat-icon>
+                      </span>
+                    </ng-template>
+                  </td>
+                  <td [attr.data-label]="'Estatus'">
+                    <span [ngClass]="claseChipEstatusLocal(loc.estatus)">
+                      {{ etiquetaEstatusLocal(loc.estatus) }}
+                    </span>
+                  </td>
+                  <td [attr.data-label]="'Renta'">
+                    {{ formatearMonedaRentaLocal(loc) }}
+                  </td>
+                  <td [attr.data-label]="'Mantenimiento'">
+                    {{ formatearMoneda(mantenimientoLocal(loc)) }}
+                  </td>
+                  <td [attr.data-label]="'Total'">
+                    {{ formatearMoneda(totalLocal(loc)) }}
+                  </td>
+                  <td [attr.data-label]="'Giro'">{{ loc.giro || '—' }}</td>
+                  <td class="inm-locales-table__acciones" [attr.data-label]="'Acción'">
+                    <button type="button" class="inm-local-estatus-btn"
+                      (click)="cambiarEstatusLocal(loc, $event)"
+                      [disabled]="estaGuardandoEstatusLocal(loc)">
+                      <i class="fa fa-exchange" aria-hidden="true"></i>
+                      {{ estaGuardandoEstatusLocal(loc) ? 'Guardando…' : 'Cambiar Estatus' }}
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <ng-template #sinLocalesZona>
+          <p class="inm-empty inm-empty--inline">Sin locales en esta zona.</p>
+        </ng-template>
+      </details>
+
+      <p class="inm-empty" *ngIf="filtroLocal.trim() && !totalLocalesVisibles()">
+        Ningún local coincide con «{{ filtroLocal.trim() }}».
+      </p>
+      </div>
+    </div>
+    <ng-template #sinZonas>
+      <p class="inm-empty">Sin zonas registradas.</p>
+    </ng-template>
+  </div>
+
+  <div class="inm-detalle__panel" *ngIf="detalleTab === 1 && !mostrarCargaPanel">
+    <div class="inm-servicios-grid" *ngIf="servicios.length; else sinServicios">
+      <article class="inm-servicio-card" *ngFor="let s of servicios">
+        <div class="inm-servicio-card__head">
+          <div class="inm-servicio-card__icon"><i class="fa fa-tint"></i></div>
+          <h4 class="inm-servicio-card__title">{{ nombreServicio(s) }}</h4>
+        </div>
+        <div class="inm-servicio-card__meta">
+          <p *ngIf="s.numeroContrato">Contrato: {{ s.numeroContrato }}</p>
+          <p *ngIf="s.fechaPago">Fecha de pago: {{ formatearFecha(s.fechaPago) }}</p>
+          <p *ngIf="s.ultimoDiaPago">Último día: {{ formatearFecha(s.ultimoDiaPago) }}</p>
+        </div>
+        <ng-container *ngIf="s.urlComprobante">
+          <div class="inm-servicio-card__thumb" *ngIf="esImagenArchivo(s.urlComprobante)">
+            <img [src]="s.urlComprobante" alt="Comprobante de pago" loading="lazy" />
+          </div>
+          <div class="inm-servicio-card__thumb inm-servicio-card__thumb--pdf"
+            *ngIf="!esImagenArchivo(s.urlComprobante) && urlVistaPreviaComprobante(s.urlComprobante)">
+            <iframe [src]="urlVistaPreviaComprobante(s.urlComprobante)!" title="Comprobante de pago"
+              loading="lazy"></iframe>
+          </div>
+          <div class="inm-servicio-card__actions">
+            <button type="button" mat-flat-button class="bg-warn inm-doc-pill"
+              (click)="abrirDocumento(s.urlComprobante, 'Comprobante de pago')">
+              <i class="fa fa-eye"></i> Ver
+            </button>
+          </div>
+        </ng-container>
+      </article>
+    </div>
+    <ng-template #sinServicios>
+      <p class="inm-empty">Sin servicios registrados.</p>
+    </ng-template>
+  </div>
+
+  <div class="inm-detalle__panel" *ngIf="detalleTab === 2 && !mostrarCargaPanel">
+    <div class="inm-docs-grid" *ngIf="archivos.length; else sinDocs">
+      <article class="inm-doc-card" *ngFor="let a of archivos">
+        <div class="inm-doc-card__thumb" *ngIf="a.url && esImagenArchivo(a.url, a.nombre)">
+          <img [src]="a.url" [alt]="a.nombre" loading="lazy" />
+        </div>
+        <div class="inm-doc-card__thumb inm-doc-card__thumb--pdf"
+          *ngIf="a.url && esPdfArchivo(a.url, a.nombre) && urlVistaPreviaPdf(a.url)">
+          <iframe [src]="urlVistaPreviaPdf(a.url)!" [title]="a.nombre || 'Documento PDF'" loading="lazy"></iframe>
+        </div>
+        <div class="inm-doc-card__icon"
+          *ngIf="!a.url || (!esImagenArchivo(a.url, a.nombre) && !esPdfArchivo(a.url, a.nombre))">
+          <i class="fa" [ngClass]="iconoArchivo(a.url || '', a.nombre || '')"></i>
+        </div>
+        <div class="inm-doc-card__info">
+          <span class="inm-doc-card__name">{{ a.nombre || 'Documento' }}</span>
+        </div>
+        <div class="inm-doc-card__actions">
+          <button type="button" mat-flat-button class="bg-warn inm-doc-pill"
+            [title]="a.nombre || 'Documento'"
+            (click)="abrirDocumento(a.url, a.nombre || 'Documento')" [disabled]="!a.url">
+            <i class="fa fa-eye"></i> Ver
+          </button>
+          <button
+            type="button"
+            mat-flat-button
+            class="bg-success inm-doc-pill"
+            [title]="a.nombre || 'Documento'"
+            [disabled]="!a.url"
+            (click)="descargarDocumento(a.url, a.nombre || 'Documento', $event)"
+          >
+            <i class="fa fa-download"></i> Descarga
+          </button>
+        </div>
+      </article>
+    </div>
+    <ng-template #sinDocs>
+      <p class="inm-empty">Sin documentos adjuntos.</p>
+    </ng-template>
+  </div>
+  </div>
+</div>
+
+<app-documento-preview #docPreview eyebrow="Documento del inmueble"></app-documento-preview>

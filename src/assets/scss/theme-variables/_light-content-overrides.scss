@@ -1,0 +1,4171 @@
+/* =============================================================================
+ * Tema claro — contenido de la app
+ * Header, sidebar y footer permanecen oscuros (chrome fijo).
+ * Textos: fondo claro + texto oscuro (nunca blanco/gris claro sobre blanco).
+ * ============================================================================= */
+
+html.light-theme {
+  /* ---------- Tokens de superficie/texto para contenido ---------- */
+  --app-surface: #ffffff;
+  --app-surface-2: #f1f5f9;
+  --app-surface-3: #e2e8f0;
+  --app-text: #1e293b;
+  --app-text-muted: #475569;
+  --app-text-soft: #64748b;
+  --app-border: rgba(15, 23, 42, 0.12);
+  --app-border-strong: rgba(15, 23, 42, 0.2);
+  --app-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+  /* Cabeceras de sección: azul marca aún más claro */
+  --app-header-navy: linear-gradient(105deg, #2f5db8 0%, #3d6fd0 48%, #5b8aee 100%);
+
+  /* ---------- HEADER: mismo vino sólido que el footer ---------- */
+  .topbar {
+    background: #681330 !important;
+
+    .mat-mdc-icon-button {
+      color: #ffffff !important;
+    }
+
+    .mdc-button {
+      --mat-button-text-label-text-color: #ffffff !important;
+    }
+
+    .theme-toggle-btn,
+    .theme-toggle-btn i-tabler {
+      color: #ffffff !important;
+    }
+
+    /* Cápsulas de notificación: cristal blanco sobre vino (antes azul marino, desentonaba) */
+    .notify-cap__fill {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .notify-cap__btn:hover .notify-cap__fill {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .notify-cap__badge {
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+  }
+
+  /* ---------- SIDEBAR: zona de menú (gris) en blanco; el perfil vino no cambia ---------- */
+  .mat-drawer.sidebarNav {
+    background-color: #ffffff !important;
+    color: var(--app-text);
+    --mat-card-elevated-container-color: #ffffff;
+
+    .sidebar-list .mdc-list-group__subheader {
+      color: var(--app-text-soft);
+    }
+
+    .menu-list-item {
+      .hide-menu,
+      .mdc-list-item__primary-text,
+      .mdc-list-item__secondary-text,
+      .routeIcon,
+      i-tabler.routeIcon,
+      [matListItemIcon] {
+        color: #2f3b47;
+      }
+
+      .arrow-icon .mat-icon {
+        color: var(--app-text-soft);
+      }
+    }
+    /* Hover/activo conservan el vino con texto blanco (reglas existentes) */
+  }
+
+  .layout-app-footer {
+    background-color: var(--mat-sys-secondary) !important;
+    color: #ffffff !important;
+    border-top-color: rgba(255, 255, 255, 0.14) !important;
+
+    .layout-app-footer__tag,
+    .layout-app-footer__meta,
+    .layout-app-footer__copy,
+    .layout-app-footer__copy-main,
+    a {
+      color: #ffffff !important;
+    }
+  }
+
+  /* Menú perfil: sigue oscuro (chrome). Notificaciones: tema claro legible */
+  .profile-menu-custom .mat-mdc-menu-content {
+    background: #141a21 !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel {
+    --notify-surface: #ffffff;
+    --notify-surface-glass: #ffffff;
+    --notify-border: #cbd5e1;
+    --notify-text: #0f172a;
+    --notify-muted: #475569;
+    --hub-accent: #0284c7;
+    --mat-menu-container-color: #ffffff;
+    --mdc-menu-container-color: #ffffff;
+    --mat-menu-item-label-text-color: #0f172a;
+    --mat-menu-container-elevation-shadow:
+      0 16px 40px rgba(15, 23, 42, 0.14),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel.notify-hub-panel--inmuebles {
+    --hub-accent: #d97706;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel.notify-hub-panel--predios {
+    --hub-accent: #9333ea;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .mat-mdc-menu-content {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .notify-hub-frame {
+    background: #ffffff !important;
+  }
+
+  .notify-hub-frame__hero {
+    background: #f1f5f9 !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .mat-mdc-menu-item {
+    color: #0f172a !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .mat-mdc-menu-item .mdc-list-item__primary-text {
+    color: #0f172a !important;
+  }
+
+  .notify-hub-panel--avisos .notify-hub-frame__hero {
+    background: #e0f2fe !important;
+  }
+
+  .notify-hub-panel--inmuebles .notify-hub-frame__hero {
+    background: #fff7ed !important;
+  }
+
+  .notify-hub-panel--predios .notify-hub-frame__hero {
+    background: #faf5ff !important;
+  }
+
+  .notify-hub-frame__hero-badge {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .notify-hub-frame__hero-ico {
+    color: #0f172a !important;
+  }
+
+  .notify-hub-frame__kicker {
+    color: #64748b !important;
+  }
+
+  .notify-hub-frame__lede {
+    color: #0f172a !important;
+  }
+
+  .notify-hub-frame__metric {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .notify-hub-frame__metric-value {
+    color: #0f172a !important;
+  }
+
+  .notify-hub-frame__metric-label {
+    color: #64748b !important;
+  }
+
+  .notify-hub-frame__stream {
+    background: #ffffff !important;
+  }
+
+  .notify-hub-frame__stream::before {
+    background: linear-gradient(180deg, #94a3b8, #e2e8f0) !important;
+  }
+
+  .notify-hub-frame__stream--scroll::-webkit-scrollbar-thumb {
+    background: #94a3b8 !important;
+  }
+
+  .notify-hub-frame__foot {
+    background: #f8fafc !important;
+    border-top-color: #e2e8f0 !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .notify-hub-frame__cta.mat-mdc-unelevated-button {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel.notify-hub-panel--inmuebles
+    .notify-hub-frame__cta.mat-mdc-unelevated-button {
+    background: #d97706 !important;
+    border-color: #fcd34d !important;
+    color: #ffffff !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel.notify-hub-panel--predios
+    .notify-hub-frame__cta.mat-mdc-unelevated-button {
+    background: #9333ea !important;
+    border-color: #d8b4fe !important;
+    color: #ffffff !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .notify-hub-aviso {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+    color: #0f172a !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .notify-hub-aviso:hover {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .notify-hub-aviso__title {
+    color: #0f172a !important;
+  }
+
+  .notify-hub-aviso__sub {
+    color: #475569 !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .mat-mdc-menu-item.notify-hub-recibo {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .mat-mdc-menu-item.notify-hub-recibo:hover {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .notify-hub-recibo__label {
+    color: #0f172a !important;
+  }
+
+  .notify-hub-recibo__detail {
+    color: #475569 !important;
+  }
+
+  .notify-hub-recibo__chev {
+    color: #64748b !important;
+  }
+
+  .mat-mdc-menu-panel.notify-hub-panel .mat-mdc-menu-item.notify-hub-recibo:hover .notify-hub-recibo__chev {
+    color: #0f172a !important;
+  }
+
+  .notify-hub-recibo__tile {
+    background: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .notify-hub-recibo__tile--danger {
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+    color: #991b1b !important;
+  }
+
+  .notify-hub-recibo__tile--warning {
+    background: #ffedd5 !important;
+    border-color: #fdba74 !important;
+    color: #9a3412 !important;
+  }
+
+  .notify-hub-recibo__tile--amber {
+    background: #fef3c7 !important;
+    border-color: #fcd34d !important;
+    color: #92400e !important;
+  }
+
+  .notify-hub-recibo__tile--success {
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+    color: #166534 !important;
+  }
+
+  .notify-hub-recibo__tile--info {
+    background: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+    color: #075985 !important;
+  }
+
+  .notify-hub-empty,
+  .notify-hub-frame__empty,
+  .mat-mdc-menu-panel.notify-hub-panel .notify-hub-empty {
+    color: #475569 !important;
+  }
+
+  /* ---------- CONTENIDO: cards Bootstrap ---------- */
+  .card {
+    --bs-card-bg: var(--app-surface);
+    --bs-card-color: var(--app-text);
+    --bs-card-border-color: var(--app-border);
+
+    background-color: var(--bs-card-bg);
+    color: var(--bs-card-color);
+    border-color: var(--bs-card-border-color);
+  }
+
+  .card .card-header,
+  .card .card-footer {
+    background-color: var(--bs-card-bg);
+    color: var(--bs-card-color);
+    border-color: var(--bs-card-border-color);
+  }
+
+  /* ---------- Paneles perm-wrapper ---------- */
+  .perm-wrapper.card--panel {
+    --panel-bg: var(--app-surface);
+    --fg: var(--app-text);
+    --muted: var(--app-text-muted);
+    --bd: var(--app-border);
+    box-shadow: var(--app-shadow);
+  }
+
+  .perm-head {
+    background:
+      linear-gradient(180deg, rgba(15, 23, 42, 0.03), transparent 30%),
+      var(--panel-bg);
+
+    &::after {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, #681330, white 25%),
+        color-mix(in srgb, #681330, black 15%)
+      );
+    }
+  }
+
+  .perm-head--left::after {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, #681330, white 25%),
+      color-mix(in srgb, #681330, black 15%)
+    );
+  }
+
+  .perm-head__icon {
+    box-shadow: inset 0 0 0 1px var(--app-border);
+  }
+
+  /* Los crumbs quedan sobre la banda vino: siguen en blanco para no perderse */
+  .perm-head__crumbs .crumb {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+
+    &.active {
+      background:
+        radial-gradient(
+          160px 60px at 0% 50%,
+          color-mix(in srgb, var(--accent) 30%, transparent),
+          transparent 60%
+        ),
+        rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  .perm-head__crumbs .sep {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .surface {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.02), transparent 40%);
+    border-top-color: var(--app-border);
+  }
+
+  .perm-wrapper .dx-datagrid-headers .dx-row > td {
+    background: rgba(15, 23, 42, 0.04);
+    color: var(--app-text);
+  }
+
+  .perm-wrapper .dx-datagrid .dx-row:hover > td {
+    background: rgba(15, 23, 42, 0.05);
+  }
+
+  /* ---------- Formularios ---------- */
+  .perm-form-nc {
+    .perm-label {
+      color: var(--app-text) !important;
+    }
+
+    .perm-ig {
+      .input-group-text {
+        color: #fff;
+      }
+
+      .form-control,
+      .form-select {
+        background: var(--app-surface) !important;
+        color: var(--app-text) !important;
+        border-color: var(--app-border-strong) !important;
+      }
+
+      .form-floating > label {
+        color: var(--app-text-muted) !important;
+      }
+
+      select.form-select {
+        background-color: var(--app-surface) !important;
+        color: var(--app-text) !important;
+        border-color: var(--app-border-strong) !important;
+      }
+
+      select.form-select option {
+        background: var(--app-surface);
+        color: var(--app-text);
+      }
+
+      select.form-select option:disabled {
+        color: var(--app-text-soft);
+        background: var(--app-surface-2);
+      }
+
+      select.form-select optgroup {
+        color: var(--app-text-muted);
+        background: var(--app-surface-2);
+      }
+
+      select.form-select::-webkit-scrollbar-track {
+        background: var(--app-surface-2);
+      }
+
+      select.form-select::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-color: var(--app-surface-2);
+      }
+    }
+  }
+
+  .perm-ig .form-floating select.form-control {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+  }
+
+  .hero-header__back-btn {
+    background: #2563eb !important;
+    border: 1px solid #93c5fd !important;
+    color: #ffffff !important;
+
+    mat-icon,
+    .mat-icon,
+    span {
+      color: #ffffff !important;
+    }
+
+    &:hover {
+      background: #1d4ed8 !important;
+      border-color: #bfdbfe !important;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+    }
+  }
+
+  /* ---------- Botones: texto e iconos SIEMPRE blancos en claro ----------
+   * Material 3 en claro usa primary-container claro + on-primary-container oscuro;
+   * aquí se fuerza el contrato de la app (label/icono blancos). */
+  .pageWrapper .mat-mdc-unelevated-button,
+  .pageWrapper .mat-mdc-raised-button,
+  .pageWrapper .mat-mdc-fab,
+  .pageWrapper .mat-mdc-mini-fab,
+  .mat-mdc-dialog-container .mat-mdc-unelevated-button,
+  .mat-mdc-dialog-container .mat-mdc-raised-button,
+  .mat-mdc-dialog-container .mat-mdc-fab,
+  .mat-mdc-dialog-container .mat-mdc-mini-fab,
+  .cdk-overlay-container .mat-mdc-unelevated-button,
+  .cdk-overlay-container .mat-mdc-raised-button {
+    --mdc-filled-button-label-text-color: #ffffff !important;
+    --mdc-filled-button-icon-color: #ffffff !important;
+    --mat-button-filled-label-text-color: #ffffff !important;
+    --mat-button-protected-label-text-color: #ffffff !important;
+    --mdc-fab-icon-color: #ffffff !important;
+    --mat-fab-foreground-color: #ffffff !important;
+    color: #ffffff !important;
+
+    .mdc-button__label,
+    .mat-mdc-button-persistent-ripple + .mdc-button__label,
+    mat-icon,
+    .mat-icon,
+    i-tabler,
+    i,
+    svg {
+      color: #ffffff !important;
+      fill: currentColor;
+    }
+  }
+
+  .pageWrapper .btn,
+  .pageWrapper button.btn,
+  .pageWrapper .button-success,
+  .pageWrapper .button-danger,
+  .pageWrapper .button-agrega,
+  .pageWrapper .btnAcciones,
+  .pageWrapper .mono-grid-action-btn,
+  .pageWrapper .mono-btn,
+  .pageWrapper .inmueble-geo-trigger,
+  .pageWrapper .hero-header__back-btn,
+  .pageWrapper .hero-header__edit-btn,
+  .mat-mdc-dialog-container .btn,
+  .mat-mdc-dialog-container .docs-modal__btn,
+  .cdk-overlay-container .docs-modal__btn {
+    color: #ffffff !important;
+
+    mat-icon,
+    .mat-icon,
+    i-tabler,
+    i,
+    svg {
+      color: #ffffff !important;
+      fill: currentColor;
+    }
+  }
+
+  /* ---------- Botones semánticos: SÓLIDOS en claro ----------
+   * Los fondos rgba al 28% se pierden sobre blanco; aquí pasan a color pleno.
+   * Se conserva el contrato: texto blanco y borde más claro que el fondo. */
+  .bg-primary,
+  .bg-warn {
+    background: #2563eb !important;
+    border: 1px solid #93c5fd !important;
+    color: #ffffff !important;
+  }
+
+  .bg-secondary {
+    background: #681330 !important;
+    border: 1px solid rgba(251, 165, 180, 0.9) !important;
+    color: #ffffff !important;
+  }
+
+  .bg-success {
+    background: #2e8c12 !important;
+    border: 1px solid #bbf7d0 !important;
+    color: #ffffff !important;
+  }
+
+  .bg-warning {
+    background-color: #d97706 !important;
+    border: 1px solid #fde68a !important;
+    color: #ffffff !important;
+  }
+
+  .bg-error {
+    background: #dc2626 !important;
+    border: 1px solid #fecaca !important;
+    color: #ffffff !important;
+  }
+
+  .mat-mdc-unelevated-button.bg-primary,
+  .mat-mdc-raised-button.bg-primary,
+  .mat-mdc-unelevated-button.bg-warn,
+  .mat-mdc-raised-button.bg-warn {
+    --mdc-filled-button-container-color: #2563eb !important;
+    --mat-button-filled-container-color: #2563eb !important;
+    --mdc-filled-button-label-text-color: #ffffff !important;
+    --mdc-filled-button-icon-color: #ffffff !important;
+  }
+
+  .mat-mdc-unelevated-button.bg-secondary,
+  .mat-mdc-raised-button.bg-secondary {
+    --mdc-filled-button-container-color: #681330 !important;
+    --mat-button-filled-container-color: #681330 !important;
+    --mdc-filled-button-label-text-color: #ffffff !important;
+    --mdc-filled-button-icon-color: #ffffff !important;
+  }
+
+  .mat-mdc-unelevated-button.bg-success,
+  .mat-mdc-raised-button.bg-success {
+    --mdc-filled-button-container-color: #2e8c12 !important;
+    --mat-button-filled-container-color: #2e8c12 !important;
+    --mdc-filled-button-label-text-color: #ffffff !important;
+    --mdc-filled-button-icon-color: #ffffff !important;
+  }
+
+  .mat-mdc-unelevated-button.bg-warning,
+  .mat-mdc-raised-button.bg-warning {
+    --mdc-filled-button-container-color: #d97706 !important;
+    --mat-button-filled-container-color: #d97706 !important;
+    --mdc-filled-button-label-text-color: #ffffff !important;
+    --mdc-filled-button-icon-color: #ffffff !important;
+  }
+
+  .mat-mdc-unelevated-button.bg-error,
+  .mat-mdc-raised-button.bg-error {
+    --mdc-filled-button-container-color: #dc2626 !important;
+    --mat-button-filled-container-color: #dc2626 !important;
+    --mdc-filled-button-label-text-color: #ffffff !important;
+    --mdc-filled-button-icon-color: #ffffff !important;
+  }
+
+  .mat-mdc-fab.bg-primary,
+  .mat-mdc-mini-fab.bg-primary {
+    --mdc-fab-container-color: #2563eb;
+    --mdc-fab-icon-color: #ffffff;
+  }
+
+  .mat-mdc-fab.bg-secondary,
+  .mat-mdc-mini-fab.bg-secondary {
+    --mdc-fab-container-color: #681330;
+    --mdc-fab-icon-color: #ffffff;
+  }
+
+  .mat-mdc-fab.bg-success,
+  .mat-mdc-mini-fab.bg-success {
+    --mdc-fab-container-color: #2e8c12;
+    --mdc-fab-icon-color: #ffffff;
+  }
+
+  .mat-mdc-fab.bg-warning,
+  .mat-mdc-mini-fab.bg-warning {
+    --mdc-fab-container-color: #d97706;
+    --mdc-fab-icon-color: #ffffff;
+  }
+
+  .mat-mdc-fab.bg-error,
+  .mat-mdc-mini-fab.bg-error {
+    --mdc-fab-container-color: #dc2626;
+    --mdc-fab-icon-color: #ffffff;
+  }
+
+  /* Botones de acciones en filas de grids: sólidos con icono blanco */
+  .btnAcciones {
+    background: #64748b !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #ffffff !important;
+  }
+
+  #actualizarButton {
+    background: #2563eb !important;
+    border: 1px solid #93c5fd !important;
+  }
+
+  #detalleIns {
+    background: #8a1a40 !important;
+    border: 1px solid rgba(251, 165, 180, 0.9) !important;
+  }
+
+  #pinButton {
+    background: #16a34a !important;
+    border: 1px solid #a7f3d0 !important;
+  }
+
+  #ubicacionButton {
+    background: #0d9488 !important;
+    border: 1px solid #5eead4 !important;
+  }
+
+  #deleteButton {
+    background: #dc2626 !important;
+    border: 1px solid #fecaca !important;
+  }
+
+  #dashboardButton {
+    background: #4338ca !important;
+    border: 1px solid #a5b4fc !important;
+    color: #ffffff !important;
+  }
+
+  /* Botones success/danger custom: sólidos en claro */
+  .button-success {
+    background: #16a34a;
+    border-color: #a7f3d0;
+    color: #ffffff;
+  }
+
+  .button-danger {
+    background: #dc2626;
+    border-color: #fecaca;
+    color: #ffffff;
+  }
+
+  .hub-vista-simple__accion {
+    background: #4f46e5;
+    border-color: #a5b4fc;
+    color: #ffffff;
+
+    &:hover {
+      background: #4338ca;
+      border-color: #c7d2fe;
+    }
+  }
+
+  /* ---------- Uploader (cards sólidas; sin cristal / glow del oscuro) ---------- */
+  .uploader,
+  .uploader-wrap .uploader-hero .uploader,
+  .docs-upload-card .uploader,
+  .srv-pago-uploader .uploader {
+    background: #ffffff !important;
+    border: 1.5px dashed #94a3b8 !important;
+    box-shadow: none !important;
+  }
+
+  .uploader__glow {
+    display: none !important;
+    opacity: 0 !important;
+    animation: none !important;
+  }
+
+  .uploader__icon {
+    background: #dbeafe !important;
+    box-shadow: none !important;
+    border: 1px solid #93c5fd;
+  }
+
+  .uploader__icon mat-icon {
+    color: #1d4ed8 !important;
+    opacity: 1;
+  }
+
+  .uploader__title {
+    color: var(--app-text) !important;
+  }
+
+  .uploader__subtitle,
+  .uploader__filename {
+    color: var(--app-text-muted) !important;
+    opacity: 1;
+  }
+
+  .uploader__badge {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-style: solid !important;
+    color: #475569 !important;
+  }
+
+  .uploader-wrap .uploader__badge.uploader__badge--file,
+  .srv-pago-uploader .uploader__badge.uploader__badge--file,
+  .uploader__badge.uploader__badge--file {
+    background: #dbeafe !important;
+    border: 1px solid #93c5fd !important;
+    color: #1e40af !important;
+    box-shadow: none !important;
+  }
+
+  .uploader__filename--link {
+    background: #e2e8f0 !important;
+    color: var(--app-text) !important;
+    border-color: #60a5fa !important;
+    box-shadow: none !important;
+
+    &:hover {
+      background: #cbd5e1 !important;
+      color: #0f172a !important;
+      border-color: #3b82f6 !important;
+    }
+  }
+
+  .uploader:hover,
+  .uploader-wrap .uploader-hero .uploader:hover,
+  .docs-upload-card .uploader:hover,
+  .srv-pago-uploader .uploader:hover {
+    border-color: #2563eb !important;
+    border-style: solid !important;
+    background: #f8fafc !important;
+    box-shadow: none !important;
+    transform: none;
+  }
+
+  .uploader.dragging {
+    border-color: #2563eb !important;
+    border-style: solid !important;
+    background: #eff6ff !important;
+    box-shadow: none !important;
+  }
+
+  .docs-uploader-label {
+    color: var(--app-text) !important;
+  }
+
+  /* ---------- Estatus / chips (mantienen contraste propio) ---------- */
+  .estatus {
+    border-color: var(--app-border-strong);
+    color: var(--app-text);
+    background: var(--app-surface-2);
+  }
+
+  /* ---------- Auth placeholders ---------- */
+  .ul-root .ul-card .mat-mdc-form-field {
+    --mdc-outlined-text-field-input-text-placeholder-color: rgba(30, 41, 59, 0.4);
+  }
+
+  .ul-root .ul-card input.mat-mdc-input-element::placeholder,
+  .ul-root .ul-card textarea.mat-mdc-input-element::placeholder,
+  .ul-root .ul-card .mdc-text-field__input::placeholder,
+  .ul-root .ul-card input.mat-mdc-input-element::-webkit-input-placeholder,
+  .ul-root .ul-card textarea.mat-mdc-input-element::-webkit-input-placeholder,
+  .ul-root .ul-card .mdc-text-field__input::-webkit-input-placeholder,
+  .ul-root .ul-card input.mat-mdc-input-element::-moz-placeholder,
+  .ul-root .ul-card textarea.mat-mdc-input-element::-moz-placeholder,
+  .ul-root .ul-card .mdc-text-field__input::-moz-placeholder {
+    color: rgba(30, 41, 59, 0.4) !important;
+  }
+
+  /* ---------- Hub operación ---------- */
+  .hub-vista-simple__guia {
+    border-color: rgba(124, 58, 237, 0.28);
+    background: linear-gradient(135deg, rgba(237, 233, 254, 0.95), rgba(248, 250, 252, 0.98));
+  }
+
+  .hub-vista-simple__guia-kicker {
+    color: #6d28d9;
+  }
+
+  .hub-vista-simple__guia-titulo {
+    color: var(--app-text);
+  }
+
+  .hub-vista-simple__guia-desc {
+    color: var(--app-text-muted);
+  }
+
+  .hub-vista-simple__stat {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface-2);
+    color: var(--app-text);
+  }
+
+  .hub-vista-simple__stat--pagado {
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #166534;
+    background: rgba(187, 247, 208, 0.55);
+  }
+
+  .hub-vista-simple__stat--pendiente {
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #92400e;
+    background: rgba(254, 243, 199, 0.7);
+  }
+
+  .hub-vista-simple__busqueda {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface);
+  }
+
+  .hub-vista-simple__busqueda mat-icon {
+    color: var(--app-text-soft);
+  }
+
+  .hub-vista-simple__busqueda input {
+    color: var(--app-text);
+  }
+
+  .hub-vista-simple__busqueda input::placeholder {
+    color: var(--app-text-soft);
+  }
+
+  .hub-vista-simple__mes-chip {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface);
+    color: var(--app-text-muted);
+
+    &:hover {
+      color: var(--app-text);
+    }
+  }
+
+  .hub-vista-simple__mes-chip--activo {
+    color: #ffffff;
+  }
+
+  .hub-vista-simple__cargando,
+  .hub-vista-simple__vacio {
+    color: var(--app-text-soft);
+  }
+
+  .hub-vista-simple__vacio mat-icon {
+    color: var(--app-text-soft);
+  }
+
+  .hub-vista-simple__vacio p {
+    color: var(--app-text);
+  }
+
+  .hub-vista-simple__vacio-detalle {
+    color: var(--app-text-muted);
+  }
+
+  .hub-vista-simple__tarjeta {
+    border-color: var(--app-border-strong);
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+  }
+
+  .hub-vista-simple__tarjeta-arrendatario {
+    color: var(--app-text);
+  }
+
+  .hub-vista-simple__tarjeta-servicio {
+    color: var(--app-text-soft);
+  }
+
+  .hub-vista-simple__tarjeta-datos span {
+    color: var(--app-text-muted);
+  }
+
+  .hub-vista-simple__tarjeta-datos mat-icon {
+    color: var(--app-text-soft);
+  }
+
+  .hub-vista-simple__accion--secundaria {
+    border-color: var(--app-border-strong);
+    background: rgba(15, 23, 42, 0.04);
+    color: var(--app-text);
+
+    &:hover {
+      background: rgba(15, 23, 42, 0.08);
+    }
+  }
+
+  /* ---------- Histórico filtros ---------- */
+  .hist-renta-filtro-fechas__label {
+    color: var(--app-text-muted);
+  }
+
+  .hist-renta-filtros-panel {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface-2);
+  }
+
+  .hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-control,
+  .hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-select {
+    background-color: var(--app-surface);
+    border-color: var(--app-border-strong);
+    color: var(--app-text);
+    color-scheme: light;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-control:focus,
+  .hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-select:focus {
+    background-color: var(--app-surface);
+    color: var(--app-text);
+  }
+
+  .hist-renta-filtros-panel input.hist-renta-filtro-fechas__input[type='date']::-webkit-calendar-picker-indicator {
+    filter: none;
+    opacity: 0.7;
+  }
+
+  .hist-renta-filtros-panel input.hist-renta-filtro-fechas__input[type='date']::-webkit-datetime-edit,
+  .hist-renta-filtros-panel input.hist-renta-filtro-fechas__input[type='date']::-webkit-datetime-edit-fields-wrapper,
+  .hist-renta-filtros-panel input.hist-renta-filtro-fechas__input[type='date']::-webkit-datetime-edit-text,
+  .hist-renta-filtros-panel input.hist-renta-filtro-fechas__input[type='date']::-webkit-datetime-edit-month-field,
+  .hist-renta-filtros-panel input.hist-renta-filtro-fechas__input[type='date']::-webkit-datetime-edit-day-field,
+  .hist-renta-filtros-panel input.hist-renta-filtro-fechas__input[type='date']::-webkit-datetime-edit-year-field {
+    color: var(--app-text);
+  }
+
+  .hist-renta-filtros-panel select.hist-renta-filtro-fechas__input option {
+    background-color: var(--app-surface);
+    color: var(--app-text);
+  }
+
+  .hist-renta-filtros-panel__mes .hist-renta-mes-datebox .dx-texteditor-input {
+    color: var(--app-text);
+  }
+
+  .hist-renta-filtros-panel__mes .hist-renta-mes-datebox.dx-texteditor {
+    background-color: var(--app-surface);
+    border-color: var(--app-border-strong);
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .hist-renta-filtros-panel__mes .hist-renta-mes-datebox.dx-state-focused.dx-texteditor {
+    background-color: var(--app-surface);
+  }
+
+  .hist-renta-filtros-panel__mes .hist-renta-mes-datebox .dx-dropdowneditor-icon,
+  .hist-renta-filtros-panel__mes .hist-renta-mes-datebox .dx-icon {
+    color: var(--app-text-muted);
+  }
+
+  /* ---------- Registrar renta: DevExtreme INPC / % Anual ---------- */
+  .renta-modo-filtros__mes-datebox.dx-texteditor,
+  .renta-modo-filtros__mes-datebox .dx-texteditor,
+  .renta-inpc-directo__dx-select.dx-texteditor,
+  .renta-inpc-directo__dx-select .dx-texteditor {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+    box-shadow: none !important;
+  }
+
+  .renta-modo-filtros__mes-datebox.dx-texteditor.dx-state-hover,
+  .renta-modo-filtros__mes-datebox .dx-texteditor.dx-state-hover,
+  .renta-inpc-directo__dx-select.dx-texteditor.dx-state-hover,
+  .renta-inpc-directo__dx-select .dx-texteditor.dx-state-hover {
+    border-color: #64748b !important;
+  }
+
+  .renta-modo-filtros__mes-datebox.dx-texteditor.dx-state-focused,
+  .renta-modo-filtros__mes-datebox .dx-texteditor.dx-state-focused,
+  .renta-inpc-directo__dx-select.dx-texteditor.dx-state-focused,
+  .renta-inpc-directo__dx-select .dx-texteditor.dx-state-focused {
+    border-color: #0ea5e9 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  .renta-modo-filtros__mes-datebox .dx-texteditor-input,
+  .renta-inpc-directo__dx-select .dx-texteditor-input {
+    color: #0f172a !important;
+    background: transparent !important;
+  }
+
+  .renta-modo-filtros__mes-datebox .dx-placeholder,
+  .renta-inpc-directo__dx-select .dx-placeholder,
+  .renta-modo-filtros__mes-datebox .dx-placeholder::before,
+  .renta-inpc-directo__dx-select .dx-placeholder::before {
+    color: #94a3b8 !important;
+  }
+
+  .renta-modo-filtros__mes-datebox .dx-dropdowneditor-icon,
+  .renta-modo-filtros__mes-datebox .dx-icon,
+  .renta-inpc-directo__dx-select .dx-dropdowneditor-icon,
+  .renta-inpc-directo__dx-select .dx-icon {
+    color: #475569 !important;
+  }
+
+  /* ---------- INPC filtros de fecha ---------- */
+  .inpc-filtro-fechas__label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .inpc-filtros-panel {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .inpc-filtro-fechas__input,
+  .inpc-filtros-panel .inpc-filtro-fechas__input.form-control {
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+    color-scheme: light !important;
+    box-shadow: none !important;
+  }
+
+  .inpc-filtro-fechas__input:focus,
+  .inpc-filtros-panel .inpc-filtro-fechas__input.form-control:focus {
+    background-color: #ffffff !important;
+    border-color: #2563eb !important;
+    color: var(--app-text) !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18) !important;
+  }
+
+  .inpc-filtros-panel input.inpc-filtro-fechas__input[type='date']::-webkit-calendar-picker-indicator {
+    filter: none !important;
+    opacity: 0.75;
+    cursor: pointer;
+  }
+
+  .inpc-filtros-panel input.inpc-filtro-fechas__input[type='date']::-webkit-datetime-edit,
+  .inpc-filtros-panel input.inpc-filtro-fechas__input[type='date']::-webkit-datetime-edit-fields-wrapper,
+  .inpc-filtros-panel input.inpc-filtro-fechas__input[type='date']::-webkit-datetime-edit-text,
+  .inpc-filtros-panel input.inpc-filtro-fechas__input[type='date']::-webkit-datetime-edit-month-field,
+  .inpc-filtros-panel input.inpc-filtro-fechas__input[type='date']::-webkit-datetime-edit-day-field,
+  .inpc-filtros-panel input.inpc-filtro-fechas__input[type='date']::-webkit-datetime-edit-year-field {
+    color: var(--app-text) !important;
+  }
+
+  /* ---------- DevExtreme DataGrid (global) ----------
+   * El bundle dx.fluent.saas.dark.compact.css se carga siempre; aquí se
+   * neutraliza en claro: filas blancas, alternadas gris muy suave y texto oscuro. */
+  .dx-widget {
+    color: var(--app-text);
+  }
+
+  .dx-datagrid {
+    background-color: transparent !important;
+    color: var(--app-text) !important;
+    /* Tokens Fluent (dark bundle) → texto legible en claro */
+    --dx-color-text: #1e293b;
+    --dx-color-primary: #2563eb;
+    --dx-color-border: #aeb4bb;
+    --dx-color-icon: #475569;
+    --dx-datagrid-base-color: #1e293b;
+    --dx-datagrid-base-background-color: #ffffff;
+    --dx-datagrid-border-color: #aeb4bb;
+    --dx-datagrid-headers-color: #1e293b;
+    --dx-datagrid-headers-background-color: #f1f5f9;
+    --dx-datagrid-rows-color: #1e293b;
+    --dx-datagrid-row-alternation-color: #f4f7fa;
+  }
+
+  /* Contorno del grid (laterales + arriba/abajo): ya no negro del tema DX oscuro */
+  .dx-datagrid.dx-datagrid-borders,
+  .dx-datagrid-borders > .dx-datagrid-headers,
+  .dx-datagrid-borders > .dx-datagrid-rowsview,
+  .dx-datagrid-borders > .dx-datagrid-total-footer,
+  .dx-datagrid-borders > .dx-datagrid-headers + .dx-datagrid-rowsview,
+  .dx-datagrid-borders > .dx-datagrid-filter-panel,
+  .dx-datagrid-borders > .dx-datagrid-pager {
+    border-color: #aeb4bb !important;
+  }
+
+  .dx-datagrid.dx-datagrid-borders > .dx-datagrid-headers {
+    border-top-color: #aeb4bb !important;
+    border-left-color: #aeb4bb !important;
+    border-right-color: #aeb4bb !important;
+    border-bottom-color: #aeb4bb !important;
+  }
+
+  .dx-datagrid.dx-datagrid-borders > .dx-datagrid-rowsview {
+    border-left-color: #aeb4bb !important;
+    border-right-color: #aeb4bb !important;
+    border-bottom-color: #aeb4bb !important;
+  }
+
+  .dx-datagrid.dx-datagrid-borders > .dx-datagrid-total-footer,
+  .dx-datagrid.dx-datagrid-borders > .dx-datagrid-pager {
+    border-left-color: #aeb4bb !important;
+    border-right-color: #aeb4bb !important;
+    border-bottom-color: #aeb4bb !important;
+  }
+
+  .dx-datagrid-headers {
+    background-color: var(--app-surface-2) !important;
+    color: var(--app-text) !important;
+    border-bottom: 1px solid #aeb4bb !important;
+  }
+
+  .dx-datagrid-headers .dx-header-row > td,
+  .dx-datagrid-headers .dx-datagrid-text-content,
+  .dx-datagrid-headers .dx-row > td {
+    background-color: var(--app-surface-2) !important;
+    color: var(--app-text) !important;
+    border-color: #aeb4bb !important;
+  }
+
+  .dx-datagrid-rowsview {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+  }
+
+  .dx-datagrid-rowsview .dx-row {
+    border-color: #aeb4bb !important;
+  }
+
+  .dx-datagrid-rowsview .dx-data-row > td,
+  .dx-datagrid-rowsview .dx-row > td {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+    border-color: #aeb4bb !important;
+  }
+
+  /* Filas alternadas: gris muy claro (antes heredaban el negro del tema DX oscuro) */
+  .dx-datagrid-rowsview .dx-row-alt > td,
+  .dx-datagrid-rowsview .dx-row-alt > .dx-command-expand {
+    background-color: #f4f7fa !important;
+    color: var(--app-text) !important;
+  }
+
+  .dx-datagrid-rowsview .dx-data-row.dx-state-hover > td,
+  .dx-datagrid-rowsview .dx-data-row.dx-row-hover > td {
+    background-color: rgba(15, 23, 42, 0.05) !important;
+    color: var(--app-text) !important;
+  }
+
+  .dx-datagrid-rowsview .dx-selection > td,
+  .dx-datagrid-rowsview .dx-selection.dx-row-alt > td {
+    background-color: rgba(96, 165, 250, 0.16) !important;
+    color: var(--app-text) !important;
+  }
+
+  .dx-master-detail-row > .dx-master-detail-cell,
+  .dx-master-detail-row.dx-state-hover > td,
+  .dx-master-detail-row:hover > td,
+  .inm-data-grid .dx-master-detail-row > .dx-master-detail-cell,
+  .inm-data-grid .dx-master-detail-row.dx-state-hover > td,
+  .inm-data-grid .dx-master-detail-row:hover > td {
+    background-color: #f8fafc !important;
+    border-top: 1px solid #aeb4bb !important;
+    color: var(--app-text) !important;
+  }
+
+  /* Fila de filtros y buscador */
+  .dx-datagrid-filter-row > td,
+  .dx-datagrid-filter-row .dx-editor-cell .dx-texteditor {
+    background-color: var(--app-surface) !important;
+  }
+
+  .dx-datagrid .dx-texteditor,
+  .dx-datagrid-search-panel.dx-texteditor,
+  .dx-toolbar .dx-texteditor {
+    background-color: var(--app-surface) !important;
+    border-color: #aeb4bb !important;
+  }
+
+  .dx-texteditor-input {
+    color: var(--app-text) !important;
+    background-color: transparent !important;
+  }
+
+  .dx-placeholder,
+  .dx-placeholder::before {
+    color: var(--app-text-soft) !important;
+  }
+
+  .dx-datagrid .dx-toolbar,
+  .dx-toolbar {
+    background-color: transparent !important;
+    color: var(--app-text) !important;
+  }
+
+  /* Iconos, expandir/contraer, ordenamiento */
+  .dx-datagrid .dx-icon,
+  .dx-datagrid .dx-datagrid-group-closed,
+  .dx-datagrid .dx-datagrid-group-opened,
+  .dx-datagrid .dx-sort,
+  .dx-datagrid .dx-header-filter {
+    color: var(--app-text-muted) !important;
+  }
+
+  /* Columnas que no caben (⋯): títulos del detalle adaptativo — no blanco sobre claro */
+  .dx-datagrid-adaptive-more,
+  .dx-command-adaptive .dx-datagrid-adaptive-more,
+  .dx-datagrid .dx-command-adaptive .dx-icon {
+    color: var(--app-text) !important;
+  }
+
+  .dx-adaptive-detail-row > td,
+  .dx-datagrid-rowsview .dx-adaptive-detail-row > td {
+    background-color: #f8fafc !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-border) !important;
+  }
+
+  .dx-adaptive-detail-row .dx-form,
+  .dx-adaptive-detail-row .dx-adaptive-item-text,
+  .dx-adaptive-detail-row .dx-field-item,
+  .dx-adaptive-detail-row .dx-field-item-content,
+  .dx-adaptive-detail-row .dx-field-item-content-wrapper {
+    color: var(--app-text) !important;
+    background-color: transparent !important;
+  }
+
+  .dx-adaptive-detail-row .dx-field-item-label,
+  .dx-adaptive-detail-row .dx-field-item-label-text,
+  .dx-adaptive-detail-row .dx-field-item-label-content,
+  .dx-adaptive-detail-row .dx-field-item-label-location-left,
+  .dx-adaptive-detail-row .dx-field-item-label-location-top,
+  .dx-datagrid .dx-adaptive-detail-row .dx-field-item-label-text,
+  .dx-datagrid .dx-form .dx-field-item-label-text {
+    color: var(--app-text) !important;
+    opacity: 1 !important;
+  }
+
+  .dx-adaptive-detail-row .dx-field-item-label::after,
+  .dx-adaptive-detail-row .dx-field-item-label-location-left::after {
+    color: var(--app-text-muted) !important;
+  }
+
+  /* Pager */
+  .dx-pager {
+    background-color: transparent !important;
+    color: var(--app-text) !important;
+
+    .dx-page,
+    .dx-page-size,
+    .dx-pages-count,
+    .dx-info {
+      color: var(--app-text) !important;
+    }
+
+    .dx-page.dx-selection,
+    .dx-page-size.dx-selection {
+      background-color: var(--mat-sys-secondary) !important;
+      color: #ffffff !important;
+    }
+  }
+
+  /* Estado vacío / carga */
+  .dx-datagrid-nodata,
+  .dx-datagrid .dx-datagrid-nodata {
+    color: var(--app-text-soft) !important;
+  }
+
+  /* Checkboxes de selección */
+  .dx-checkbox-icon {
+    border-color: var(--app-border-strong) !important;
+    background-color: var(--app-surface) !important;
+  }
+
+  .dx-checkbox-checked .dx-checkbox-icon {
+    background-color: var(--mat-sys-secondary) !important;
+    color: #ffffff !important;
+    border-color: var(--mat-sys-secondary) !important;
+  }
+
+  /* Overlays de DX (dropdowns de filtro, calendarios) */
+  .dx-overlay-content.dx-popup-normal,
+  .dx-dropdowneditor-overlay .dx-overlay-content,
+  .dx-datebox-wrapper .dx-overlay-content {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-border-strong) !important;
+  }
+
+  .dx-list,
+  .dx-list-item,
+  .dx-calendar,
+  .dx-calendar-cell {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+  }
+
+  .dx-list-item.dx-state-hover,
+  .dx-list-item.dx-state-focused,
+  .dx-calendar-cell.dx-state-hover {
+    background-color: var(--app-surface-2) !important;
+    color: var(--app-text) !important;
+  }
+
+  /* Material cards / surfaces en contenido */
+  .mat-mdc-card {
+    --mdc-elevated-card-container-color: var(--app-surface);
+    color: var(--app-text);
+  }
+
+  /* Área de contenido: tipografía legible sobre fondo claro */
+  .pageWrapper,
+  .layout-content-scroll {
+    color: var(--app-text);
+  }
+
+  .pageWrapper .text-white:not(.bg-primary):not(.bg-secondary):not(.bg-success):not(.bg-warning):not(.bg-error):not(.bg-warn):not(button):not(.mat-mdc-button-base) {
+    color: var(--app-text) !important;
+  }
+
+  /* ---------- Modales de contrato / documentos / mono-pago ---------- */
+  .docs-modal,
+  .contract-docs-modal,
+  .mono-pago-modal {
+    color: var(--app-text);
+  }
+
+  .docs-modal__header,
+  .contract-docs-modal.mono-pago-modal .docs-modal__header,
+  .mono-pago-modal.contract-docs-modal .docs-modal__header {
+    border-bottom-color: var(--app-border) !important;
+  }
+
+  .docs-modal__title,
+  .contract-docs-modal.mono-pago-modal .docs-modal__title,
+  .mono-pago-modal.contract-docs-modal .docs-modal__title {
+    color: var(--app-text) !important;
+  }
+
+  .docs-modal__eyebrow,
+  .docs-modal__subtitle,
+  .contract-docs-modal.mono-pago-modal .docs-modal__eyebrow,
+  .contract-docs-modal.mono-pago-modal .docs-modal__subtitle,
+  .mono-pago-modal.contract-docs-modal .docs-modal__eyebrow,
+  .mono-pago-modal.contract-docs-modal .docs-modal__subtitle {
+    color: #6d28d9 !important;
+  }
+
+  .mono-pago-servicio-loading {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-pago-file {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    box-shadow: none !important;
+  }
+
+  .mono-pago-file:hover,
+  .mono-pago-file:focus-visible {
+    background: #f0f9ff !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.2) !important;
+  }
+
+  .mono-pago-file--filled {
+    background: #ecfdf5 !important;
+    border-color: #6ee7b7 !important;
+  }
+
+  .mono-pago-file--filled:hover,
+  .mono-pago-file--filled:focus-visible {
+    background: #d1fae5 !important;
+    border-color: #34d399 !important;
+  }
+
+  .mono-pago-file__icon {
+    background: #681330 !important;
+    border-color: #fda4af !important;
+  }
+
+  .mono-pago-file--filled .mono-pago-file__icon {
+    background: #059669 !important;
+    border-color: #6ee7b7 !important;
+  }
+
+  .mono-pago-file__title {
+    color: var(--app-text) !important;
+  }
+
+  .mono-pago-file__hint {
+    color: #475569 !important;
+  }
+
+  .mono-pago-file__action {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+  }
+
+  .mono-pago-file--filled .mono-pago-file__action {
+    background: #059669 !important;
+    border-color: #6ee7b7 !important;
+  }
+
+  .mono-shell--local .mono-pago-file:hover,
+  .mono-shell--local .mono-pago-file:focus-visible {
+    border-color: #c084fc !important;
+    background: #faf5ff !important;
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.2) !important;
+  }
+
+  .mono-shell--local .mono-pago-file__action {
+    background: #9333ea !important;
+    border-color: #d8b4fe !important;
+  }
+
+  /* Modal Registrar / Detalle pago de renta (y mantenimiento): superficie clara */
+  .docs-modal.contract-docs-modal,
+  .contract-docs-modal.mono-pago-modal,
+  .mono-pago-modal.contract-docs-modal {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22) !important;
+    color: var(--app-text) !important;
+  }
+
+  .contract-docs-modal.mono-pago-modal .docs-modal__close,
+  .mono-pago-modal.contract-docs-modal .docs-modal__close {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+    color: #334155 !important;
+  }
+
+  .contract-docs-modal.mono-pago-modal .docs-modal__close:hover,
+  .mono-pago-modal.contract-docs-modal .docs-modal__close:hover {
+    background: #e2e8f0 !important;
+    border-color: #64748b !important;
+    color: #0f172a !important;
+  }
+
+  .mono-pago-modal .perm-form-nc .form-label.perm-label,
+  .mono-pago-modal .perm-form-nc label.perm-label {
+    color: #334155 !important;
+  }
+
+  .mono-pago-modal .perm-form-nc .perm-ig .form-control,
+  .mono-pago-modal .perm-form-nc .perm-ig .form-select,
+  .mono-pago-modal .perm-form-nc .perm-ig select.form-select {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+    color-scheme: light !important;
+  }
+
+  .mono-pago-modal .perm-form-nc .perm-ig .form-floating > label {
+    color: #64748b !important;
+  }
+
+  .mono-pago-modal .perm-form-nc .perm-ig select.form-select option {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .renta-modal-monto-bloqueado .form-control[readonly] {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+    opacity: 1 !important;
+  }
+
+  /* Resumen del modal de renta */
+  .mono-pago-modal .renta-pago-resumen__hero {
+    background: var(--app-header-navy) !important;
+    border-color: #3b82f6 !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__kicker,
+  .mono-pago-modal .renta-pago-resumen__hero-meta,
+  .mono-pago-modal .renta-pago-resumen__hero-meta span {
+    color: rgba(255, 255, 255, 0.82) !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__hero-title {
+    color: #ffffff !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__chip {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__chip--pagada {
+    color: #ffffff !important;
+    background: #16a34a !important;
+    border-color: #86efac !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__chip--pagada .renta-pago-resumen__chip-eyebrow,
+  .mono-pago-modal .renta-pago-resumen__chip--pagada .renta-pago-resumen__chip-valor {
+    color: #ffffff !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__card {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__card-title {
+    margin: -0.82rem -0.9rem 0.65rem !important;
+    padding: 0.65rem 0.9rem !important;
+    background: var(--app-header-navy) !important;
+    color: #ffffff !important;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field > span {
+    color: #64748b !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field p {
+    color: #0f172a !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field p.is-money {
+    color: #1e3a8a !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-renta {
+    background: #dbeafe !important;
+    border-color: #93c5fd !important;
+    box-shadow: none !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-renta > span {
+    color: #1e40af !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-renta p.is-money {
+    color: #1e3a8a !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-mantenimiento {
+    background: #fef3c7 !important;
+    border-color: #fcd34d !important;
+    box-shadow: none !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-mantenimiento > span {
+    color: #92400e !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-mantenimiento p.is-money {
+    color: #78350f !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-total {
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+    box-shadow: none !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-total > span {
+    color: #166534 !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen__field--destacado-total p.is-money {
+    color: #14532d !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen-hint {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+    color: #1e40af !important;
+  }
+
+  .mono-pago-modal .renta-pago-resumen-hint mat-icon,
+  .mono-pago-modal .renta-pago-resumen-hint span {
+    color: #1e40af !important;
+  }
+
+  .hist-detalle-modal__alert {
+    color: #991b1b !important;
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+  }
+
+  /* Grid: chips de desglose renta / mtto / total */
+  .renta-grid-desglose__item--renta {
+    background: #dbeafe !important;
+    border-color: #93c5fd !important;
+  }
+
+  .renta-grid-desglose__item--renta .renta-grid-desglose__label {
+    color: #1e40af !important;
+  }
+
+  .renta-grid-desglose__item--renta .renta-grid-desglose__valor {
+    color: #1e3a8a !important;
+  }
+
+  .renta-grid-desglose__item--mtto {
+    background: #fef3c7 !important;
+    border-color: #fcd34d !important;
+  }
+
+  .renta-grid-desglose__item--mtto .renta-grid-desglose__label {
+    color: #92400e !important;
+  }
+
+  .renta-grid-desglose__item--mtto .renta-grid-desglose__valor {
+    color: #78350f !important;
+  }
+
+  .renta-grid-desglose__item--total {
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+  }
+
+  .renta-grid-desglose__item--total .renta-grid-desglose__label {
+    color: #166534 !important;
+  }
+
+  .renta-grid-desglose__item--total .renta-grid-desglose__valor {
+    color: #14532d !important;
+  }
+
+  .renta-grid-desglose__vacio,
+  .renta-acciones-vacio {
+    color: #64748b !important;
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .mat-mdc-dialog-container,
+  .cdk-overlay-pane .mat-mdc-dialog-surface {
+    --mdc-dialog-container-color: var(--app-surface);
+    --mat-dialog-container-color: var(--app-surface);
+    color: var(--app-text);
+  }
+
+  /* SweetAlert / overlays de negocio comunes */
+  .swal2-popup {
+    background: var(--app-surface) !important;
+    color: var(--app-text) !important;
+  }
+
+  .swal2-title,
+  .swal2-html-container {
+    color: var(--app-text) !important;
+  }
+
+  /* =========================================================================
+   * ENCABEZADO DE FORMULARIOS (perm-head--left: banda vino a la IZQUIERDA)
+   * El título queda sobre la banda vino → texto blanco.
+   * Los crumbs quedan sobre la zona blanca → chips oscuros.
+   * ========================================================================= */
+  .perm-head--left .perm-head__text .eyebrow,
+  .perm-head--left .eyebrow {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  .perm-head--left h2,
+  .perm-head--left h3,
+  .perm-head--left .perm-head__text > h2,
+  .perm-head--left .perm-head__text > h3 {
+    color: #ffffff !important;
+  }
+
+  .perm-head--left .perm-head__icon mat-icon,
+  .perm-head--left .perm-head__icon svg {
+    color: #ffffff !important;
+  }
+
+  .perm-head--left .perm-head__crumbs .crumb {
+    color: var(--app-text) !important;
+    background: rgba(15, 23, 42, 0.06) !important;
+    box-shadow: inset 0 0 0 1px var(--app-border-strong) !important;
+  }
+
+  .perm-head--left .perm-head__crumbs .sep {
+    color: var(--app-text-soft) !important;
+  }
+
+  /* =========================================================================
+   * MODALES docs-modal (ubicación con mapa, previews de documentos)
+   * ========================================================================= */
+  .docs-modal {
+    background: #ffffff !important;
+    border-color: var(--app-border-strong) !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25) !important;
+  }
+
+  .docs-modal__header {
+    border-bottom-color: var(--app-border) !important;
+  }
+
+  .docs-modal__footer {
+    border-top-color: var(--app-border) !important;
+  }
+
+  .docs-modal__eyebrow {
+    color: #5b21b6 !important;
+  }
+
+  .docs-modal__eyebrow--destacado {
+    color: #b45309 !important;
+  }
+
+  .docs-modal__subtitle--destacado {
+    color: #92400e !important;
+    background: #fef3c7 !important;
+    border-left-color: #d97706 !important;
+  }
+
+  .docs-modal__close {
+    color: var(--app-text-muted) !important;
+
+    &:hover {
+      background: rgba(15, 23, 42, 0.06) !important;
+      color: var(--app-text) !important;
+    }
+  }
+
+  .docs-modal__viewer {
+    border-color: var(--app-border-strong) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16) !important;
+  }
+
+  /* Botones del modal: sólidos (nada opaco en claro) */
+  .docs-modal__btn,
+  .contract-docs-modal .docs-modal__btn {
+    background: #4f46e5 !important;
+    border: 2px solid #a5b4fc !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .docs-modal__btn--ghost,
+  .contract-docs-modal .docs-modal__btn--ghost {
+    background: #64748b !important;
+    border: 2px solid #cbd5e1 !important;
+    color: #ffffff !important;
+  }
+
+  /* =========================================================================
+   * FORMULARIOS AGREGAR (inmueble / arrendatario): secciones y arreglos
+   * ========================================================================= */
+  .section-toolbar {
+    border-bottom-color: var(--app-border-strong) !important;
+  }
+
+  .form-section-head,
+  .docs-gallery-title,
+  .docs-img-title {
+    color: var(--app-text) !important;
+  }
+
+  /* Hero de sección (Contrato, Servicios, Documentos, Socios…): solo el header
+   * Incluye variantes de arrendatarios/inmuebles (.arrend-fa-hero) y arrendadores
+   * (.docs-hero, .socios-hero). */
+  .arrend-fa-hero,
+  .docs-hero,
+  .socios-hero {
+    background: var(--app-header-navy) !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 8px 20px rgba(0, 28, 106, 0.18) !important;
+  }
+
+  .arrend-fa-hero__icon,
+  .docs-hero__icon,
+  .socios-hero__icon {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+  }
+
+  .arrend-fa-hero__icon mat-icon,
+  .arrend-fa-hero__icon .mat-icon,
+  .docs-hero__icon mat-icon,
+  .docs-hero__icon .mat-icon,
+  .socios-hero__icon mat-icon,
+  .socios-hero__icon .mat-icon {
+    color: #ffffff !important;
+  }
+
+  .arrend-fa-section-title,
+  .arrend-fa-hero .arrend-fa-section-title,
+  .arrend-fa-hero .form-section-head,
+  .docs-hero__title,
+  .socios-section-title,
+  .socios-hero .socios-section-title {
+    color: #ffffff !important;
+    text-shadow: none !important;
+  }
+
+  .socios-hero__tag,
+  .socios-hero__hint,
+  .arrend-fa-hero__tag,
+  .arrend-fa-hero__hint {
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+  }
+
+  /* Botón "Agregar ..." y mat-flat primary: sólido + blanco */
+  .mat-mdc-unelevated-button.mat-primary,
+  .mat-mdc-raised-button.mat-primary,
+  .arrend-fa-add-btn.mat-mdc-unelevated-button,
+  .arrend-fa-add-btn.mat-mdc-raised-button,
+  .socios-add-btn.mat-mdc-unelevated-button,
+  .socios-add-btn.mat-mdc-raised-button {
+    --mdc-filled-button-container-color: #2563eb !important;
+    --mat-button-filled-container-color: #2563eb !important;
+    --mdc-filled-button-label-text-color: #ffffff !important;
+    --mdc-filled-button-icon-color: #ffffff !important;
+    --mat-button-filled-label-text-color: #ffffff !important;
+    border: 1px solid #93c5fd !important;
+    color: #ffffff !important;
+
+    .mdc-button__label,
+    mat-icon,
+    .mat-icon {
+      color: #ffffff !important;
+    }
+  }
+
+  /* Acordeones (Servicio 1, Zona 1, Contrato 1, Socio 1...): título claro con texto oscuro */
+  [class*='arrend-accordion-'] .dx-accordion-item-title {
+    background: #eef2f9 !important;
+    border-color: rgba(37, 99, 235, 0.3) !important;
+    border-left-color: #2563eb !important;
+  }
+
+  [class*='arrend-accordion-'] .dx-state-hover .dx-accordion-item-title,
+  [class*='arrend-accordion-'] .dx-accordion-item-opened .dx-accordion-item-title {
+    background: #e2eaf7 !important;
+    border-color: rgba(37, 99, 235, 0.42) !important;
+    border-left-color: #1d4ed8 !important;
+  }
+
+  [class*='arrend-accordion-'] .dx-accordion-item-title-caption,
+  .arrend-accordion-title-bar__label {
+    color: var(--app-text) !important;
+  }
+
+  [class*='arrend-accordion-'] .dx-accordion-item-body {
+    background: transparent !important;
+    color: var(--app-text) !important;
+  }
+
+  /* Botón de ubicación (mapa): verde sólido */
+  .inmueble-geo-trigger {
+    background: #16a34a !important;
+    border-color: #86efac !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px rgba(22, 101, 52, 0.25) !important;
+  }
+
+  /* Chips e indicadores de los arreglos */
+  .arrend-fa-idx {
+    background: #e11d48 !important;
+    border-color: #fda4af !important;
+    color: #ffffff !important;
+  }
+
+  .socios-live-name {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+  }
+
+  .socios-subhead,
+  .socios-subhead--docs {
+    color: var(--app-text-muted) !important;
+  }
+
+  .socios-subhead__icon {
+    color: #2563eb !important;
+  }
+
+  .socios-section .socios-input-group-icon {
+    background: #681330 !important;
+    border-color: rgba(251, 165, 180, 0.9) !important;
+    color: #ffffff !important;
+  }
+
+  .srv-tipo-reset {
+    background: #64748b !important;
+    border-color: #cbd5e1 !important;
+    color: #ffffff !important;
+  }
+
+  /* Constructor de locales */
+  .locales-builder {
+    background: #f8fafc !important;
+    border-color: var(--app-border-strong) !important;
+  }
+
+  .locales-builder__eyebrow {
+    color: #2563eb !important;
+  }
+
+  .locales-builder__heading {
+    color: var(--app-text) !important;
+  }
+
+  .locales-builder__head p {
+    color: var(--app-text-muted) !important;
+  }
+
+  /* Selector de locales del contrato (arrendatario) */
+  .arrend-locales-picker__field {
+    background: #ffffff !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-border-strong) !important;
+  }
+
+  /* Avisos, hints y errores de formulario */
+  .perm-field-error {
+    color: #dc2626 !important;
+  }
+
+  .arrend-contrato-aviso--info {
+    color: var(--app-text-soft) !important;
+  }
+
+  .autocarga-contrato-hint {
+    color: #0369a1 !important;
+    text-shadow: none !important;
+  }
+
+  .renta-calc-hint {
+    color: var(--app-text-muted) !important;
+  }
+
+  .renta-calc-hint--destacado {
+    color: #075985 !important;
+    background: #e0f2fe !important;
+    border-color: #38bdf8 !important;
+    box-shadow: none !important;
+  }
+
+  .renta-calc-hint__clave,
+  .renta-calc-label-total {
+    color: #0369a1 !important;
+  }
+
+  .renta-calc-field .renta-calc-input {
+    background-color: #f1f5f9 !important;
+    color: var(--app-text) !important;
+  }
+
+  /* Tarjetas de locales (arrendatario) */
+  .local-item-card {
+    background: #f8fafc !important;
+    border-color: rgba(104, 19, 48, 0.35) !important;
+  }
+
+  .local-item-card strong,
+  .local-item-card__head h6 {
+    color: var(--app-text) !important;
+  }
+
+  .button-agrega {
+    background: #16a34a !important;
+    border: 2px solid #a7f3d0 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  /* Toggle "incluye mantenimiento" */
+  .contrato-incluye-mtto__estado {
+    color: var(--app-text) !important;
+  }
+
+  .contrato-incluye-mtto .toggle-switch-background {
+    background-color: #cbd5e1;
+    box-shadow: inset 0 0 0 2px #94a3b8;
+  }
+
+  .contrato-incluye-mtto .toggle-switch input[type='checkbox']:checked + .toggle-switch-background {
+    background-color: #681330;
+    box-shadow: inset 0 0 0 2px #8b1a42;
+  }
+
+  /* =========================================================================
+   * MASTER-DETAIL grids (inmuebles / arrendatarios / arrendadores)
+   * Cabeceras de bloque → #001c6a; superficies claras; textos legibles.
+   * ========================================================================= */
+  .inm-row-card__icon {
+    background: #dbeafe !important;
+    border-color: #93c5fd !important;
+    color: #1d4ed8 !important;
+  }
+
+  .inm-row-card__title,
+  .inm-cell-line {
+    color: var(--app-text) !important;
+  }
+
+  .inm-cell-line--muted {
+    color: var(--app-text-muted) !important;
+  }
+
+  .inm-detalle__panel-loader {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .inm-detalle__panel-loader-text {
+    color: var(--app-text-muted) !important;
+  }
+
+  .inm-detalle__tab {
+    background: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+  }
+
+  .inm-detalle__tab:hover:not(.inm-detalle__tab--active) {
+    background: #cbd5e1 !important;
+    border-color: #64748b !important;
+    color: var(--app-text) !important;
+  }
+
+  .inm-detalle__tab--active,
+  .inm-detalle__tab--loading.inm-detalle__tab--active {
+    background: #2563eb !important;
+    border-color: #93c5fd !important;
+    color: #ffffff !important;
+  }
+
+  .inm-detalle__tab-spinner {
+    border-color: rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+  }
+
+  .inm-chip {
+    background: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+  }
+
+  .inm-chip--muted {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: var(--app-text-muted) !important;
+  }
+
+  .inm-zonas-toolbar__label,
+  .inm-zonas-toolbar__hint {
+    color: var(--app-text-muted) !important;
+  }
+
+  .inm-zonas-toolbar__input {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+  }
+
+  .inm-zonas-toolbar__input::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  .inm-zonas-scroll::-webkit-scrollbar-thumb {
+    background: #94a3b8 !important;
+  }
+
+  .inm-zona-panel,
+  .inm-card,
+  .inm-servicio-card,
+  .inm-doc-card {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* Cabecera de zona / acordeón de detalle */
+  .inm-zona-panel__summary {
+    background: var(--app-header-navy) !important;
+    border-bottom: 1px solid #3b82f6 !important;
+  }
+
+  .inm-zona-panel__summary::before {
+    color: #ffffff !important;
+  }
+
+  .inm-zona-panel__num,
+  .inm-zona-panel__stat-value {
+    color: #ffffff !important;
+  }
+
+  .inm-zona-panel__stat-label {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+
+  .inm-card__value,
+  .inm-servicio-card__title,
+  .inm-doc-card__name,
+  .inm-locales-table__nombre {
+    color: var(--app-text) !important;
+  }
+
+  .inm-card__label,
+  .inm-card__meta,
+  .inm-servicio-card__meta p,
+  .inm-empty,
+  .inm-empty--inline {
+    color: var(--app-text-muted) !important;
+  }
+
+  .inm-zona-panel__body {
+    border-top-color: #e2e8f0 !important;
+    background: #ffffff !important;
+  }
+
+  .inm-locales-table-wrap {
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+
+  .inm-locales-table thead {
+    background: #f1f5f9 !important;
+  }
+
+  .inm-locales-table th {
+    color: var(--app-text-muted) !important;
+    border-bottom-color: #cbd5e1 !important;
+  }
+
+  .inm-locales-table td {
+    color: var(--app-text) !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .inm-locales-table tbody tr:hover {
+    background: #eff6ff !important;
+  }
+
+  .inm-locales-table td::before {
+    color: var(--app-text-muted) !important;
+  }
+
+  .inm-local-estatus-btn {
+    background: #2563eb !important;
+    border: 1px solid #93c5fd !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .inm-local-estatus-btn:hover:not(:disabled) {
+    background: #1d4ed8 !important;
+    filter: none !important;
+  }
+
+  .inm-estatus-chip--disponible {
+    color: #166534 !important;
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+  }
+
+  .inm-estatus-chip--ocupado {
+    color: #991b1b !important;
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+  }
+
+  .inm-estatus-chip--apartado {
+    color: #92400e !important;
+    background: #fef3c7 !important;
+    border-color: #fcd34d !important;
+  }
+
+  .inm-estatus-chip--baja {
+    color: #6b21a8 !important;
+    background: #f3e8ff !important;
+    border-color: #d8b4fe !important;
+  }
+
+  .inm-local-fachada-btn {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .inm-local-fachada-ph {
+    background: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+    color: #2563eb !important;
+  }
+
+  .inm-servicio-card__icon,
+  .inm-doc-card__icon {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+  }
+
+  .inm-servicio-card__thumb,
+  .inm-doc-card__thumb {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .inm-servicio-card__thumb--pdf iframe,
+  .inm-doc-card__thumb--pdf iframe {
+    background: #e2e8f0 !important;
+  }
+
+  .inm-empty {
+    border-color: #cbd5e1 !important;
+    background: #f8fafc !important;
+  }
+
+  .inm-doc-pill,
+  .inm-doc-card__actions .bg-warn,
+  .inm-doc-card__actions .bg-success {
+    color: #ffffff !important;
+  }
+
+  /* ----- Arrendatarios: contratos / socios (y clientes vía mismo SCSS) ----- */
+  .arr-socio-card,
+  .arr-ctr-panel,
+  .arr-ctr-tile,
+  .arr-ctr-tile--inm,
+  .arr-ctr-tile--renta,
+  .arr-ctr-tile--mant,
+  .arr-ctr-obs,
+  .arr-ctr-block {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .arr-ctr-tile--renta {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+  }
+
+  .arr-ctr-tile--mant {
+    background: #ecfdf5 !important;
+    border-color: #86efac !important;
+  }
+
+  /* Cabeceras de bloque: Locales, Superficie y tarifa, Desglose… */
+  .arr-ctr-block {
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .arr-ctr-block__title {
+    margin: 0 !important;
+    padding: 0.7rem 0.9rem !important;
+    background: var(--app-header-navy) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #3b82f6 !important;
+
+    i,
+    .fa {
+      color: #ffffff !important;
+    }
+  }
+
+  .arr-ctr-block .arr-ctr-dl,
+  .arr-ctr-block .inm-locales-table-wrap,
+  .arr-ctr-block .arr-ctr-locales-wrap {
+    padding: 0.85rem !important;
+    margin: 0 !important;
+  }
+
+  .arr-ctr-panel__head {
+    background: #f8fafc !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .arr-ctr-panel__head:hover {
+    background: #f1f5f9 !important;
+  }
+
+  .arr-ctr-panel__head::after {
+    color: #001c6a !important;
+  }
+
+  .arr-ctr-panel__icon,
+  .arr-socio-card__avatar,
+  .arr-ctr-inm__icon {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+    border-color: #93c5fd !important;
+  }
+
+  .arr-socio-card__nombre,
+  .arr-ctr-panel__name,
+  .arr-ctr-tile__value,
+  .arr-ctr-inm__nombre,
+  .arr-ctr-dl dd,
+  .arr-ctr-panel__renta {
+    color: var(--app-text) !important;
+  }
+
+  .arr-ctr-panel__renta {
+    color: #001c6a !important;
+  }
+
+  .arr-socio-card__rfc,
+  .arr-socio-card__hint,
+  .arr-ctr-panel__dates,
+  .arr-ctr-tile__label,
+  .arr-ctr-tile__hint,
+  .arr-ctr-inm__eyebrow,
+  .arr-ctr-inm__channel,
+  .arr-ctr-inm__channel-text,
+  .arr-ctr-inm__line,
+  .arr-ctr-dl dt,
+  .arr-ctr-obs__label,
+  .arr-ctr-obs__text,
+  .arr-socio-doc__label,
+  .arr-ctr-locales-table__acciones-na {
+    color: var(--app-text-muted) !important;
+  }
+
+  .arr-ctr-inm__addr,
+  .arr-ctr-inm__addr-text {
+    color: var(--app-text) !important;
+  }
+
+  .arr-ctr-inm__addr {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .arr-ctr-inm__addr i,
+  .arr-ctr-inm__channel i,
+  .arr-ctr-inm__line i,
+  .arr-socio-doc__label i {
+    color: #2563eb !important;
+  }
+
+  .arr-ctr-inm__row--contact {
+    border-top-color: #e2e8f0 !important;
+  }
+
+  .arr-ctr-chip,
+  .arr-socio-card__rfc {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: var(--app-text) !important;
+  }
+
+  .arr-ctr-dl__row {
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .arr-socio-card__docs li {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .arr-socio-doc__link {
+    border-color: #86efac !important;
+    background: #16a34a !important;
+    color: #ffffff !important;
+  }
+
+  .arr-ctr-locales-table__foto-box {
+    background: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+  }
+
+  .arr-ctr-locales-table__foto-img {
+    background: #e0f2fe !important;
+  }
+
+  .arr-ctr-locales-table__foto-icon {
+    color: #0284c7 !important;
+  }
+
+  .arr-ctr-head-cancel,
+  .arr-ctr-local-cancel {
+    color: #ffffff !important;
+
+    i,
+    .fa {
+      color: #ffffff !important;
+    }
+  }
+
+  .arr-ctr-obs {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* =========================================================================
+   * DASHBOARDS (inmueble / arrendatario) + modal Ocupación
+   * KPIs con texto oscuro; paneles claros; cabeceras #001c6a
+   * ========================================================================= */
+  .dash-stat,
+  .oc-stat {
+    box-shadow: none !important;
+  }
+
+  .dash-stat__label,
+  .oc-stat__label,
+  .oc-stat__meta-label {
+    color: #334155 !important;
+  }
+
+  .dash-stat__value,
+  .oc-stat__value,
+  .oc-stat__meta-value {
+    color: #0f172a !important;
+  }
+
+  .dash-stat--total,
+  .oc-stat--total {
+    background: #dbeafe !important;
+    border-color: #93c5fd !important;
+
+    .dash-stat__label,
+    .oc-stat__label { color: #1e40af !important; }
+    .dash-stat__value,
+    .oc-stat__value,
+    .oc-stat__meta-value { color: #1e3a8a !important; }
+  }
+
+  .dash-stat--ocupado,
+  .oc-stat--ocupado {
+    background: #fef3c7 !important;
+    border-color: #fcd34d !important;
+
+    .dash-stat__label,
+    .oc-stat__label { color: #92400e !important; }
+    .dash-stat__value,
+    .oc-stat__value,
+    .oc-stat__meta-value { color: #78350f !important; }
+  }
+
+  .dash-stat--libre,
+  .dash-stat--ingreso,
+  .oc-stat--disponible {
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+
+    .dash-stat__label,
+    .oc-stat__label { color: #166534 !important; }
+    .dash-stat__value,
+    .oc-stat__value,
+    .oc-stat__meta-value { color: #14532d !important; }
+  }
+
+  .dash-stat--ingreso {
+    background: #e0e7ff !important;
+    border-color: #a5b4fc !important;
+
+    .dash-stat__label { color: #3730a3 !important; }
+    .dash-stat__value { color: #312e81 !important; }
+  }
+
+  .dash-panel,
+  .dash-panel--info,
+  .dash-panel--arr,
+  .dash-rentas,
+  .dash-rentas--contratos,
+  .dash-renta-card,
+  .dash-contrato-card,
+  .oc-grid-panel {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .dash-panel--info {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+  }
+
+  /* Cabeceras de panel dashboard */
+  .dash-panel__title,
+  .dash-panel__head .dash-panel__title {
+    color: #ffffff !important;
+  }
+
+  .dash-panel > .dash-panel__title {
+    display: block;
+    margin: -0.65rem -0.8rem 0.55rem !important;
+    padding: 0.65rem 0.85rem !important;
+    background: var(--app-header-navy) !important;
+    border-radius: 11px 11px 0 0;
+    letter-spacing: 0.08em;
+  }
+
+  .dash-panel__head {
+    margin: -0.65rem -0.8rem 0.55rem !important;
+    padding: 0.55rem 0.85rem 0.65rem !important;
+    background: var(--app-header-navy) !important;
+    border-bottom: 1px solid #3b82f6 !important;
+    border-radius: 11px 11px 0 0;
+    gap: 0.15rem !important;
+  }
+
+  .dash-panel__head .dash-panel__title {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0;
+  }
+
+  .dash-panel__meta {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+
+  .oc-locales__title {
+    display: block;
+    margin: 0 0 0.35rem !important;
+    padding: 0.45rem 0.65rem !important;
+    background: var(--app-header-navy) !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .dash-rentas__header {
+    margin: -0.85rem -0.95rem 0.65rem !important;
+    padding: 0.75rem 0.95rem !important;
+    background: var(--app-header-navy) !important;
+    border-bottom: 1px solid #3b82f6 !important;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .dash-rentas__eyebrow {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  .dash-rentas__total {
+    color: #ffffff !important;
+  }
+
+  .dash-info__nombre,
+  .dash-info__line,
+  .dash-info__sub-label,
+  .dash-chart-center__value,
+  .dash-chart-center__label,
+  .dash-zona__nombre,
+  .dash-zona__meta,
+  .dash-local__nombre,
+  .dash-local__giro,
+  .dash-local__meta,
+  .dash-pair__label,
+  .dash-pair__value,
+  .dash-renta-card__item-label,
+  .dash-renta-card__item-valor,
+  .dash-renta-card__monto,
+  .dash-renta-card__monto-label,
+  .dash-renta-card__formula,
+  .dash-contrato-card__eyebrow,
+  .dash-contrato-card__num,
+  .dash-contrato-card__inmueble,
+  .oc-zona__nombre,
+  .oc-zona__meta,
+  .oc-grid-label,
+  .oc-legend,
+  .oc-empty,
+  .oc-empty span {
+    color: var(--app-text) !important;
+  }
+
+  .dash-info__line,
+  .dash-info__sub-label,
+  .dash-zona__meta,
+  .dash-local__giro,
+  .dash-pair__label,
+  .dash-contrato-card__eyebrow,
+  .dash-contrato-card__inmueble,
+  .dash-renta-card__formula,
+  .oc-zona__meta,
+  .oc-grid-label,
+  .oc-stat__meta-label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .dash-info__sub {
+    border-top-color: #e2e8f0 !important;
+  }
+
+  .dash-zona__header,
+  .oc-zona__header {
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .dash-local,
+  .oc-local {
+    --oc-text: #0f172a !important;
+    --oc-text-muted: #64748b !important;
+    --oc-text-soft: #334155 !important;
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .oc-local__nombre,
+  .oc-local__medidas,
+  .oc-local__ocupante-nombre {
+    color: #0f172a !important;
+  }
+
+  .oc-local__zona,
+  .oc-local__ocupante-label {
+    color: #64748b !important;
+  }
+
+  .oc-local__ocupante-nombre--libre {
+    color: #15803d !important;
+  }
+
+  .oc-zona__nombre {
+    color: #1e293b !important;
+  }
+
+  .oc-dona-wrap .dxc-title text,
+  .oc-dona-wrap .dxc-legend text,
+  .oc-dona-wrap .dxc-legend text tspan,
+  .oc-dona-wrap .dxc-labels text,
+  .oc-dona-wrap .dxc-legend-item text,
+  .oc-dona-wrap svg text,
+  .oc-dona-wrap svg tspan,
+  #pieOcupacionInmueble text,
+  #pieOcupacionInmueble tspan,
+  .dash-chart-wrap .dxc-title text,
+  .dash-chart-wrap .dxc-legend text,
+  .dash-chart-wrap .dxc-legend text tspan,
+  .dash-chart-wrap .dxc-labels text,
+  .dash-chart-wrap .dxc-arg-elements text,
+  .dash-chart-wrap .dxc-val-elements text,
+  .dash-chart-wrap svg text,
+  .dash-chart-wrap svg tspan {
+    fill: #1e293b !important;
+    color: #1e293b !important;
+  }
+
+  .dash-badge {
+    color: var(--app-text) !important;
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .dash-badge--ocupado,
+  .dash-badge--pendiente {
+    color: #92400e !important;
+    background: #fef3c7 !important;
+    border-color: #fcd34d !important;
+  }
+
+  .dash-badge--libre,
+  .dash-badge--pagado {
+    color: #166534 !important;
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+  }
+
+  .dash-renta-card,
+  .dash-contrato-card {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .dash-renta-card__monto-block,
+  .dash-renta-card__desglose,
+  .dash-contrato-card__moneda {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: var(--app-text) !important;
+  }
+
+  .dash-chart-center__value {
+    color: #0f172a !important;
+  }
+
+  .dash-chart-center__label {
+    color: #64748b !important;
+  }
+
+  .dash-chart-wrap ::ng-deep .dxc-title text,
+  .dash-chart-wrap ::ng-deep .dxc-legend text,
+  .dash-chart-wrap ::ng-deep .dxc-labels text,
+  .dash-chart-wrap ::ng-deep .dxc-arg-elements text,
+  .dash-chart-wrap ::ng-deep .dxc-val-elements text,
+  .dash-wrap .dxc-title text,
+  .dash-wrap .dxc-legend text,
+  .dash-wrap .dxc-labels text,
+  .dash-wrap .dxc-arg-elements text,
+  .dash-wrap .dxc-val-elements text {
+    fill: #334155 !important;
+  }
+
+  .inm-dash-filtros__label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .inm-dash-filtros__input {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+    color-scheme: light !important;
+
+    &::-webkit-calendar-picker-indicator {
+      filter: none !important;
+      opacity: 0.7;
+    }
+
+    &:focus {
+      border-color: #64748b !important;
+    }
+  }
+
+  .inm-dash-header-bar__dir,
+  .inm-dash-modal .docs-modal__subtitle {
+    color: var(--app-text-muted) !important;
+  }
+
+  .oc-grid-panel {
+    background: #f8fafc !important;
+  }
+
+  .oc-progress__bar {
+    background: #e2e8f0 !important;
+  }
+
+  .oc-progress__labels {
+    color: var(--app-text-muted) !important;
+  }
+
+  .oc-celda__nombre {
+    color: #0f172a !important;
+  }
+
+  .oc-celda__area {
+    color: #475569 !important;
+  }
+
+  .oc-empty {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: var(--app-text-muted) !important;
+  }
+
+  .dash-panel-scroll::-webkit-scrollbar-thumb {
+    background: #94a3b8 !important;
+  }
+
+  /* =========================================================================
+   * Fórmulas — constructor (Agregar Fórmula)
+   * ========================================================================= */
+  .formula-relacion {
+    background: #f1f5f9 !important;
+  }
+
+  .formula-builder {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .formula-builder__display {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .formula-builder__display--empty .formula-builder__display-text {
+    opacity: 1 !important;
+    color: #64748b !important;
+  }
+
+  .formula-builder__display-icon,
+  .formula-builder__clear {
+    color: var(--app-text-muted) !important;
+    opacity: 1 !important;
+  }
+
+  .formula-builder__display-text {
+    color: var(--app-text) !important;
+  }
+
+  .formula-builder__vars-label {
+    color: var(--app-text-muted) !important;
+    opacity: 1 !important;
+  }
+
+  .formula-builder__vars {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .formula-builder__vars-empty,
+  .formula-builder__preview-placeholder {
+    color: var(--app-text-muted) !important;
+    opacity: 1 !important;
+  }
+
+  .formula-builder__vars-scroll {
+    scrollbar-color: #94a3b8 transparent;
+
+    &::-webkit-scrollbar-thumb {
+      background: #94a3b8 !important;
+    }
+  }
+
+  .formula-builder__preview--empty {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+
+    .formula-builder__preview-header {
+      color: var(--app-text-muted) !important;
+
+      mat-icon {
+        color: var(--app-text-muted) !important;
+      }
+    }
+  }
+
+  .formula-builder__divider {
+    background: #cbd5e1 !important;
+  }
+
+  .formula-builder__preview-expr,
+  .formula-builder__preview-label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .formula-builder__preview-col--title,
+  .formula-builder__preview-col--result {
+    border-color: #cbd5e1 !important;
+  }
+
+  .formula-builder__preview--ok {
+    background: #ecfdf5 !important;
+    border-color: #34d399 !important;
+
+    strong {
+      color: #059669 !important;
+      font-size: 1.15rem !important;
+    }
+
+    .formula-builder__preview-header {
+      color: #059669 !important;
+
+      mat-icon {
+        color: #059669 !important;
+      }
+    }
+  }
+
+  .formula-builder__preview--error {
+    background: #fef2f2 !important;
+    border-color: #fca5a5 !important;
+  }
+
+  /* Botones del constructor: sólidos (nada translúcido en claro) */
+  .formula-btn {
+    background: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+
+    &:hover {
+      background: #cbd5e1 !important;
+      border-color: #64748b !important;
+    }
+  }
+
+  .formula-btn--op {
+    background: #334155 !important;
+    border-color: #94a3b8 !important;
+    color: #ffffff !important;
+
+    &:hover {
+      background: #1e293b !important;
+      border-color: #64748b !important;
+    }
+  }
+
+  .formula-btn--num {
+    background: #16a34a !important;
+    border-color: #86efac !important;
+    color: #ffffff !important;
+
+    &:hover {
+      background: #15803d !important;
+      border-color: #a7f3d0 !important;
+    }
+  }
+
+  .formula-btn--var {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #92400e !important;
+
+    &:hover {
+      background: #fde68a !important;
+      border-color: #d97706 !important;
+      color: #78350f !important;
+    }
+  }
+
+  .formula-btn__var-meta {
+    color: #a16207 !important;
+    opacity: 1 !important;
+
+    &--inpc {
+      color: #0369a1 !important;
+    }
+
+    &--pct {
+      color: #15803d !important;
+    }
+  }
+
+  .formula-btn--var-used {
+    background: #d97706 !important;
+    border-color: #fcd34d !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+
+    .formula-btn__var-meta {
+      color: #fef3c7 !important;
+
+      &--inpc,
+      &--pct {
+        color: #fef3c7 !important;
+      }
+    }
+  }
+
+  .formula-btn--del {
+    background: #dc2626 !important;
+    border-color: #fca5a5 !important;
+    color: #ffffff !important;
+
+    &:hover {
+      background: #b91c1c !important;
+      border-color: #fecaca !important;
+    }
+  }
+
+  /* =========================================================================
+   * Usuarios — sección de permisos (módulos / pills)
+   * ========================================================================= */
+  .perm-perms-title {
+    color: var(--app-text) !important;
+  }
+
+  .perm-perms-subtitle {
+    color: var(--app-text-muted) !important;
+  }
+
+  .perm-perms-badge {
+    background: #fce7f3 !important;
+    border-color: #f9a8d4 !important;
+    color: #9f1239 !important;
+  }
+
+  .perm-modules-scroll::-webkit-scrollbar-thumb {
+    background: #94a3b8 !important;
+  }
+
+  .perm-module-card {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .perm-module-card__title {
+    color: var(--app-text) !important;
+  }
+
+  .perm-module-card__desc,
+  .perm-module-card__bulk-label,
+  .perm-module-card__empty {
+    color: var(--app-text-muted) !important;
+  }
+
+  .perm-pill {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+    box-shadow: none !important;
+  }
+
+  .perm-pill:hover {
+    background: #f1f5f9 !important;
+    box-shadow: none !important;
+    transform: none;
+  }
+
+  .perm-pill__name {
+    color: var(--app-text) !important;
+  }
+
+  .perm-pill__desc {
+    color: var(--app-text-muted) !important;
+  }
+
+  .perm-pill__icon {
+    background: #fce7f3 !important;
+    color: #9f1239 !important;
+  }
+
+  .perm-switch {
+    background: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .perm-switch::before {
+    background: #64748b !important;
+  }
+
+  .perm-pill__toggle input:checked + .perm-switch,
+  .perm-module-card__bulk-toggle input:checked + .perm-switch {
+    background: #681330 !important;
+    box-shadow: 0 0 0 2px rgba(104, 19, 48, 0.25) !important;
+  }
+
+  .perm-pill__toggle input:checked + .perm-switch::before,
+  .perm-module-card__bulk-toggle input:checked + .perm-switch::before {
+    background: #ffffff !important;
+  }
+
+  .perm-pill--active {
+    background: #fff1f5 !important;
+    border-left: 3px solid #681330 !important;
+    box-shadow: none !important;
+  }
+
+  .perm-pill--active .perm-pill__icon {
+    background: #681330 !important;
+    color: #ffffff !important;
+  }
+
+  /* =========================================================================
+   * MONITOREO / ARRENDADORES — lista, mapa, diagrama y detalle
+   * ========================================================================= */
+
+  /* Tokens locales del surface de monitoreo */
+  .surface {
+    --mat-sys-surface: #ffffff;
+    --mat-sys-on-surface: #1e293b;
+    --mat-sys-on-surface-variant: #475569;
+    --mat-sys-outline-variant: #cbd5e1;
+    --mat-sys-surface-container-high: #f1f5f9;
+    background: transparent !important;
+    color: var(--app-text) !important;
+  }
+
+  .surface .card,
+  .surface .insta-card,
+  .surface .locales-card,
+  .surface .inmueble-card-shell,
+  .surface .insta-item.central,
+  .surface .insta-item.instalacion,
+  .surface .cliente-grid-card,
+  .surface .cliente-card-v2 {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+    color: var(--app-text) !important;
+    backdrop-filter: none !important;
+  }
+
+  .surface .insta-card:hover,
+  .surface .insta-item:hover,
+  .surface .insta-item.central:hover,
+  .surface .insta-item.instalacion:hover {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1) !important;
+    transform: none;
+  }
+
+  .surface .insta-item.active,
+  .surface .insta-item.central.active,
+  .surface .insta-item.instalacion.active,
+  .surface .insta-item.instalacion.local-zona-row--selected,
+  .surface .insta-item.instalacion.inmueble-lista-row--selected {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+  }
+
+  .surface .insta-card .card-header,
+  .surface .monitor-card-header {
+    background: #f1f5f9 !important;
+    color: var(--app-text) !important;
+    border-bottom-color: #cbd5e1 !important;
+  }
+
+  .surface .monitor-head-icon {
+    background: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+  }
+
+  .surface .monitor-head-title,
+  .surface .monitor-head-client,
+  .surface .monitor-head-label,
+  .surface .monitor-head-text,
+  .surface .insta-title,
+  .surface .insta-address,
+  .surface .inmueble-name,
+  .surface .inmueble-line,
+  .surface .local-name,
+  .surface .local-zona,
+  .surface .cliente-card-role-label,
+  .surface .cliente-meta-section-title,
+  .surface .cliente-meta-label,
+  .surface .cliente-meta-value,
+  .surface .locales-card__head h5,
+  .surface .locales-board-empty__title,
+  .surface .locales-board-empty__lead,
+  .surface .locales-board-hint,
+  .surface .locales-board-hint p,
+  .surface .locales-error {
+    color: var(--app-text) !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+  }
+
+  .surface .monitor-head-label,
+  .surface .cliente-card-role-label,
+  .surface .cliente-meta-section-title,
+  .surface .cliente-meta-label,
+  .surface .insta-address,
+  .surface .inmueble-line,
+  .surface .local-zona,
+  .surface .locales-board-empty__lead,
+  .surface .locales-board-hint {
+    color: var(--app-text-muted) !important;
+  }
+
+  .surface .cliente-card-head {
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .surface .cliente-card-media,
+  .surface .local-zona-list-card .inmueble-media--icon {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .surface .local-zona-list-card .local-zona-media-icon {
+    color: #2563eb !important;
+  }
+
+  .surface .inmueble-estatus-pill {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: var(--app-text) !important;
+  }
+
+  .surface .inmueble-line mat-icon {
+    color: #2563eb !important;
+  }
+
+  /* Botones de acción en cards (Zonas / Información / Estacionamientos / Mapa) */
+  .surface .btn,
+  .surface .btn-sm,
+  .surface .btn-outline-primary {
+    background: #334155 !important;
+    border-color: #64748b !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .surface .inmueble-footer .btn.btn-sm.monitor-list-btn--estacionamiento {
+    background: #ea580c !important;
+    border-color: #fdba74 !important;
+    color: #ffffff !important;
+  }
+
+  .surface .inmueble-footer .btn.btn-sm.monitor-list-btn--efectivo {
+    background: #16a34a !important;
+    border-color: #86efac !important;
+    color: #ffffff !important;
+  }
+
+  .surface .inmueble-footer .btn.btn-sm.monitor-list-btn--credito {
+    background: #2563eb !important;
+    border-color: #93c5fd !important;
+    color: #ffffff !important;
+  }
+
+  .perm-wrapper .surface .insta-card .btn.btn-sm,
+  .perm-wrapper .surface .insta-card .btn-outline-primary.btn-sm {
+    background: #681330 !important;
+    border-color: #fda4af !important;
+    color: #ffffff !important;
+  }
+
+  .surface .map-wrapper {
+    background: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Diagrama de locales */
+  .surface .locales-card__head,
+  .surface .locales-card__body {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: var(--app-text) !important;
+  }
+
+  .surface .locales-board {
+    background-color: #eef2f7 !important;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.12) 1px, transparent 1px) !important;
+    background-size: 20px 20px !important;
+    background-position: 0 0 !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+  }
+
+  .surface .insta-body,
+  .surface .monitor-list-body {
+    scrollbar-width: thin;
+    scrollbar-color: #681330 #e2e8f0;
+  }
+
+  .surface .insta-body::-webkit-scrollbar,
+  .surface .monitor-list-body::-webkit-scrollbar {
+    width: 12px !important;
+  }
+
+  .surface .insta-body::-webkit-scrollbar-track,
+  .surface .monitor-list-body::-webkit-scrollbar-track {
+    background: #e2e8f0 !important;
+    border-radius: 10px !important;
+  }
+
+  .surface .insta-body::-webkit-scrollbar-thumb,
+  .surface .monitor-list-body::-webkit-scrollbar-thumb {
+    background: #681330 !important;
+    border-radius: 10px !important;
+    border: 2px solid #e2e8f0 !important;
+  }
+
+  .surface .locales-board-hint {
+    background: #ecfdf5 !important;
+    border-color: #6ee7b7 !important;
+    color: #065f46 !important;
+    right: 72px !important;
+    max-width: min(420px, calc(100% - 82px)) !important;
+    width: auto !important;
+  }
+
+  .surface .locales-board-hint p,
+  .surface .locales-board-hint strong {
+    color: #065f46 !important;
+  }
+
+  .surface .locales-board-hint strong {
+    color: #047857 !important;
+  }
+
+  .surface .locales-inline-editor {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12) !important;
+  }
+
+  .surface .locales-inline-editor .form-control {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+  }
+
+  .surface .locales-inline-editor .form-control::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  .surface .locales-floating-controls .btn.btn-sm,
+  .surface .locales-zoom-btn {
+    background: #334155 !important;
+    border-color: #64748b !important;
+    color: #ffffff !important;
+  }
+
+  .surface .zona-item {
+    background: #e2e8f0 !important;
+    border-color: #64748b !important;
+  }
+
+  .surface .zona-item.selected {
+    background: #cbd5e1 !important;
+    border-color: #1e293b !important;
+  }
+
+  .surface .zona-label {
+    background: #1e293b !important;
+    color: #ffffff !important;
+  }
+
+  .surface .local-item {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+  }
+
+  .surface .local-item .local-name {
+    color: var(--app-text) !important;
+  }
+
+  .surface .local-item .local-zona {
+    color: var(--app-text-muted) !important;
+  }
+
+  .surface .local-icon-wrap {
+    background: #e2e8f0 !important;
+    box-shadow: none !important;
+  }
+
+  /* ---------- Tooltips Google Maps (InfoWindow) ---------- */
+  .gm-style-iw,
+  .gm-style-iw.gm-style-iw-c {
+    background: #ffffff !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18) !important;
+  }
+
+  .gm-style .gm-style-iw-tc::after {
+    background: #ffffff !important;
+  }
+
+  .iw-card {
+    background: #ffffff !important;
+    color: var(--app-text) !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18) !important;
+  }
+
+  .iw-card__title,
+  .iw-card--local .iw-card__title,
+  .iw-card__hero-name,
+  .iw-card__body,
+  .iw-card__grid {
+    color: var(--app-text) !important;
+  }
+
+  .iw-card__eyebrow,
+  .iw-card__hero-label,
+  .iw-card__grid .iw-label,
+  .iw-card__grid dt,
+  .iw-card .iw-label,
+  .iw-line__label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .iw-line__value,
+  .iw-address {
+    color: var(--app-text) !important;
+  }
+
+  .iw-address {
+    border-top-color: #e2e8f0 !important;
+  }
+
+  .iw-card__footer {
+    border-top-color: #e2e8f0 !important;
+  }
+
+  .iw-card__head {
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .iw-card__scroll {
+    scrollbar-color: #94a3b8 #f1f5f9;
+  }
+
+  .iw-card__scroll::-webkit-scrollbar-track {
+    background: #f1f5f9 !important;
+  }
+
+  .iw-card__scroll::-webkit-scrollbar-thumb {
+    background: #94a3b8 !important;
+  }
+
+  .iw-card__hero {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .iw-chip,
+  .iw-card .iw-chip {
+    background: #ecfdf5 !important;
+    border-color: #6ee7b7 !important;
+    color: #065f46 !important;
+  }
+
+  .iw-close,
+  .iw-card .iw-close {
+    color: var(--app-text-muted) !important;
+  }
+
+  .iw-action,
+  .iw-card__footer .iw-action {
+    background: #2563eb !important;
+    border-color: #93c5fd !important;
+    color: #ffffff !important;
+  }
+
+  /* ---------- Detalle local / inmueble (mono-*) ---------- */
+  .hero-header {
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .hero-header__background {
+    background: #ffffff !important;
+  }
+
+  .hero-header__background::before {
+    opacity: 1 !important;
+    background: transparent !important;
+  }
+
+  .hero-header__accent {
+    display: none !important;
+  }
+
+  .hero-header__title {
+    background: none !important;
+    -webkit-text-fill-color: var(--app-text) !important;
+    color: var(--app-text) !important;
+  }
+
+  .hero-header__status {
+    color: #9f1239 !important;
+    background: #ffe4e6 !important;
+    border-color: #fda4af !important;
+  }
+
+  .hero-header__status--local {
+    color: var(--app-text) !important;
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .hero-header__back-btn {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+  }
+
+  .mono-shell--inmueble .hero-header {
+    border-left: 3px solid #0284c7 !important;
+  }
+
+  .mono-shell--inmueble .hero-header__background {
+    background: #ffffff !important;
+  }
+
+  .mono-shell--local .hero-header {
+    border-left: 3px solid #a855f7 !important;
+  }
+
+  .mono-shell--local .hero-header__background {
+    background: #ffffff !important;
+  }
+
+  .mono-shell--local .hero-header__back-btn {
+    background: #9333ea !important;
+    border-color: #d8b4fe !important;
+    color: #ffffff !important;
+  }
+
+  .mono-local-contrato-card__name {
+    color: var(--app-text) !important;
+  }
+
+  .mono-local-contrato-card__vinculo {
+    color: #7c3aed !important;
+  }
+
+  .mono-local-contrato-card__badge {
+    color: #065f46 !important;
+    background: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+  }
+
+  .mono-local-contrato-card__meta-row dt {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-local-contrato-card__meta-row dd {
+    color: var(--app-text) !important;
+  }
+
+  .mono-local-contrato-card__obs {
+    color: #334155 !important;
+  }
+
+  .mono-local-contrato-card__btn--primary {
+    background: #059669 !important;
+    border-color: #6ee7b7 !important;
+    color: #ffffff !important;
+  }
+
+  .mono-empty-state__lede {
+    color: #334155 !important;
+  }
+
+  .mono-zonas-total {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-zona-metrics {
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .mono-zona-metric {
+    background: #f0f9ff !important;
+    border-color: #bae6fd !important;
+  }
+
+  .mono-zona-metric__label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-zona-metric__value {
+    color: var(--app-text) !important;
+  }
+
+  .mono-zona-metric__icon {
+    background: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+  }
+
+  .mono-zona-metric__icon mat-icon,
+  .mono-zona-metric__icon .mat-icon {
+    color: #0284c7 !important;
+  }
+
+  .mono-zona-metric--accent {
+    background: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+  }
+
+  .mono-zona-metric--accent .mono-zona-metric__icon {
+    background: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+  }
+
+  .mono-zona-metric--accent .mono-zona-metric__icon mat-icon,
+  .mono-zona-metric--accent .mono-zona-metric__icon .mat-icon {
+    color: #059669 !important;
+  }
+
+  .mono-shell--local .mono-zona-metric {
+    background: #faf5ff !important;
+    border-color: #e9d5ff !important;
+  }
+
+  .mono-shell--local .mono-zona-metric__icon {
+    background: #f3e8ff !important;
+    border-color: #d8b4fe !important;
+  }
+
+  .mono-shell--local .mono-zona-metric__icon mat-icon,
+  .mono-shell--local .mono-zona-metric__icon .mat-icon {
+    color: #9333ea !important;
+  }
+
+  .mono-docs__panel,
+  .mono-docs__panel--expediente {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .mono-empty-state {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .mono-empty-state__title {
+    color: var(--app-text) !important;
+  }
+
+  .mono-empty-state__lede {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-empty-state__icon {
+    background: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+  }
+
+  .mono-empty-state__icon mat-icon,
+  .mono-empty-state__icon .mat-icon {
+    color: #0284c7 !important;
+  }
+
+  .mono-shell--local .mono-empty-state {
+    background: #faf5ff !important;
+  }
+
+  .mono-shell--local .mono-empty-state__icon {
+    background: #f3e8ff !important;
+    border-color: #d8b4fe !important;
+  }
+
+  .mono-shell--local .mono-empty-state__icon mat-icon,
+  .mono-shell--local .mono-empty-state__icon .mat-icon {
+    color: #9333ea !important;
+  }
+
+  .mono-accordion-title__label {
+    color: var(--app-text) !important;
+  }
+
+  .mono-accordion-title__meta {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-accordion .dx-accordion-item-title {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    border-left-color: #0284c7 !important;
+  }
+
+  .mono-accordion .dx-accordion-item-body {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .mono-shell--local .mono-accordion .dx-accordion-item-title {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    border-left-color: #a855f7 !important;
+  }
+
+  .mono-card,
+  .mono-block__card,
+  .mono-grid-card,
+  .mono-docs,
+  .mono-multimedia,
+  .mono-local-contrato-card,
+  .mono-local-contratos,
+  .mono-local-contrato-strip__shell {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+    color: var(--app-text) !important;
+  }
+
+  .mono-local-contratos {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .mono-local-contrato-row {
+    background: #ffffff !important;
+    border-color: #e9d5ff !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .mono-local-contrato-row__name {
+    color: var(--app-text) !important;
+  }
+
+  .mono-local-contrato-row__vinculo {
+    color: #7c3aed !important;
+  }
+
+  .mono-local-contrato-row__badge {
+    color: #065f46 !important;
+    background: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+  }
+
+  .mono-local-contrato-row__metric {
+    background: #faf5ff !important;
+    border-color: #e9d5ff !important;
+  }
+
+  .mono-local-contrato-row__metric-label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-local-contrato-row__metric-value {
+    color: var(--app-text) !important;
+  }
+
+  .mono-local-contrato-row__metric-value--money {
+    color: #15803d !important;
+  }
+
+  .mono-local-contrato-row__obs {
+    color: #334155 !important;
+    border-top-color: #e2e8f0 !important;
+  }
+
+  .mono-card__head,
+  .mono-block__head,
+  .mono-grid-card__head,
+  .mono-docs__header,
+  .mono-multimedia__head,
+  .mono-local-contratos__header {
+    background: #f1f5f9 !important;
+    border-bottom-color: #cbd5e1 !important;
+    color: var(--app-text) !important;
+
+    h5 {
+      color: var(--app-text) !important;
+    }
+  }
+
+  .mono-docs__eyebrow,
+  .mono-docs__lede,
+  .mono-local-contratos__eyebrow,
+  .mono-local-contratos__lede,
+  .mono-local-contrato-strip__eyebrow,
+  .mono-local-contrato-strip__lede,
+  .mono-local-contrato-card__vinculo,
+  .mono-local-contrato-card__meta-row dt,
+  .mono-gallery__empty,
+  .mono-docs__doc-label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-docs__title-main,
+  .mono-local-contratos__title,
+  .mono-local-contrato-strip__title,
+  .mono-local-contrato-card__name,
+  .mono-local-contrato-card__meta-row dd,
+  .mono-docs__file-name,
+  .mono-local-contrato-strip__file-name {
+    color: var(--app-text) !important;
+  }
+
+  .mono-local-contrato-card__money,
+  .mono-local-contrato-card__money--mant {
+    color: #15803d !important;
+
+    span {
+      color: var(--app-text-muted) !important;
+    }
+  }
+
+  .mono-map-shell,
+  .mono-gallery,
+  .mono-doc-image {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .mono-docs__chip,
+  .mono-docs__header-pill,
+  .mono-local-contratos__pill {
+    background: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+  }
+
+  /* Cuerpos / paneles internos (Servicios, Zonas, Pagos): no dejar navy oscuro */
+  .mono-block__body,
+  .mono-grid-card__body,
+  .mono-card__body {
+    background: #ffffff !important;
+    color: var(--app-text) !important;
+  }
+
+  .mono-block__panel,
+  .mono-block__panel--zonas,
+  .mono-block__panel--servicios-dx {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .mono-zona-block {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .mono-zona-block__head {
+    background: #f1f5f9 !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .mono-zona-block__title,
+  .mono-zona-block__stat-value,
+  .mono-zonas-total strong {
+    color: var(--app-text) !important;
+  }
+
+  .mono-zona-block__stat-label,
+  .mono-zona-block__empty,
+  .mono-zonas-total {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-table thead th {
+    color: #334155 !important;
+    background: #f1f5f9 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    border-right: 1px solid #e2e8f0 !important;
+  }
+
+  .mono-table tbody td {
+    color: var(--app-text) !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-right: 1px solid #e2e8f0 !important;
+  }
+
+  .mono-local-estatus--disponible {
+    color: #166534 !important;
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+  }
+
+  .mono-local-estatus--ocupado {
+    color: #1e40af !important;
+    background: #dbeafe !important;
+    border-color: #93c5fd !important;
+  }
+
+  .mono-local-estatus--apartado {
+    color: #92400e !important;
+    background: #fef3c7 !important;
+    border-color: #fcd34d !important;
+  }
+
+  .mono-local-estatus--baja {
+    color: #991b1b !important;
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+  }
+
+  /* Acciones de fila: sólidos (no translúcidos) */
+  .mono-grid-row-action-btn,
+  .mono-grid-row-action-btn--icon {
+    background: #4f46e5 !important;
+    border-color: #a5b4fc !important;
+    color: #ffffff !important;
+
+    mat-icon,
+    .mat-icon {
+      color: #ffffff !important;
+    }
+  }
+
+  .mono-grid-row-action-btn--view {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+  }
+
+  .mono-grid-action-btn--consult {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+  }
+
+  .mono-grid-action-btn--reset {
+    background: #16a34a !important;
+    border-color: #86efac !important;
+    color: #ffffff !important;
+  }
+
+  .mono-grid-action-btn--add {
+    background: #681330 !important;
+    border-color: #fda4af !important;
+    color: #ffffff !important;
+  }
+
+  .mono-pagos-fechas-filter__label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-pagos-fechas-filter__input {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+    color-scheme: light !important;
+  }
+
+  .mono-entity-pill {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+    box-shadow: none !important;
+  }
+
+  .mono-btn--ghost {
+    background: #64748b !important;
+    border-color: #cbd5e1 !important;
+    color: #ffffff !important;
+  }
+
+  .mono-btn--primary {
+    background: #16a34a !important;
+    border-color: #86efac !important;
+    color: #ffffff !important;
+  }
+
+  /* Base sin fondo: no pisar --consult / --reset / --add */
+  .mono-grid-action-btn {
+    color: #ffffff !important;
+  }
+
+  /* ----- Inmueble: borde azul; cabeceras neutras (como oscuro) ----- */
+  .mono-shell--inmueble .mono-card,
+  .mono-shell--inmueble .mono-docs,
+  .mono-shell--inmueble .mono-block__card,
+  .mono-shell--inmueble .mono-grid-card,
+  .mono-shell--inmueble .mono-multimedia {
+    border-left: 3px solid #0284c7 !important;
+  }
+
+  .mono-shell--inmueble .mono-card__head,
+  .mono-shell--inmueble .mono-docs__header,
+  .mono-shell--inmueble .mono-block__head,
+  .mono-shell--inmueble .mono-grid-card__head,
+  .mono-shell--inmueble .mono-multimedia__head,
+  .mono-shell--inmueble .mono-local-contratos__header {
+    background: #f1f5f9 !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .mono-shell--inmueble .mono-entity-pill {
+    background: #e0f2fe !important;
+    border-color: #38bdf8 !important;
+    color: #075985 !important;
+  }
+
+  .mono-shell--inmueble .hero-header__edit-btn {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+  }
+
+  .mono-shell--inmueble .mono-zona-block {
+    border-color: #cbd5e1 !important;
+  }
+
+  .mono-shell--inmueble .mono-zona-block__head {
+    background: #f8fafc !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .mono-shell--inmueble .mono-grid-row-action-btn,
+  .mono-shell--inmueble .mono-grid-row-action-btn--icon {
+    background: #0284c7 !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+
+    mat-icon,
+    .mat-icon {
+      color: #ffffff !important;
+    }
+  }
+
+  /* ----- Local: borde morado; cabeceras neutras ----- */
+  .mono-shell--local .mono-card,
+  .mono-shell--local .mono-docs,
+  .mono-shell--local .mono-block__card,
+  .mono-shell--local .mono-grid-card,
+  .mono-shell--local .mono-multimedia {
+    border-left: 3px solid #a855f7 !important;
+  }
+
+  .mono-shell--local .mono-card__head,
+  .mono-shell--local .mono-docs__header,
+  .mono-shell--local .mono-block__head,
+  .mono-shell--local .mono-grid-card__head,
+  .mono-shell--local .mono-multimedia__head,
+  .mono-shell--local .mono-local-contratos__header {
+    background: #f1f5f9 !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .mono-shell--local .mono-entity-pill {
+    background: #f3e8ff !important;
+    border-color: #c084fc !important;
+    color: #6b21a8 !important;
+  }
+
+  .mono-shell--local .hero-header__edit-btn {
+    background: #9333ea !important;
+    border-color: #d8b4fe !important;
+    color: #ffffff !important;
+  }
+
+  .mono-shell--local .mono-zona-block {
+    border-color: #cbd5e1 !important;
+  }
+
+  .mono-shell--local .mono-zona-block__head {
+    background: #f8fafc !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+
+  .mono-shell--local .mono-grid-row-action-btn,
+  .mono-shell--local .mono-grid-row-action-btn--icon {
+    background: #9333ea !important;
+    border-color: #d8b4fe !important;
+    color: #ffffff !important;
+
+    mat-icon,
+    .mat-icon {
+      color: #ffffff !important;
+    }
+  }
+
+  /* Grids dentro de cards de detalle: títulos nunca blancos */
+  .mono-grid-card .dx-datagrid,
+  .mono-block__card .dx-datagrid,
+  .mono-block__panel--servicios-dx .dx-datagrid,
+  .mono-grid-card .dx-datagrid-headers,
+  .mono-block__card .dx-datagrid-headers,
+  .mono-block__panel--servicios-dx .dx-datagrid-headers,
+  .mono-grid-card .dx-datagrid-headers .dx-header-row > td,
+  .mono-block__card .dx-datagrid-headers .dx-header-row > td,
+  .mono-block__panel--servicios-dx .dx-header-row > td,
+  .mono-grid-card .dx-datagrid-headers .dx-datagrid-text-content,
+  .mono-block__card .dx-datagrid-headers .dx-datagrid-text-content,
+  .mono-block__panel--servicios-dx .dx-datagrid-text-content,
+  .mono-grid-card .dx-datagrid-rowsview .dx-row > td,
+  .mono-block__card .dx-datagrid-rowsview .dx-row > td,
+  .mono-block__panel--servicios-dx .dx-data-row > td {
+    background-color: #ffffff !important;
+    color: var(--app-text) !important;
+  }
+
+  .mono-grid-card .dx-datagrid-headers,
+  .mono-block__card .dx-datagrid-headers,
+  .mono-block__panel--servicios-dx .dx-datagrid-headers,
+  .mono-grid-card .dx-datagrid-headers .dx-header-row > td,
+  .mono-block__card .dx-datagrid-headers .dx-header-row > td,
+  .mono-block__panel--servicios-dx .dx-header-row > td {
+    background-color: #f1f5f9 !important;
+    color: var(--app-text) !important;
+  }
+
+  .mono-grid-card .dx-row-alt > td,
+  .mono-block__card .dx-row-alt > td,
+  .mono-block__panel--servicios-dx .dx-row-alt > td {
+    background-color: #f8fafc !important;
+  }
+
+  .mono-grid-card .dx-datagrid-nodata,
+  .mono-block__card .dx-datagrid-nodata,
+  .mono-block__panel--servicios-dx .dx-datagrid-nodata {
+    color: var(--app-text-muted) !important;
+  }
+
+  /* Filtros de pagos en detalle (reutilizan hist-renta / inputs oscuros) */
+  .mono-grid-card .hist-renta-filtro-fechas__label,
+  .mono-block__card .hist-renta-filtro-fechas__label {
+    color: var(--app-text-muted) !important;
+  }
+
+  .mono-grid-card .hist-renta-filtro-fechas__input,
+  .mono-block__card .hist-renta-filtro-fechas__input,
+  .mono-grid-card input[type='date'],
+  .mono-block__card input[type='date'],
+  .mono-grid-card select.form-select,
+  .mono-block__card select.form-select {
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: var(--app-text) !important;
+    color-scheme: light !important;
+  }
+
+  /* Hub pagos — segmentos */
+  .operacion-pagos-hub__segmentos {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .operacion-pagos-hub__segmento {
+    color: var(--app-text) !important;
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .operacion-pagos-hub__segmento:hover {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .operacion-pagos-hub__segmento--activo,
+  .operacion-pagos-hub__segmento--renta {
+    background: #001c6a !important;
+    border-color: #3b82f6 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(0, 28, 106, 0.2) !important;
+  }
+
+  .operacion-pagos-hub__segmento-titulo {
+    color: inherit !important;
+  }
+
+  .operacion-pagos-hub__segmento-desc {
+    color: #64748b !important;
+  }
+
+  .operacion-pagos-hub__segmento--activo .operacion-pagos-hub__segmento-desc,
+  .operacion-pagos-hub__segmento--renta .operacion-pagos-hub__segmento-desc {
+    color: rgba(255, 255, 255, 0.78) !important;
+  }
+
+  .operacion-pagos-hub__segmento-icono {
+    background: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+
+    mat-icon {
+      color: #0369a1 !important;
+    }
+  }
+
+  .operacion-pagos-hub__segmento--activo .operacion-pagos-hub__segmento-icono,
+  .operacion-pagos-hub__segmento--renta .operacion-pagos-hub__segmento-icono {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+
+    mat-icon {
+      color: #ffffff !important;
+    }
+  }
+
+  .operacion-pagos-hub__lede {
+    color: var(--app-text-muted) !important;
+  }
+}

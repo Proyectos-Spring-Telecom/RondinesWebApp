@@ -1,0 +1,502 @@
+<div [@routeAnimation] class="card card--panel perm-wrapper">
+  <header class="perm-head" role="region" aria-label="Sección: Propiedades">
+    <div class="perm-head__icon" aria-hidden="true">
+      <mat-icon>business</mat-icon>
+
+    </div>
+
+    <div class="perm-head__text">
+      <span class="eyebrow">Sección</span>
+      <h2>Arrendadores</h2>
+    </div>
+
+    <nav class="perm-head__crumbs" aria-label="Ruta">
+      <span class="crumb">Operación</span>
+      <span class="sep">/</span>
+      <span class="crumb active">Arrendadores</span>
+    </nav>
+  </header>
+
+  <div class="surface monitor-flow-surface">
+    <div class="monitor-flow-viewport">
+      <div *ngIf="flowMode === 'inmuebles'" class="monitor-flow-panel"
+        [class.monitor-anim-fwd]="listNavDirection === 'forward'"
+        [class.monitor-anim-back]="listNavDirection === 'back'"
+        [@monitorListPanel]="monitorListLevel">
+      <div class="row g-2 g-md-3 monitor-inmuebles-split">
+        <div class="col-12 col-lg-5 monitor-inmuebles-split__panel-left">
+          <div class="h-100 d-flex flex-column">
+            <div class="card-header monitor-card-header">
+              <div class="monitor-head-wrap w-100" [@monitorModeHeader]="monitorListLevel">
+                <div class="monitor-head-icon" aria-hidden="true">
+                  <mat-icon>home_work</mat-icon>
+                </div>
+                <div class="monitor-head-title">
+                  <h6 class="monitor-head-text m-0">
+                    <span class="monitor-head-label">{{ zonasViewActive ? 'Locales:' : 'Inmuebles:' }}</span>
+                    <span class="monitor-head-client">{{ nombreInmuebleCabeceraLocales }}</span>
+                  </h6>
+                </div>
+                <div class="monitor-head-actions">
+                  <button *ngIf="zonasViewActive" type="button"
+                    class="btn btn-sm monitor-head-btn monitor-head-btn--violet"
+                    (click)="volverListaInmueblesDesdeZonas()">
+                    Inmuebles
+                  </button>
+                  <button type="button" class="btn btn-sm monitor-head-btn monitor-head-btn--amber"
+                    (click)="goToCentrales()">
+                    Arrendadores
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body insta-body monitor-list-body"
+              [class.monitor-list-body--detail-leave]="navigatingToDetail"
+              [@monitorListSwap]="monitorListLevel">
+              <div class="monitor-list-viewport">
+              <div *ngIf="zonasViewActive" class="monitor-list-pane monitor-list-pane--locales"
+                [class.monitor-anim-fwd]="listNavDirection === 'forward'"
+                [class.monitor-anim-back]="listNavDirection === 'back'"
+                [@monitorListInner]="'locales'">
+                <div class="text-center py-4 text-muted" *ngIf="cargandoLocalesInmueble">
+                  Cargando locales…
+                </div>
+                <ng-container *ngIf="!cargandoLocalesInmueble && localesZonasLista.length > 0">
+                  <div class="insta-item instalacion"
+                    *ngFor="let loc of localesZonasLista; let li = index; trackBy: trackByLocalEnZonas"
+                    [@monitorItemIn] [attr.id]="idAtributoFilaListaLocal(loc, li)"
+                    [class.local-zona-row--selected]="isLocalResaltadoEnListaZonas(loc, li)"
+                    (click)="onListaLocalRowClick(loc, li)">
+                    <div class="inmueble-card-shell local-zona-list-card">
+                      <div [@localCardInfo]="localListaAnimKey(loc, li)">
+                        <div class="inmueble-content-grid local-zona-content-grid">
+                          <div class="inmueble-media"
+                            [class.inmueble-media--icon]="localMuestraIconoDisponible(loc)">
+                            <span *ngIf="localMuestraIconoDisponible(loc)" class="local-zona-media-icon"
+                              aria-hidden="true">
+                              <mat-icon>storefront</mat-icon>
+                            </span>
+                            <img *ngIf="!localMuestraIconoDisponible(loc)"
+                              [src]="getImagenFachadaLocalLista(loc)"
+                              [attr.alt]="'Fachada — ' + getNombreLocalEnLista(loc)" />
+                          </div>
+
+                          <div class="inmueble-info">
+                            <div class="inmueble-top inmueble-top--local">
+                              <div class="inmueble-name text-truncate">{{ getNombreLocalEnLista(loc) }}</div>
+                              <span class="inmueble-status inmueble-status--inline"
+                                [ngClass]="getEstadoChipClassLista(loc)">
+                                {{ getOcupacionEtiquetaLista(loc) }}
+                              </span>
+                            </div>
+                            <div class="local-zona-meta-wrap">
+                              <div class="inmueble-line" *ngIf="getOcupanteLocalLista(loc) as arrendatarioNom">
+                                <strong>Arrendatario:</strong> {{ arrendatarioNom }}
+                              </div>
+                              <div class="inmueble-line" *ngIf="loc.zonaPrincipal">
+                                <strong>Zona:</strong> {{ loc.zonaPrincipal }}
+                              </div>
+                              <div class="inmueble-line" *ngIf="loc.giro">
+                                <strong>Giro:</strong> {{ loc.giro }}
+                              </div>
+                              <div class="inmueble-line" *ngIf="loc.rentaFmt">
+                                <strong>{{ localTieneInformacion(loc) ? 'Renta:' : 'Mensualidad:' }}</strong>
+                                {{ loc.rentaFmt }}
+                                <ng-container *ngIf="localTieneInformacion(loc) && loc.monedaContrato">
+                                  ({{ loc.monedaContrato }})
+                                </ng-container>
+                              </div>
+                              <div class="inmueble-line" *ngIf="localTieneInformacion(loc) && loc.rentaTotalFmt">
+                                <strong>Total contrato:</strong> {{ loc.rentaTotalFmt }}
+                              </div>
+                              <div class="inmueble-line" *ngIf="localTieneInformacion(loc) && loc.vigenciaTexto">
+                                <strong>Vigencia:</strong> {{ loc.vigenciaTexto }}
+                              </div>
+                              <div class="inmueble-line" *ngIf="localTieneInformacion(loc) && loc.representanteLegal">
+                                <strong>Representante legal:</strong> {{ loc.representanteLegal }}
+                              </div>
+                              <div class="inmueble-line"
+                                *ngIf="localTieneInformacion(loc) && loc.telefonoRepresentante">
+                                <strong>Teléfono del representante:</strong> {{ loc.telefonoRepresentante }}
+                              </div>
+                              <div class="inmueble-line" *ngIf="loc.metrosRentadosTexto">
+                                <strong>{{ localTieneInformacion(loc) ? 'Superficie rentada:' : 'Superficie:' }}</strong>
+                                {{ loc.metrosRentadosTexto }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="inmueble-footer d-flex flex-wrap gap-2 mt-2 justify-content-end">
+                        <button type="button" class="btn btn-sm monitor-list-btn monitor-list-btn--efectivo"
+                          (click)="toggleVistaLocal(loc, li, $event)">
+                          {{ isLocalVisibleEnMapa(loc, li) ? 'Diagrama' : 'Mapa' }}
+                        </button>
+                        <button *ngIf="localTieneInformacion(loc)" type="button"
+                          class="btn btn-sm monitor-list-btn monitor-list-btn--credito"
+                          (click)="onInfoLocal(loc, $event)">Información</button>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+                <div class="empty-inmuebles-arrendador"
+                  *ngIf="!cargandoLocalesInmueble && localesZonasLista.length === 0"
+                  role="status" aria-live="polite">
+                  <div class="empty-inmuebles-arrendador__glow" aria-hidden="true"></div>
+                  <div class="empty-inmuebles-arrendador__art" aria-hidden="true">
+                    <span class="empty-inmuebles-arrendador__ring"></span>
+                    <span class="empty-inmuebles-arrendador__ring empty-inmuebles-arrendador__ring--mid"></span>
+                    <span class="empty-inmuebles-arrendador__icon-wrap">
+                      <mat-icon class="empty-inmuebles-arrendador__icon">maps_home_work</mat-icon>
+                    </span>
+                  </div>
+                  <div class="empty-inmuebles-arrendador__text">
+                    <p class="empty-inmuebles-arrendador__title">Tu lista de locales está vacía</p>
+                    <p class="empty-inmuebles-arrendador__lead">
+                      Los registros aparecerán automáticamente en esta sección conforme se agreguen locales al inmueble
+                      <strong>{{ nombreInmuebleCabeceraLocales }}</strong>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="!zonasViewActive" class="monitor-list-pane monitor-list-pane--inmuebles"
+                [class.monitor-anim-fwd]="listNavDirection === 'forward'"
+                [class.monitor-anim-back]="listNavDirection === 'back'"
+                [@monitorListInner]="'inmuebles'">
+              <div class="text-center py-4 text-muted" *ngIf="cargandoInmueblesArrendador">
+                Cargando inmuebles…
+              </div>
+              <ng-container *ngIf="!cargandoInmueblesArrendador && listaVisible.length > 0; else noInstalacionesTpl">
+                <div class="insta-item" *ngFor="let item of listaVisible; let i = index" [@monitorItemIn]
+                  [class.central]="viewMode === 'centrales'" [class.instalacion]="viewMode === 'instalaciones'"
+                  [class.active]="viewMode === 'centrales' && item.id === selectedId"
+                  [class.inmueble-lista-row--selected]="viewMode === 'instalaciones' && isInmuebleResaltadoEnLista(item, i)"
+                  [attr.id]="viewMode === 'instalaciones' ? idAtributoFilaListaInmueble(item, i) : null"
+                  (click)="viewMode === 'instalaciones' ? onListaInmuebleRowClick(item, i) : selectInstalacion(item, i)">
+                  <div class="inmueble-card-shell">
+                    <div class="inmueble-content-grid">
+                      <div class="inmueble-media"
+                        [class.inmueble-media--icon]="inmuebleMuestraIcono(item)">
+                        <span *ngIf="inmuebleMuestraIcono(item)" class="inmueble-media-icon" aria-hidden="true">
+                          <mat-icon>storefront</mat-icon>
+                        </span>
+                        <img *ngIf="!inmuebleMuestraIcono(item)"
+                          [src]="getImagenInmuebleCard(item, i)"
+                          [attr.alt]="'Fachada — ' + (item.nombreDepartamento || item.nombreInstalacion || 'Inmueble')"
+                          (error)="onErrorImagenInmueble(item)" />
+                      </div>
+
+                      <div class="inmueble-info">
+                        <div class="inmueble-top">
+                          <div class="inmueble-name">
+                            {{ item.nombreDepartamento || item.nombreInstalacion || 'Inmueble' }}
+                          </div>
+                          <div class="inmueble-estatus-pill" *ngIf="item.estatusLabel && item.estatusLabel !== '—'"
+                            [class.inmueble-estatus-pill--activo]="item.estatus === 1"
+                            [class.inmueble-estatus-pill--inactivo]="item.estatus === 0">
+                            <span>{{ item.estatusLabel }}</span>
+                          </div>
+                        </div>
+                        <div class="inmueble-line mt-1" *ngIf="item.direccion">
+                          <strong>Dirección:</strong> {{ item.direccion }}
+                        </div>
+                        <div class="inmueble-line" *ngIf="item.fechaInicio || item.fechaFin || vigenciaInmuebleCard(item)">
+                          <strong>Vigencia: </strong> 
+                          <ng-container *ngIf="item.fechaInicio">{{ item.fechaInicio }}</ng-container>
+                          <span class="m-x-8" *ngIf="item.fechaInicio && item.fechaFin">|</span>
+                          <ng-container *ngIf="item.fechaFin">{{ item.fechaFin }}</ng-container>
+                          <ng-container *ngIf="vigenciaInmuebleCard(item) as vig">
+                            <span class="m-x-8" *ngIf="item.fechaInicio || item.fechaFin">·</span>
+                            {{ vig }} {{ vig === '1' ? 'año' : 'años' }}
+                          </ng-container>
+                        </div>
+                        <div class="inmueble-line">
+                          <mat-icon>person</mat-icon>
+                          <span>Arrendador: {{ item.arrendador || selectedCentral?.nombreCliente || '—' }}</span>
+                        </div>
+                        <div class="inmueble-line"
+                          *ngIf="item.estatusInmuebleTipoLabel && item.estatusInmuebleTipoLabel !== 'Sin estatus'">
+                          <mat-icon>home_work</mat-icon>
+                          <span>Tipo: {{ item.estatusInmuebleTipoLabel }}</span>
+                        </div>
+                        <div class="inmueble-line" *ngIf="item.nombreRepresentante">
+                          <mat-icon>badge</mat-icon>
+                          <span>Representante: {{ item.nombreRepresentante }}</span>
+                        </div>
+                        <div class="inmueble-line"
+                          *ngIf="item.numZonas != null || item.numServicios != null">
+                          <mat-icon>layers</mat-icon>
+                          <span>{{ item.numZonas ?? 0 }} zona(s) · {{ item.numServicios ?? 0 }} servicio(s)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="inmueble-footer d-flex flex-wrap gap-2 ms-auto">
+                      <!-- <button type="button" class="btn btn-sm"
+                        (click)="selectInstalacion(item, i); $event.stopPropagation()">
+                        Centrar
+                      </button> -->
+                      <button type="button" class="btn btn-sm monitor-list-btn monitor-list-btn--estacionamiento"
+                        (click)="irAEstacionamientosDesdeInmueble(item, $event)">
+                        Estacionamientos
+                      </button>
+                      <button type="button" class="btn btn-sm monitor-list-btn monitor-list-btn--efectivo"
+                        (click)="abrirZonasInmueble(item); $event.stopPropagation()">
+                        Zonas
+                      </button>
+                      <button type="button" class="btn btn-sm monitor-list-btn monitor-list-btn--credito"
+                        (click)="irADetalleInmueble(item, $event)">
+                        Información
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+              <ng-template #noInstalacionesTpl>
+                <div class="empty-inmuebles-arrendador"
+                  *ngIf="!cargandoInmueblesArrendador && listaVisible.length === 0 && selectedCentral">
+                  <div class="empty-inmuebles-arrendador__glow" aria-hidden="true"></div>
+                  <div class="empty-inmuebles-arrendador__art" aria-hidden="true">
+                    <span class="empty-inmuebles-arrendador__ring"></span>
+                    <span class="empty-inmuebles-arrendador__ring empty-inmuebles-arrendador__ring--mid"></span>
+                    <span class="empty-inmuebles-arrendador__icon-wrap">
+                      <mat-icon class="empty-inmuebles-arrendador__icon">maps_home_work</mat-icon>
+                    </span>
+                  </div>
+                  <div class="empty-inmuebles-arrendador__text">
+                    <p class="empty-inmuebles-arrendador__title">Tu lista de inmuebles está vacía</p>
+                    <p class="empty-inmuebles-arrendador__lead">Los registros aparecerán automáticamente en esta sección conforme se agreguen al sistema.</p>
+                  </div>
+                </div>
+              </ng-template>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7 monitor-inmuebles-split__panel-right">
+          <div class="monitor-right-viewport h-100">
+          <div class="map-wrapper" *ngIf="rightPanelMode === 'mapa'"
+            [class.monitor-anim-fwd]="listNavDirection === 'forward'"
+            [class.monitor-anim-back]="listNavDirection === 'back'"
+            [@monitorRightPanel]="'mapa'">
+            <!-- <button *ngIf="zonasViewActive && mapScopeMode === 'locales'" type="button"
+              class="btn btn-sm map-back-to-diagram" (click)="volverDiagramaDesdeMapaLocal()">
+              Volver al diagrama
+            </button> -->
+            <div id="map"></div>
+          </div>
+            <div class="locales-wrapper" *ngIf="rightPanelMode === 'locales'"
+              [class.monitor-anim-fwd]="listNavDirection === 'forward'"
+              [class.monitor-anim-back]="listNavDirection === 'back'"
+              [@monitorRightPanel]="'locales'">
+              <div class="locales-card">
+                <div class="locales-card__head">
+                  <h5 class="m-0">Locales del Inmueble</h5>
+                  <div class="locales-layout-actions d-flex flex-wrap gap-2">
+                    <button type="button"
+                      class="btn btn-sm monitor-list-btn monitor-list-btn--efectivo locales-layout-btn locales-layout-btn--save"
+                      [disabled]="diagramaMapaVacio || !uiState.dirty || uiState.saving" (click)="saveLayout()">
+                      {{ uiState.saving ? 'Guardando…' : 'Guardar' }}
+                    </button>
+                    <button type="button"
+                      class="btn btn-sm monitor-list-btn locales-layout-btn locales-layout-btn--restore"
+                      [disabled]="!uiState.dirty || uiState.saving" (click)="restoreLastSavedLayout()">
+                      Restaurar
+                    </button>
+                  </div>
+                </div>
+                <div class="locales-card__body">
+                  <!-- <div class="locales-meta d-flex justify-content-between align-items-center mb-2">
+                    <p class="m-0">
+                      Inmueble:
+                      <strong>{{ selectedInmuebleForLocales?.nombreDepartamento ||
+                        selectedInmuebleForLocales?.nombreInstalacion || selectedCentral?.nombreCliente || 'Sin nombre'
+                        }}</strong>
+                    </p>
+                    <div class="small">
+                      Zoom: {{ zoom | number:'1.0-2' }}x
+                      <span class="ms-2" [class.text-warning]="uiState.dirty">Dirty: {{ uiState.dirty ? 'Sí' : 'No'
+                        }}</span>
+                    </div>
+                  </div> -->
+                  <div class="locales-error" *ngIf="uiState.error">{{ uiState.error }}</div>
+
+                  <div class="locales-board" (mousedown)="!diagramaMapaVacio && startPan($event)"
+                    (mousemove)="onDragMove($event)" (mouseup)="onDragEnd(); endPan()"
+                    (mouseleave)="onDragEnd(); endPan()" (wheel)="!diagramaMapaVacio && onLayoutWheel($event)"
+                    (click)="clearSelection(); closeInlineEditors()">
+                    <div class="locales-board-loading text-muted" *ngIf="uiState.loading" role="status">
+                      Cargando plano del inmueble…
+                    </div>
+                    <div class="locales-board-empty" *ngIf="!uiState.loading && diagramaMapaVacio"
+                      role="status" aria-live="polite">
+                      <mat-icon class="locales-board-empty__icon" aria-hidden="true">maps_home_work</mat-icon>
+                      <p class="locales-board-empty__title">Sin zonas ni locales</p>
+                      <p class="locales-board-empty__lead">
+                        Este inmueble aún no tiene zonas ni locales en el catálogo.
+                        Cuando se registren, podrá armar el diagrama desde esta vista.
+                      </p>
+                    </div>
+                    <div class="locales-board-hint" *ngIf="!uiState.loading && diagramaPlanoDesdeCatalogo"
+                      role="note">
+                      <mat-icon aria-hidden="true">touch_app</mat-icon>
+                      <p>
+                        Aún no hay plano guardado. Ordene las zonas y locales en el diagrama
+                        y pulse <strong>Guardar</strong> para conservar el diseño.
+                      </p>
+                    </div>
+                    <div class="locales-floating-controls" *ngIf="!diagramaMapaVacio && !uiState.loading">
+                      <div class="locales-inline-editor" [@inlineEditorPop] *ngIf="showZoneNameEditor"
+                        (click)="$event.stopPropagation()">
+                        <input type="text" class="form-control form-control-sm"
+                          placeholder="Nombre de la zona" [(ngModel)]="zoneNameDraft"
+                          (keydown.enter)="applyRenameZonaSelected()" />
+                        <div class="d-flex gap-1 mt-1">
+                          <button type="button" class="btn btn-sm monitor-list-btn monitor-list-btn--efectivo"
+                            [disabled]="!zoneNameDraft.trim()" (click)="applyRenameZonaSelected()">
+                            Renombrar
+                          </button>
+                          <button type="button" class="btn btn-sm monitor-list-btn"
+                            (click)="closeInlineEditors()">Cancelar</button>
+                        </div>
+                      </div>
+                      <div class="locales-zoom-stack">
+                        <button type="button" class="btn btn-sm locales-zoom-btn"
+                          (click)="zoomIn(); $event.stopPropagation()">+</button>
+                        <button type="button" class="btn btn-sm locales-zoom-btn"
+                          (click)="zoomOut(); $event.stopPropagation()">-</button>
+                      </div>
+                    </div>
+                    <div class="locales-stage" *ngIf="!diagramaMapaVacio && !uiState.loading"
+                      [style.width.px]="visualLayout.canvas.width"
+                      [style.height.px]="visualLayout.canvas.height"
+                      [style.transform]="'translate(' + pan.x + 'px,' + pan.y + 'px) scale(' + zoom + ')'">
+                      <div class="zona-item" *ngFor="let zona of visualLayout.zonas; trackBy: trackByZona"
+                        [class.selected]="zona.id === selectedZoneId" [style.left.px]="zona.x" [style.top.px]="zona.y"
+                        [style.width.px]="zona.width" [style.height.px]="zona.height"
+                        (mousedown)="onZoneDragStart($event, zona)"
+                        (click)="selectedZoneId = zona.id; $event.stopPropagation()"
+                        (dblclick)="renameZona(zona); $event.stopPropagation()">
+                        <span class="zona-label">{{ zona.nombre }}</span>
+                        <span *ngFor="let handle of getZoneResizeHandles()" class="zona-resize-handle"
+                          [ngClass]="getZoneHandleClass(handle)"
+                          (mousedown)="startResizeZona($event, zona, handle)"></span>
+                      </div>
+
+                      <div class="local-item" *ngFor="let local of visualLayout.locales; trackBy: trackByLocal"
+                        [ngClass]="getLocalClasses(local)" [style.left.px]="local.x" [style.top.px]="local.y"
+                        [style.width.px]="local.width" [style.height.px]="local.height"
+                        (mousedown)="onDragStart($event, local)"
+                        (click)="selectLocal(local.id); $event.stopPropagation()">
+                        <span class="local-diagram-status inmueble-status" [ngClass]="claseEstadoDiagrama(local)"
+                          [attr.title]="etiquetaEstadoDiagrama(local)">{{ etiquetaEstadoDiagrama(local) }}</span>
+                        <div class="local-icon-wrap">
+                          <img src="assets/images/svgs/icon-office-bag-2.svg" alt="Local" />
+                        </div>
+                        <div class="local-name">{{ local.nombre }}</div>
+                        <div class="local-zona">{{ local.zonaId || 'Sin zona' }}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div *ngIf="flowMode === 'clientes'" class="monitor-flow-panel monitor-flow-panel--clientes p-3"
+        [class.monitor-anim-fwd]="listNavDirection === 'forward'"
+        [class.monitor-anim-back]="listNavDirection === 'back'"
+        [@monitorListPanel]="'clientes'">
+        <div class="clientes-flow-head mb-2">
+          <div class="clientes-search" role="search">
+            <label class="clientes-search-label" for="clientesSearchInput">Buscar arrendador</label>
+            <div class="clientes-search-field">
+              <span class="clientes-search-icon" aria-hidden="true">
+                <mat-icon>search</mat-icon>
+              </span>
+              <input id="clientesSearchInput" type="search" class="clientes-search-input"
+                placeholder="Nombre, encargado o ubicación…" [(ngModel)]="clienteSearchTerm"
+                autocomplete="off" spellcheck="false" />
+              <button type="button" class="clientes-search-clear"
+                *ngIf="clienteSearchTerm.trim().length > 0" (click)="limpiarBusquedaClientes()"
+                aria-label="Limpiar búsqueda">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+            <!-- <p class="clientes-search-meta" *ngIf="!cargandoClientes && listaInstalaciones.length > 0">
+              <span>{{ clientesFiltrados.length }}</span>
+              de {{ listaInstalaciones.length }} arrendadores
+            </p> -->
+          </div>
+        </div>
+        <div class="text-center py-4 text-muted" *ngIf="cargandoClientes">
+          Cargando arrendadores…
+        </div>
+        <div class="insta-empty" *ngIf="!cargandoClientes && clientesFiltrados.length === 0">
+          <div class="insta-empty-icon">
+            <mat-icon>{{ errorCargaArrendadores ? 'error_outline' : 'business' }}</mat-icon>
+          </div>
+          <div class="insta-empty-text">
+            <h6>{{ errorCargaArrendadores ? 'Error al cargar arrendadores' : 'Sin arrendadores' }}</h6>
+            <p *ngIf="errorCargaArrendadores">
+              No se pudo obtener el listado desde el servidor. Verifica la conexión o contacta al administrador.
+            </p>
+            <p *ngIf="!errorCargaArrendadores && clienteSearchTerm.trim().length > 0">
+              No hay arrendadores que coincidan con la búsqueda.
+            </p>
+            <p *ngIf="!errorCargaArrendadores && clienteSearchTerm.trim().length === 0">
+              No hay arrendadores registrados en el sistema.
+            </p>
+          </div>
+        </div>
+        <div class="clientes-cards-grid"
+          *ngIf="!cargandoClientes && clientesFiltrados.length > 0">
+          <div class="clientes-cards-grid__item" *ngFor="let cliente of clientesFiltrados">
+            <div class="inmueble-card-shell cliente-grid-card cliente-card-v2">
+              <div class="cliente-card-body-stack">
+                <header class="cliente-card-head">
+                  <div class="cliente-card-media">
+                    <img *ngIf="getImagenClienteCard(cliente) as imgCliente" [src]="imgCliente"
+                      [attr.alt]="'Logo — ' + (cliente?.nombreCliente || cliente?.nombre || 'Arrendador')" />
+                  </div>
+                  <div class="cliente-card-head-main">
+                    <span class="cliente-card-role-label">Arrendador</span>
+                    <h3 class="cliente-card-title">{{ cliente?.nombreCliente || cliente?.nombre || 'Arrendador' }}</h3>
+                  </div>
+                </header>
+
+                <section class="cliente-card-block cliente-card-block--tight"
+                  *ngIf="getClienteInfoEntries(cliente, ['nombreCliente', 'direccion']).length > 0">
+                  <div class="cliente-meta-grid" role="list">
+                    <div class="cliente-meta-pair"
+                      *ngFor="let info of getClienteInfoEntries(cliente, ['nombreCliente', 'direccion']) | slice:0:10"
+                      role="listitem">
+                      <span class="cliente-meta-label">{{ info.key }}</span>
+                      <p class="cliente-meta-value">{{ info.value }}</p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <section class="cliente-card-block cliente-card-block--tight cliente-card-block--ubicacion">
+                <div class="cliente-ubicacion-grid">
+                  <div class="cliente-ubicacion-actions">
+                    <button type="button" class="btn cliente-action-btn cliente-inmuebles-btn"
+                      [disabled]="cargandoInmueblesArrendador" (click)="seleccionarCliente(cliente)">
+                      Propiedades
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

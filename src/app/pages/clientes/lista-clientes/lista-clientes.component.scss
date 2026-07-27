@@ -1,0 +1,76 @@
+@import '../../inmuebles/lista-inmuebles/lista-inmuebles.component.scss';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.inm-lista {
+  min-width: 0;
+}
+
+.inm-lista .surface {
+  min-width: 0;
+}
+
+.inm-lista__toolbar {
+  gap: 0.5rem !important;
+}
+
+@media (max-width: 767.98px) {
+  .inm-lista__toolbar {
+    justify-content: center !important;
+  }
+
+  .inm-lista__toolbar .mat-mdc-unelevated-button,
+  .inm-lista__toolbar button.mat-mdc-button-base {
+    flex: 1 1 auto;
+    min-width: min(100%, 200px);
+  }
+}
+
+@media (max-width: 480px) {
+  .inm-lista__toolbar .mat-mdc-unelevated-button,
+  .inm-lista__toolbar button.mat-mdc-button-base {
+    min-width: 100%;
+  }
+}
+
+.inm-lista-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.inm-lista-logo__img {
+  display: block;
+  padding: 5px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid rgba(130, 160, 255, 0.22);
+  background: rgba(8, 12, 20, 0.65);
+}
+
+.inm-lista-logo__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid rgba(130, 160, 255, 0.22);
+  background: rgba(8, 12, 20, 0.65);
+  color: #8ea5ff;
+  text-decoration: none;
+}
+
+.inm-lista-logo__empty {
+  color: #8f9bc4;
+  font-size: 0.85rem;
+}
+
+.inm-lista-logo__img--placeholder {
+  opacity: 0.55;
+}

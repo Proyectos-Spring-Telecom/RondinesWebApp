@@ -1,0 +1,38 @@
+html.light-theme {
+  color-scheme: light;
+  --mat-sys-corner-small: 10px;
+  --mat-sys-background: #eef5f9;
+  --mat-sys-surface-bright: #f2f2f2;
+  --mat-sys-surface: #fff;
+  --mat-sys-surface-container: #fff;
+  --mat-sys-surface-container-low: #fff;
+  --mat-sys-surface-container-lowest: #768b9e;
+  --mat-sys-on-background: #1e293b;
+  /* Botones filled: texto/icono blanco (evitar primary-container claro + texto oscuro de M3) */
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-on-error: #ffffff;
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-primary-container: #2563eb;
+  --mat-sys-on-primary-container: #ffffff;
+  --mat-sys-secondary-container: #681330;
+  --mat-sys-on-secondary-container: #ffffff;
+  --mat-sys-error-container: #dc2626;
+  --mat-sys-on-error-container: #ffffff;
+  --mat-sys-outline: #dbe4ee;
+  --mat-sys-outline-variant: #dbe4ee;
+  --mat-form-field-outlined-hover-outline-color: #cbd5e1;
+  --mat-checkbox-unselected-hover-state-layer-color: #f1f5f9;
+  --mat-menu-item-hover-state-layer-color: #f1f5f9;
+  --mat-button-toggle-state-layer-color: #f1f5f9;
+  --mat-option-focus-state-layer-color: #f1f5f9;
+  --mat-option-hover-state-layer-color: #f1f5f9;
+  --mat-slide-toggle-unselected-track-color: #e2e8f0;
+  --mat-stepper-header-focus-state-layer-color: #f1f5f9;
+  --mat-stepper-header-hover-state-layer-color: #f1f5f9;
+  --mat-dialog-supporting-text-color: var(--mat-sys-on-background);
+  --mat-expansion-header-hover-state-layer-color: #f1f5f9;
+  /* Texto secundario legible (no gris claro perdido en fondo claro) */
+  --mat-sys-on-surface-variant: #475569;
+  --mat-sys-on-surface: #1e293b;
+}

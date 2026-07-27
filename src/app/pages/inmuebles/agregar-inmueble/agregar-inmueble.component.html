@@ -1,0 +1,1115 @@
+<div [@routeAnimation] class="card card--panel perm-wrapper" #topFormularioInmueble>
+  <header class="perm-head perm-head--left" role="region" aria-label="Sección: Inmuebles">
+    <div class="perm-head__icon" aria-hidden="true"><mat-icon>apartment</mat-icon></div>
+    <div class="perm-head__text"><span class="eyebrow">Sección</span>
+      <h2>{{ title }}</h2>
+    </div>
+    <nav class="perm-head__crumbs" aria-label="Ruta"><span class="crumb">Operación</span><span class="sep">/</span><span
+        class="crumb active">Inmuebles</span></nav>
+  </header>
+  <div class="surface">
+    <section class="perm-form-nc container-fluid py-4">
+      <form [formGroup]="inmuebleForm" class="perm-form-body">
+        <div class="row g-4 inmueble-main-grid" #inicioFormularioInmueble>
+          <div class="d-flex justify-content-end">
+            <button type="button" class="hero-header__back-btn" (click)="regresar()">
+              <mat-icon>arrow_back</mat-icon>
+              <span>Regresar</span>
+            </button>
+          </div>
+          <div class="col-12 col-md-4"><label for="nombreInmueble"
+              class="form-label perm-label">Inmueble</label>
+            <div class="input-group input-group-lg perm-ig"><span
+                class="input-group-text fw-bold"><mat-icon>apartment</mat-icon></span>
+              <div class="form-floating flex-grow-1"><input id="nombreInmueble" type="text" class="form-control"
+                  formControlName="nombreInmueble" placeholder="Nombre del inmueble" /><label
+                  for="nombreInmueble">Nombre del inmueble</label></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="idArrendador" class="form-label perm-label">Arrendador</label>
+            <div class="input-group input-group-lg perm-ig"><span
+                class="input-group-text fw-bold"><mat-icon>person_outline</mat-icon></span>
+              <div class="form-floating flex-grow-1 perm-select-floating">
+                <select id="idArrendador" class="form-select" formControlName="idArrendador"
+                  aria-label="Arrendador (cliente)">
+                  <option [ngValue]="null" disabled>Selecciona arrendador</option>
+                  <option *ngFor="let cliente of listaClientes" [ngValue]="cliente.id">
+                    {{ cliente.nombre }}
+                    <ng-container *ngIf="cliente.apellidoPaterno">{{ ' ' + cliente.apellidoPaterno }}</ng-container>
+                    <ng-container *ngIf="cliente.apellidoMaterno">{{ ' ' + cliente.apellidoMaterno }}</ng-container>
+                  </option>
+                </select>
+                <label for="idArrendador">Arrendador</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4"><label for="direccionInmueble" class="form-label perm-label">Dirección
+              fiscal</label>
+            <div class="input-group input-group-lg perm-ig"><span
+                class="input-group-text fw-bold"><mat-icon>location_on</mat-icon></span>
+              <div class="form-floating flex-grow-1"><input id="direccionInmueble" type="text" class="form-control"
+                  formControlName="direccionInmueble" placeholder="Dirección fiscal" /><label
+                  for="direccionInmueble">Dirección fiscal</label></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4"><label for="estatusInmueble" class="form-label perm-label">Estatus del
+              inmueble</label>
+            <div class="input-group input-group-lg perm-ig"><span
+                class="input-group-text fw-bold"><mat-icon>flag</mat-icon></span>
+              <div class="form-floating flex-grow-1">
+                <select id="estatusInmueble" class="form-select" formControlName="estatusInmueble"
+                  aria-label="Estatus del inmueble">
+                  <option [ngValue]="null" disabled></option>
+                  <option value="RENTADO">Rentado</option>
+                  <option value="PROPIO">Propio</option>
+                </select>
+                <label for="estatusInmueble">Estatus del inmueble</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4"><label for="fechaInicio" class="form-label perm-label">Inicio de vigencia</label>
+            <div class="input-group input-group-lg perm-ig"><span
+                class="input-group-text fw-bold"><mat-icon>event</mat-icon></span>
+              <div class="form-floating flex-grow-1"><input id="fechaInicio" type="date" class="form-control"
+                  formControlName="fechaInicio" /><label for="fechaInicio">Inicio de vigencia</label></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4"><label for="fechaFin" class="form-label perm-label">Fin de vigencia</label>
+            <div class="input-group input-group-lg perm-ig"><span
+                class="input-group-text fw-bold"><mat-icon>event_available</mat-icon></span>
+              <div class="form-floating flex-grow-1"><input id="fechaFin" type="date" class="form-control"
+                  formControlName="fechaFin" /><label for="fechaFin">Fin de vigencia</label></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4"><label for="nombreRepresentanteLegal"
+              class="form-label perm-label">Nombre Representante Legal</label>
+            <div class="input-group input-group-lg perm-ig"><span class="input-group-text fw-bold"><mat-icon
+                  aria-hidden="true">supervisor_account</mat-icon></span>
+              <div class="form-floating flex-grow-1"><input id="nombreRepresentanteLegal" type="text"
+                  class="form-control" formControlName="nombreRepresentanteLegal"
+                  placeholder="Ej.: María López" /><label for="nombreRepresentanteLegal">Ej.: María López</label></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4"><label for="telefonoRepresentanteLegal"
+              class="form-label perm-label">Teléfono Representante Legal</label>
+            <div class="input-group input-group-lg perm-ig"><span class="input-group-text fw-bold"><mat-icon
+                  aria-hidden="true">call</mat-icon></span>
+              <div class="form-floating flex-grow-1"><input id="telefonoRepresentanteLegal" type="text" maxlength="10"
+                  class="form-control" formControlName="telefonoRepresentanteLegal"
+                  placeholder="Ej.: 55 9876 5432" /><label for="telefonoRepresentanteLegal">Ej.: 55 9876 5432</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4"><label for="correoRepresentanteLegal"
+              class="form-label perm-label">Correo Representante Legal</label>
+            <div class="input-group input-group-lg perm-ig"><span class="input-group-text fw-bold"><mat-icon
+                  aria-hidden="true">alternate_email</mat-icon></span>
+              <div class="form-floating flex-grow-1"><input id="correoRepresentanteLegal" type="email"
+                  class="form-control" formControlName="correoRepresentanteLegal"
+                  placeholder="Ej.: representante&#64;empresa.com" /><label for="correoRepresentanteLegal">Ej.:
+                  representante&#64;empresa.com</label></div>
+            </div>
+          </div>
+
+          <div
+            class="col-12 col-md-4"
+            *ngIf="mostrarCamposRenta"
+            @camposRentaReveal
+          >
+            <label for="rentaMxn" class="form-label perm-label">Renta (MXN)</label>
+            <div class="input-group input-group-lg perm-ig">
+              <span class="input-group-text fw-bold"><mat-icon>payments</mat-icon></span>
+              <div class="form-floating flex-grow-1">
+                <input
+                  id="rentaMxn"
+                  type="number"
+                  class="form-control"
+                  formControlName="rentaMxn"
+                  placeholder="Monto de renta"
+                />
+                <label for="rentaMxn">Monto de renta</label>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-12 col-md-4"
+            *ngIf="mostrarCamposRenta"
+            @camposRentaReveal
+          >
+            <label for="tiempoRentaAnios" class="form-label perm-label">Tiempo de renta (años)</label>
+            <div class="input-group input-group-lg perm-ig">
+              <span class="input-group-text fw-bold"><mat-icon>hourglass_bottom</mat-icon></span>
+              <div class="form-floating flex-grow-1">
+                <input
+                  id="tiempoRentaAnios"
+                  type="number"
+                  class="form-control"
+                  formControlName="tiempoRentaAnios"
+                  placeholder="Tiempo de renta"
+                />
+                <label for="tiempoRentaAnios">Tiempo de renta</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- <div class="col-12 col-md-3 col-xl-3" style="display:grid;"><label class="form-label perm-label">Ubicación del
+              inmueble</label><button type="button" class="inmueble-geo-trigger"
+              title="Seleccionar ubicación del inmueble" (click)="abrirModalMapa()"><i class="fa fa-map-marker"></i>
+              Seleccionar ubicación</button></div> -->
+
+          <ng-container *ngIf="!cargandoDetalle; else cargandoDetalleInmuebleTpl">
+
+          <div class="col-12 arrend-fa-section mt-5">
+            <div class="arrend-fa-hero">
+              <div class="arrend-fa-hero__icon" aria-hidden="true"><mat-icon>home_repair_service</mat-icon></div>
+              <div class="arrend-fa-hero__body">
+                <div class="arrend-fa-head d-flex align-items-center justify-content-between flex-wrap gap-3">
+                  <div class="d-flex align-items-center flex-wrap gap-2 arrend-fa-title-wrap">
+                    <h6 class="arrend-fa-section-title m-0">Servicios</h6>
+                  </div>
+                  <button type="button" class="arrend-fa-add-btn ms-md-auto" mat-flat-button color="primary"
+                    (click)="agregarServicio()"><mat-icon>add</mat-icon> Agregar Servicio</button>
+                </div>
+              </div>
+            </div>
+            <div class="arrend-fa-section__body" formArrayName="servicios">
+              <dx-accordion class="arrend-accordion-servicios" width="100%" [collapsible]="true" [multiple]="true"
+                [animationDuration]="260" [selectedIndex]="$any(servicioAccordionIndicesAbiertos)"
+                [focusStateEnabled]="false" (selectedIndexChange)="onServicioAccordionIndicesChange($event)"
+                itemTitleTemplate="servicioAccordionTitle">
+                <div *dxTemplate="let data of 'servicioAccordionTitle'" class="arrend-accordion-title-bar">
+                  <span class="arrend-accordion-title-bar__label">{{ tituloServicioAccordionDesdeClave(data) }}</span>
+                </div>
+                <dxi-item *ngFor="let srvCtrl of serviciosFormArray.controls; let i = index; trackBy: trackServicioPorIndice"
+                  [title]="claveEstableServicioAccordion(i)">
+                  <div class="arrend-accordion-inner pt-3 pb-2" [formGroupName]="i">
+                    <div class="row g-3">
+                      <div class="col-12 col-md-4">
+                        <label class="form-label perm-label">Tipo de servicio</label>
+                        <div class="input-group input-group-lg perm-ig"><span
+                            class="input-group-text fw-bold"><mat-icon>fact_check</mat-icon></span>
+                          <div class="form-floating flex-grow-1 perm-select-floating">
+                            <select class="form-select" formControlName="idTipoServicio"
+                              aria-label="Tipo de servicio">
+                              <option [ngValue]="null"></option>
+                              <option *ngFor="let srv of listaCatServicios" [ngValue]="srv.id">
+                                {{ etiquetaCatServicio(srv) }}
+                              </option>
+                            </select>
+                            <label>Tipo de servicio</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label class="form-label perm-label">Número de contrato</label>
+                        <div class="input-group input-group-lg perm-ig"><span
+                            class="input-group-text fw-bold"><mat-icon>bolt</mat-icon></span>
+                          <div class="form-floating flex-grow-1"><input type="text" class="form-control"
+                              formControlName="servicioNumeroContrato" placeholder="Número de contrato" /><label>Número
+                              de
+                              contrato</label></div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label class="form-label perm-label">Fecha de pago</label>
+                        <div class="input-group input-group-lg perm-ig"><span
+                            class="input-group-text fw-bold"><mat-icon>event</mat-icon></span>
+                          <div class="form-floating flex-grow-1">
+                            <input type="date" class="form-control" formControlName="servicioFechaPago" />
+                            <label>Fecha de pago</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label class="form-label perm-label">Último día de pago</label>
+                        <div class="input-group input-group-lg perm-ig">
+                          <span class="input-group-text fw-bold"><mat-icon>event_available</mat-icon></span>
+                          <div class="form-floating flex-grow-1">
+                            <input type="date" class="form-control" formControlName="servicioUltimoDiaPago" />
+                            <label>Último día de pago</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label class="form-label perm-label d-block mb-2">Comprobante de pago</label>
+                        <div class="uploader-hero srv-pago-uploader">
+                          <div class="uploader srv-pago-uploader__card">
+                            <div class="uploader__glow"></div>
+                            <div class="uploader__body">
+                              <ng-container *ngIf="layoutArchivoRemoto(srvCtrl.get('servicioComprobantePagoUrl')?.value); else srvPagoUploaderDefault">
+                                <div class="uploader__cta uploader__cta--archivo-remoto">
+                                  <div class="uploader__cta-actions">
+                                    <button mat-flat-button color="primary" type="button" (click)="srvPagoInput.click()">
+                                      Seleccionar
+                                    </button>
+                                    <ng-container *ngTemplateOutlet="btnVerArchivo; context: {
+                                      url: srvCtrl.get('servicioComprobantePagoUrl')?.value,
+                                      titulo: srvCtrl.get('servicioComprobantePagoNombre')?.value || 'Comprobante de pago'
+                                    }"></ng-container>
+                                  </div>
+                                  <span class="uploader__badge uploader__badge--file">
+                                    {{ srvCtrl.get('servicioComprobantePagoNombre')?.value }}
+                                  </span>
+                                </div>
+                              </ng-container>
+                              <ng-template #srvPagoUploaderDefault>
+                                <div class="uploader__cta">
+                                  <button mat-flat-button color="primary" type="button" (click)="srvPagoInput.click()">
+                                    Seleccionar
+                                  </button>
+                                  <span class="uploader__badge"
+                                    [class.uploader__badge--file]="srvCtrl.get('servicioComprobantePagoNombre')?.value || srvCtrl.get('servicioComprobantePagoUrl')?.value">
+                                    {{ srvCtrl.get('servicioComprobantePagoNombre')?.value || etiquetaPdfImagenes }}
+                                  </span>
+                                  <ng-container *ngTemplateOutlet="btnVerArchivo; context: {
+                                    url: srvCtrl.get('servicioComprobantePagoUrl')?.value,
+                                    titulo: srvCtrl.get('servicioComprobantePagoNombre')?.value || 'Comprobante de pago'
+                                  }"></ng-container>
+                                </div>
+                              </ng-template>
+                              <input #srvPagoInput type="file" [accept]="acceptPdfImagenes"
+                                class="uploader__input" (change)="onServicioPagoFileSelected($event, i)" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dxi-item>
+              </dx-accordion>
+            </div>
+          </div>
+
+          <div class="col-12 arrend-fa-section mt-5">
+            <div class="arrend-fa-hero">
+              <div class="arrend-fa-hero__icon" aria-hidden="true"><mat-icon>layers</mat-icon></div>
+              <div class="arrend-fa-hero__body">
+                <div class="arrend-fa-head d-flex align-items-center justify-content-between flex-wrap gap-3">
+                  <div class="d-flex align-items-center flex-wrap gap-2 arrend-fa-title-wrap">
+                    <h6 class="arrend-fa-section-title m-0">Zonas</h6>
+                  </div>
+                  <button type="button" class="arrend-fa-add-btn ms-md-auto" mat-flat-button color="primary"
+                    (click)="agregarZona()"><mat-icon>add</mat-icon> Agregar Zona</button>
+                </div>
+              </div>
+            </div>
+            <div class="arrend-fa-section__body" formArrayName="zonas">
+              <dx-accordion class="arrend-accordion-zonas" width="100%" [collapsible]="true" [multiple]="true"
+                [animationDuration]="260" [selectedIndex]="$any(zonaAccordionIndicesAbiertos)"
+                [focusStateEnabled]="false" (selectedIndexChange)="onZonaAccordionIndicesChange($event)"
+                itemTitleTemplate="zonaAccordionTitle">
+                <div *dxTemplate="let data of 'zonaAccordionTitle'" class="arrend-accordion-title-bar">
+                  <span class="arrend-accordion-title-bar__label">{{ tituloZonaAccordionDesdeClave(data) }}</span>
+                </div>
+                <dxi-item *ngFor="let zonaCtrl of zonasFormArray.controls; let i = index; trackBy: trackZonaPorIndice"
+                  [title]="claveEstableZonaAccordion(i)">
+                  <div class="arrend-accordion-item-body arrend-accordion-inner pt-3 pb-2" [formGroupName]="i">
+                    <div class="row g-4 arrend-contrato-fila-campos">
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Zona principal</label>
+                        <div class="input-group input-group-lg perm-ig"><span
+                            class="input-group-text fw-bold"><mat-icon>layers</mat-icon></span>
+                          <div class="form-floating flex-grow-1"><input type="text" class="form-control"
+                              formControlName="zonaPrincipal" placeholder="Ej.: Planta baja corporativo" /><label>Ej.:
+                              Planta baja corporativo</label></div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Superficie de zona (m²)</label>
+                        <div class="input-group input-group-lg perm-ig"><span
+                            class="input-group-text fw-bold"><mat-icon>square_foot</mat-icon></span>
+                          <div class="form-floating flex-grow-1"><input type="number" class="form-control"
+                              formControlName="zonaSuperficieM2" placeholder="m² de la zona" /><label>m² de la
+                              zona</label></div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Superficie disponible predio
+                          (m²)</label>
+                        <div class="input-group input-group-lg perm-ig"><span
+                            class="input-group-text fw-bold"><mat-icon>crop_square</mat-icon></span>
+                          <div class="form-floating flex-grow-1"><input type="number" class="form-control"
+                              formControlName="superficieDisponiblePredioM2" placeholder="m² disponibles" /><label>m²
+                              disponibles</label></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="locales-builder mt-4" formArrayName="locales">
+                      <div
+                        class="locales-builder__head d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+                        <div class="locales-builder__title">
+                          <span class="locales-builder__eyebrow">Pertenece a zona {{ i + 1 }}</span>
+                          <h6 class="m-0 locales-builder__heading">Locales de la zona</h6>
+                        </div>
+                        <button type="button" class="arrend-fa-add-btn ms-md-auto" mat-flat-button color="primary"
+                          (click)="agregarLocalZona(i)"><mat-icon>add</mat-icon> Agregar Local</button>
+                      </div>
+                      <div class="locales-builder__list">
+                        <dx-accordion class="arrend-accordion-locales" width="100%" [collapsible]="true"
+                          [multiple]="true" [animationDuration]="260"
+                          [selectedIndex]="$any(localAccordionIndicesAbiertosDeZona(i))"
+                          [focusStateEnabled]="false"
+                          (selectedIndexChange)="onLocalAccordionIndicesChange(i, $event)"
+                          itemTitleTemplate="localAccordionTitle">
+                          <div *dxTemplate="let data of 'localAccordionTitle'" class="arrend-accordion-title-bar">
+                            <span class="arrend-accordion-title-bar__label">{{ tituloLocalAccordionDesdeClave(data) }}</span>
+                          </div>
+                          <dxi-item *ngFor="let localCtrl of localesZonaFormArray(i).controls; let j = index; trackBy: trackLocalPorIndice"
+                            [title]="claveEstableLocalAccordion(i, j)">
+                            <div class="arrend-accordion-inner pt-3 pb-2" [formGroupName]="j">
+                              <div class="row g-3 locales-local-campos">
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Nombre del local</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>storefront</mat-icon></span>
+                                    <div class="form-floating flex-grow-1"><input type="text" class="form-control"
+                                        formControlName="nombre" placeholder="Ej.: Local A-01" /><label>Ej.: Local
+                                        A-01</label></div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Área (m²)</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>square_foot</mat-icon></span>
+                                    <div class="form-floating flex-grow-1"><input type="number" class="form-control"
+                                        formControlName="areaM2" placeholder="m² del local" /><label>m² del
+                                        local</label></div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Estatus del
+                                    local</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>flag</mat-icon></span>
+                                    <div class="form-floating flex-grow-1 perm-select-floating">
+                                      <select class="form-select" formControlName="estatus"
+                                        [attr.aria-label]="'Estatus del local ' + (j + 1)">
+                                        <option [ngValue]="null" disabled></option>
+                                        <option [ngValue]="0">Fuera de servicio</option>
+                                        <option [ngValue]="1">Disponible para renta</option>
+                                        <option [ngValue]="2">Ocupado</option>
+                                        <option [ngValue]="3">Apartado</option>
+                                      </select>
+                                      <label>Estatus del local</label>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Renta sin
+                                    IVA</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>payments</mat-icon></span>
+                                    <div class="form-floating flex-grow-1"><input type="number" class="form-control"
+                                        formControlName="mensualidad" placeholder="Renta sin IVA" min="0" step="0.01"
+                                        (input)="onLocalMontosSinIvaInput(i, j)" /><label>Renta sin IVA</label></div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Mantenimiento sin
+                                    IVA</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>build</mat-icon></span>
+                                    <div class="form-floating flex-grow-1"><input type="number" class="form-control"
+                                        formControlName="mantenimientoSinIva" placeholder="Mantenimiento sin IVA"
+                                        min="0" step="0.01"
+                                        (input)="onLocalMontosSinIvaInput(i, j)" /><label>Mantenimiento sin IVA</label>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                  <label class="form-label perm-label" [attr.for]="'aplicaIvaLocal' + i + '_' + j">Aplica
+                                    IVA</label>
+                                  <div class="contrato-incluye-mtto">
+                                    <label class="toggle-switch"
+                                      [class.is-disabled]="!localSwitchIvaHabilitado(i, j)"
+                                      (click)="onLocalAplicaIvaClick($event, i, j)">
+                                      <input type="checkbox"
+                                        [id]="'aplicaIvaLocal' + i + '_' + j"
+                                        [checked]="localAplicaIva(i, j)"
+                                        [disabled]="!localSwitchIvaHabilitado(i, j)"
+                                        [attr.aria-disabled]="!localSwitchIvaHabilitado(i, j)"
+                                        tabindex="-1"
+                                        (change)="onLocalAplicaIvaChange(i, j, $any($event.target).checked)" />
+                                      <div class="toggle-switch-background">
+                                        <div class="toggle-switch-handle"></div>
+                                      </div>
+                                    </label>
+                                    <span class="contrato-incluye-mtto__estado">{{
+                                      localAplicaIva(i, j) ? 'Sí' : 'No'
+                                    }}</span>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4" *ngIf="localAplicaIva(i, j)" @camposRentaReveal>
+                                  <label class="form-label perm-label">Renta con IVA</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>calculate</mat-icon></span>
+                                    <div class="form-floating flex-grow-1"><input type="number" class="form-control"
+                                        formControlName="rentaConIva" placeholder="Renta con IVA" min="0"
+                                        step="0.01" /><label>Renta con IVA</label></div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4" *ngIf="localAplicaIva(i, j)" @camposRentaReveal>
+                                  <label class="form-label perm-label">Mantenimiento con IVA</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>functions</mat-icon></span>
+                                    <div class="form-floating flex-grow-1"><input type="number" class="form-control"
+                                        formControlName="mantenimientoConIva" placeholder="Mantenimiento con IVA"
+                                        min="0" step="0.01" /><label>Mantenimiento con IVA</label></div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Giro</label>
+                                  <div class="input-group input-group-lg perm-ig"><span
+                                      class="input-group-text fw-bold"><mat-icon>category</mat-icon></span>
+                                    <div class="form-floating flex-grow-1"><input type="text" class="form-control"
+                                        formControlName="giro" placeholder="Ej.: Restaurante" /><label>Ej.:
+                                        Restaurante</label></div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                  <label class="form-label perm-label d-block mb-2">Fachada del Local</label>
+                                  <div class="uploader-hero srv-pago-uploader">
+                                    <div class="uploader srv-pago-uploader__card">
+                                      <div class="uploader__glow"></div>
+                                      <div class="uploader__body">
+                                        <ng-container
+                                          *ngIf="layoutArchivoRemoto(localCtrl.get('fachadaUrl')?.value); else localFachadaUploaderDefault">
+                                          <div class="uploader__cta uploader__cta--archivo-remoto">
+                                            <div class="uploader__cta-actions">
+                                              <button mat-flat-button color="primary" type="button"
+                                                (click)="localFachadaInput.click()">
+                                                Seleccionar
+                                              </button>
+                                              <ng-container *ngTemplateOutlet="btnVerArchivo; context: {
+                                                url: localCtrl.get('fachadaUrl')?.value,
+                                                titulo: localCtrl.get('fachadaNombre')?.value || 'Fachada del local'
+                                              }"></ng-container>
+                                            </div>
+                                            <span class="uploader__badge uploader__badge--file">
+                                              {{ localCtrl.get('fachadaNombre')?.value }}
+                                            </span>
+                                          </div>
+                                        </ng-container>
+                                        <ng-template #localFachadaUploaderDefault>
+                                          <div class="uploader__cta">
+                                            <button mat-flat-button color="primary" type="button"
+                                              (click)="localFachadaInput.click()">
+                                              Seleccionar
+                                            </button>
+                                            <span class="uploader__badge"
+                                              [class.uploader__badge--file]="localCtrl.get('fachadaNombre')?.value || localCtrl.get('fachadaUrl')?.value">
+                                              {{ localCtrl.get('fachadaNombre')?.value || etiquetaSoloImagenes }}
+                                            </span>
+                                            <ng-container *ngTemplateOutlet="btnVerArchivo; context: {
+                                              url: localCtrl.get('fachadaUrl')?.value,
+                                              titulo: localCtrl.get('fachadaNombre')?.value || 'Fachada del local'
+                                            }"></ng-container>
+                                          </div>
+                                        </ng-template>
+                                        <input #localFachadaInput type="file" [accept]="acceptSoloImagenes"
+                                          class="uploader__input"
+                                          (change)="onLocalFachadaFileSelected($event, i, j)" />
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </dxi-item>
+                        </dx-accordion>
+                      </div>
+                    </div>
+                  </div>
+                </dxi-item>
+              </dx-accordion>
+            </div>
+          </div>
+
+          <!-- <div class="col-12 arrend-fa-section mt-5">
+            <div class="arrend-fa-hero">
+              <div class="arrend-fa-hero__icon" aria-hidden="true"><mat-icon>account_balance_wallet</mat-icon></div>
+              <div class="arrend-fa-hero__body">
+                <div class="arrend-fa-head d-flex align-items-center justify-content-between flex-wrap gap-3">
+                  <div class="d-flex align-items-center flex-wrap gap-2 arrend-fa-title-wrap">
+                    <h6 class="arrend-fa-section-title m-0">Pagos</h6>
+                  </div>
+                  <button type="button" class="arrend-fa-add-btn ms-md-auto" mat-flat-button color="primary" (click)="agregarPago()"><mat-icon>add</mat-icon> Agregar</button>
+                </div>
+              </div>
+            </div>
+            <div class="row g-1 mt-0" formArrayName="pagos">
+              <ng-container *ngFor="let pagoCtrl of pagosFormArray.controls; let i = index" [formGroupName]="i">
+                <div class="col-12">
+                  <div class="arrend-fa-item">
+                    <div class="arrend-fa-item__toolbar d-flex align-items-center justify-content-between flex-wrap gap-2">
+                      <span class="arrend-fa-idx">Pago {{ i + 1 }}</span>
+                    </div>
+                    <div class="row g-3">
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Concepto</label><div class="input-group input-group-lg perm-ig"><span class="input-group-text fw-bold"><mat-icon>receipt_long</mat-icon></span><div class="form-floating flex-grow-1"><input type="text" class="form-control" formControlName="pagoConcepto" placeholder="Concepto" /><label>Concepto</label></div></div></div>
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Fecha</label><div class="input-group input-group-lg perm-ig"><span class="input-group-text fw-bold"><mat-icon>event</mat-icon></span><div class="form-floating flex-grow-1"><input type="date" class="form-control" formControlName="pagoFecha" /><label>Fecha</label></div></div></div>
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Monto (MXN)</label><div class="input-group input-group-lg perm-ig"><span class="input-group-text fw-bold"><mat-icon>attach_money</mat-icon></span><div class="form-floating flex-grow-1"><input type="number" class="form-control" formControlName="pagoMonto" placeholder="Monto" /><label>Monto</label></div></div></div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div> -->
+
+          <div class="col-12 perm-docs-in-grid mt-4"
+            #docsSectionInmueble
+            [class.autocarga-docs-highlight]="resaltarAutocargaDocs">
+            <div class="arrend-fa-hero mt-4">
+              <div class="arrend-fa-hero__icon" aria-hidden="true"><mat-icon>folder_copy</mat-icon></div>
+              <div class="arrend-fa-hero__body">
+                <div class="arrend-fa-head d-flex align-items-center justify-content-between flex-wrap gap-3">
+                  <div class="d-flex align-items-center flex-wrap gap-2 arrend-fa-title-wrap">
+                    <h6 class="arrend-fa-section-title m-0">Documentos e Imágenes</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ng-template #btnVerArchivo let-url="url" let-titulo="titulo">
+              <button *ngIf="url" type="button" mat-flat-button class="bg-warn docs-uploader-ver-btn"
+                (click)="verArchivoRemoto(url, titulo)">
+                <mat-icon>visibility</mat-icon>
+                <span>Ver</span>
+              </button>
+            </ng-template>
+            <ng-template #docsUploaderCta let-url="url" let-nombreRemoto="nombreRemoto" let-controlName="controlName"
+              let-placeholder="placeholder" let-tituloVer="tituloVer" let-selector="selector">
+              <ng-container *ngIf="layoutArchivoRemoto(url); else docsUploaderCtaDefault">
+                <div class="uploader__cta uploader__cta--archivo-remoto">
+                  <div class="uploader__cta-actions">
+                    <button mat-flat-button color="primary" type="button"
+                      (click)="abrirSelectorArchivo(selector)">Seleccionar</button>
+                    <ng-container *ngTemplateOutlet="btnVerArchivo; context: { url: url, titulo: tituloVer }"></ng-container>
+                  </div>
+                  <span class="uploader__badge uploader__badge--file">{{ nombreRemoto }}</span>
+                </div>
+              </ng-container>
+              <ng-template #docsUploaderCtaDefault>
+                <div class="uploader__cta">
+                  <button mat-flat-button color="primary" type="button"
+                    (click)="abrirSelectorArchivo(selector)">Seleccionar</button>
+                  <span class="uploader__badge"
+                    [class.uploader__badge--file]="nombreRemoto || url || inmuebleForm.get(controlName)?.value?.name">
+                    {{ nombreRemoto || inmuebleForm.get(controlName)?.value?.name || placeholder }}
+                  </span>
+                  <ng-container *ngTemplateOutlet="btnVerArchivo; context: { url: url, titulo: tituloVer }"></ng-container>
+                </div>
+              </ng-template>
+            </ng-template>
+            <ng-template #docsUploaderCtaGaleria let-url="url" let-nombre="nombre" let-placeholder="placeholder"
+              let-titulo="titulo" let-fileInput="fileInput">
+              <ng-container *ngIf="layoutArchivoRemoto(url); else docsUploaderCtaGaleriaDefault">
+                <div class="uploader__cta uploader__cta--archivo-remoto">
+                  <div class="uploader__cta-actions">
+                    <button mat-flat-button color="primary" type="button"
+                      (click)="abrirSelectorGaleria(fileInput)">Seleccionar</button>
+                    <ng-container *ngTemplateOutlet="btnVerArchivo; context: { url: url, titulo: titulo }"></ng-container>
+                  </div>
+                  <span class="uploader__badge uploader__badge--file">{{ nombre }}</span>
+                </div>
+              </ng-container>
+              <ng-template #docsUploaderCtaGaleriaDefault>
+                <div class="uploader__cta">
+                  <button mat-flat-button color="primary" type="button"
+                    (click)="abrirSelectorGaleria(fileInput)">Seleccionar</button>
+                  <span class="uploader__badge" [class.uploader__badge--file]="nombre || url">
+                    {{ nombre || placeholder }}
+                  </span>
+                  <ng-container *ngTemplateOutlet="btnVerArchivo; context: { url: url, titulo: titulo }"></ng-container>
+                </div>
+              </ng-template>
+            </ng-template>
+            <div class="row g-3 g-lg-4 mt-0 uploader-wrap docs-uploader-docs-row align-items-stretch">
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label">Licencia de funcionamiento</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>image</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: imagenLicenciaFuncionamientoUrl,
+                        nombreRemoto: imagenLicenciaFuncionamientoNombre,
+                        controlName: 'documentoLicenciaFuncionamiento',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: imagenLicenciaFuncionamientoNombre || 'Licencia de funcionamiento',
+                        selector: 'licenciaFuncionamiento'
+                      }"></ng-container>
+                      <input #imagenLicenciaFuncionamientoInput type="file" [accept]="acceptPdfImagenes"
+                        class="uploader__input" (change)="onFileSelected($event, 'documentoLicenciaFuncionamiento')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label">Uso de suelo</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>image</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: imagenUsoSueloUrl,
+                        nombreRemoto: imagenUsoSueloNombre,
+                        controlName: 'documentoUsoSuelo',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: imagenUsoSueloNombre || 'Uso de suelo',
+                        selector: 'usoSuelo'
+                      }"></ng-container>
+                      <input #imagenUsoSueloInput type="file" [accept]="acceptPdfImagenes"
+                        class="uploader__input" (change)="onFileSelected($event, 'documentoUsoSuelo')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label">Fachada</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>home</mat-icon></div>
+                      <h6 class="uploader__title">Sube imagen</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: imagenFachadaUrl,
+                        nombreRemoto: imagenFachadaNombre,
+                        controlName: 'documentoFachada',
+                        placeholder: etiquetaSoloImagenes,
+                        tituloVer: imagenFachadaNombre || 'Fachada',
+                        selector: 'fachada'
+                      }"></ng-container>
+                      <input #imagenFachadaInput type="file" [accept]="acceptSoloImagenes"
+                        class="uploader__input" (change)="onFileSelected($event, 'documentoFachada')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label">Plano</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>map</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: imagenPlanoUrl,
+                        nombreRemoto: imagenPlanoNombre,
+                        controlName: 'documentoPlano',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: imagenPlanoNombre || 'Plano',
+                        selector: 'plano'
+                      }"></ng-container>
+                      <input #imagenPlanoInput type="file" [accept]="acceptPdfImagenes"
+                        class="uploader__input" (change)="onFileSelected($event, 'documentoPlano')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card"
+                #autocargaCsfCardInmueble
+                [class.autocarga-contrato-highlight]="resaltarAutocargaContrato">
+                <label class="form-label perm-label docs-uploader-label">Constancia de Situación Fiscal</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <p class="autocarga-contrato-hint" *ngIf="resaltarAutocargaContrato">
+                        Sube Aquí El PDF De La Constancia Para Intentar Completar El Formulario.
+                      </p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: constanciaFiscalUrl,
+                        nombreRemoto: constanciaFiscalNombre,
+                        controlName: 'documentoConstanciaFiscal',
+                        placeholder: autocargaCsfPendiente ? etiquetaSoloPdf : etiquetaPdfImagenes,
+                        tituloVer: constanciaFiscalNombre || 'Constancia de situación fiscal',
+                        selector: 'constanciaFiscal'
+                      }"></ng-container>
+                      <input #constanciaFiscalInput type="file"
+                        [accept]="autocargaCsfPendiente ? acceptSoloPdf : acceptPdfImagenes"
+                        class="uploader__input"
+                        (change)="onFileSelected($event, 'documentoConstanciaFiscal')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label">Comprobante de Domicilio</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: comprobanteDomicilioUrl,
+                        nombreRemoto: comprobanteDomicilioNombre,
+                        controlName: 'documentoComprobanteDomicilio',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: comprobanteDomicilioNombre || 'Comprobante de domicilio',
+                        selector: 'comprobanteDomicilio'
+                      }"></ng-container>
+                      <input #comprobanteDomicilioInput type="file" [accept]="acceptPdfImagenes" class="uploader__input"
+                        (change)="onFileSelected($event, 'documentoComprobanteDomicilio')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ng-container formArrayName="galeriaImagenes">
+              <div *ngFor="let galCtrl of galeriaImagenesFormArray.controls; let i = index"
+                class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card"
+                [class.docs-galeria-card-enter]="indiceGaleriaAnimando === i"
+                [formGroupName]="i"
+                (animationend)="finalizarAnimacionGaleria(i)">
+                <div class="docs-uploader-label-row">
+                  <label class="form-label perm-label docs-uploader-label mb-0">Imagen {{ i + 1 }}</label>
+                  <div class="d-flex flex-wrap gap-1 justify-content-end">
+                    <button type="button" class="docs-uploader-inline-btn" mat-flat-button color="primary"
+                      (click)="agregarFotoGaleria()" *ngIf="i === galeriaImagenesFormArray.length - 1">
+                      <mat-icon>add</mat-icon> Agregar
+                    </button>
+                  </div>
+                </div>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>image</mat-icon></div>
+                      <h6 class="uploader__title">Sube imagen</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCtaGaleria; context: {
+                        url: galCtrl.get('url')?.value,
+                        nombre: galCtrl.get('nombre')?.value,
+                        placeholder: etiquetaSoloImagenes,
+                        titulo: galCtrl.get('nombre')?.value || ('Imagen ' + (i + 1)),
+                        fileInput: galFileInput
+                      }"></ng-container>
+                      <input #galFileInput type="file" [accept]="acceptSoloImagenes" class="uploader__input"
+                        (change)="onGaleriaFileSelected($event, i)" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </ng-container>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label" id="label-csf-rep-legal">Constancia de Situación
+                  Fiscal del Representante Legal</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: constanciaRepLegalUrl,
+                        nombreRemoto: constanciaRepLegalNombre,
+                        controlName: 'constanciaSituacionFiscalRepresentanteLegal',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: constanciaRepLegalNombre || 'Constancia fiscal representante legal',
+                        selector: 'constanciaRepLegal'
+                      }"></ng-container>
+                      <input #constanciaRepLegalInput type="file" [accept]="acceptPdfImagenes" class="uploader__input"
+                        (change)="onFileSelected($event, 'constanciaSituacionFiscalRepresentanteLegal')"
+                        aria-labelledby="label-csf-rep-legal" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label" id="label-ine-rep-inm">
+                  Identificación Oficial Rep. Legal
+                </label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>badge</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: ineRepresentanteUrl,
+                        nombreRemoto: ineRepresentanteNombre,
+                        controlName: 'ineRepresentanteLegal',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: ineRepresentanteNombre || 'Identificación oficial representante legal',
+                        selector: 'ineRepresentante'
+                      }"></ng-container>
+                      <input #ineRepresentanteInput type="file" [accept]="acceptPdfImagenes"
+                        class="uploader__input" (change)="onFileSelected($event, 'ineRepresentanteLegal')"
+                        aria-labelledby="label-ine-rep-inm" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label">Escrituras O Título De Propiedad</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: archivoEscrituraUrl,
+                        nombreRemoto: archivoEscrituraNombre,
+                        controlName: 'documentoEscritura',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: archivoEscrituraNombre || 'Escrituras o título de propiedad',
+                        selector: 'escritura'
+                      }"></ng-container>
+                      <input #archivoEscrituraInput type="file" [accept]="acceptPdfImagenes" class="uploader__input"
+                        (change)="onFileSelected($event, 'documentoEscritura')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                <label class="form-label perm-label docs-uploader-label">Boleta Predial Vigente</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>receipt_long</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: boletaPredialUrl,
+                        nombreRemoto: boletaPredialNombre,
+                        controlName: 'documentoBoletaPredial',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: boletaPredialNombre || 'Boleta predial vigente',
+                        selector: 'boletaPredial'
+                      }"></ng-container>
+                      <input #boletaPredialInput type="file" [accept]="acceptPdfImagenes" class="uploader__input"
+                        (change)="onFileSelected($event, 'documentoBoletaPredial')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card"
+                *ngIf="mostrarCamposRenta"
+                @camposRentaReveal
+              >
+                <label class="form-label perm-label docs-uploader-label">Contrato de renta</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>description</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
+                        url: contratoRentaUrl,
+                        nombreRemoto: contratoRentaNombre,
+                        controlName: 'documentoContratoRenta',
+                        placeholder: etiquetaPdfImagenes,
+                        tituloVer: contratoRentaNombre || 'Contrato de renta',
+                        selector: 'contratoRenta'
+                      }"></ng-container>
+                      <input #contratoRentaInput type="file" [accept]="acceptPdfImagenes"
+                        class="uploader__input" (change)="onFileSelected($event, 'documentoContratoRenta')" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex flex-column">
+                <label class="form-label perm-label docs-uploader-label">Recibo De Agua O Servicios</label>
+                <div class="uploader-hero flex-grow-1">
+                  <div class="uploader">
+                    <div class="uploader__glow"></div>
+                    <div class="uploader__body">
+                      <div class="uploader__icon"><mat-icon>water_drop</mat-icon></div>
+                      <h6 class="uploader__title">Sube archivo</h6>
+                      <p class="uploader__subtitle">Arrastra y suelta o</p>
+                      <div class="uploader__cta">
+                        <button mat-flat-button color="primary" type="button"
+                          (click)="abrirSelectorArchivo('reciboAgua')">Seleccionar</button>
+                        <span class="uploader__badge">PDF · PNG · JPG · Máx. 3 MB</span>
+                      </div>
+                      <div class="uploader__status"
+                        *ngIf="reciboAguaServiciosNombre || inmuebleForm.get('documentoReciboAguaServicios')?.value">
+                        <div class="uploader__filename"
+                          *ngIf="reciboAguaServiciosNombre || inmuebleForm.get('documentoReciboAguaServicios')?.value?.name">
+                          {{ reciboAguaServiciosNombre || inmuebleForm.get('documentoReciboAguaServicios')?.value?.name }}
+                        </div>
+                      </div>
+                      <input #reciboAguaServiciosInput type="file"
+                        accept="application/pdf,image/png,image/jpeg,image/jpg" class="uploader__input"
+                        (change)="onFileSelected($event, 'documentoReciboAguaServicios')" />
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+
+              <!-- <div class="col-12 arrend-fa-section mt-5 pt-3 socios-section socios-section--after-uploads">
+                <div class="arrend-fa-hero">
+                  <div class="arrend-fa-hero__icon" aria-hidden="true"><mat-icon>groups</mat-icon></div>
+                  <div class="arrend-fa-hero__body">
+                    <div class="arrend-fa-head d-flex align-items-center justify-content-between flex-wrap gap-3">
+                      <div class="d-flex align-items-center flex-wrap gap-2 arrend-fa-title-wrap">
+                        <span class="socios-live-name" *ngIf="primerNombreSocio">{{ primerNombreSocio }}</span>
+                        <h6 class="arrend-fa-section-title m-0">Socios</h6>
+                      </div>
+                      <button class="arrend-fa-add-btn ms-md-auto" mat-flat-button color="primary" type="button" (click)="agregarSocio()">
+                        <mat-icon>add</mat-icon> Agregar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div formArrayName="socios" class="row g-1 mt-0">
+                  <ng-container *ngFor="let socioCtrl of sociosFormArray.controls; let i = index" [formGroupName]="i">
+                    <div class="col-12">
+                      <div class="arrend-fa-item">
+                        <div class="arrend-fa-item__toolbar d-flex align-items-center flex-wrap gap-2">
+                          <div class="d-flex align-items-center flex-wrap gap-2">
+                            <span class="arrend-fa-idx">Socio {{ i + 1 }}</span>
+                          </div>
+                        </div>
+                        <div class="row g-3 socios-identidad">
+                          <div class="col-12 col-md-6">
+                            <label class="form-label perm-label">Nombre</label>
+                            <div class="input-group input-group-lg perm-ig">
+                              <span class="input-group-text socios-input-group-icon"><mat-icon aria-hidden="true">person</mat-icon></span>
+                              <div class="form-floating flex-grow-1">
+                                <input type="text" class="form-control" formControlName="nombreSocio" placeholder="Nombre del socio" />
+                                <label>Nombre del socio</label>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 col-md-6">
+                            <label class="form-label perm-label">RFC (opcional)</label>
+                            <div class="input-group input-group-lg perm-ig">
+                              <span class="input-group-text socios-input-group-icon"><mat-icon aria-hidden="true">badge</mat-icon></span>
+                              <div class="form-floating flex-grow-1">
+                                <input type="text" class="form-control" formControlName="rfcSocio" placeholder="RFC del socio" />
+                                <label>RFC del socio</label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <p class="socios-subhead socios-subhead--docs"><mat-icon class="socios-subhead__icon" aria-hidden="true">folder_special</mat-icon> Documentación</p>
+                        <div class="row g-3 socios-docs">
+                          <div class="col-12 col-md-4">
+                            <label class="form-label perm-label d-block mb-2">Constancia de Situación Fiscal</label>
+                            <div class="uploader-hero">
+                              <div class="uploader">
+                                <div class="uploader__glow"></div>
+                                <div class="uploader__body">
+                                  <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
+                                  <h6 class="uploader__title">Sube archivo</h6>
+                                  <p class="uploader__subtitle">Arrastra y suelta o</p>
+                                  <div class="uploader__cta">
+                                    <button mat-flat-button color="primary" type="button" (click)="openSocioFilePicker(socioCsfInput)">Seleccionar</button>
+                                    <span class="uploader__badge">PDF · PNG · JPG</span>
+                                  </div>
+                                  <div class="uploader__status" *ngIf="socioCtrl.get('socioConstanciaSituacionFiscalNombre')?.value || socioCtrl.get('socioConstanciaSituacionFiscal')?.value">
+                                    <div class="uploader__filename">{{ socioCtrl.get('socioConstanciaSituacionFiscalNombre')?.value || socioCtrl.get('socioConstanciaSituacionFiscal')?.value }}</div>
+                                  </div>
+                                  <input #socioCsfInput type="file" accept="application/pdf,image/png,image/jpeg,image/jpg" class="uploader__input" (change)="onSocioFileSelected($event, i, 'socioConstanciaSituacionFiscal', 'socioConstanciaSituacionFiscalNombre')" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 col-md-4">
+                            <label class="form-label perm-label d-block mb-2">Comprobante de Domicilio</label>
+                            <div class="uploader-hero">
+                              <div class="uploader">
+                                <div class="uploader__glow"></div>
+                                <div class="uploader__body">
+                                  <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
+                                  <h6 class="uploader__title">Sube archivo</h6>
+                                  <p class="uploader__subtitle">Arrastra y suelta o</p>
+                                  <div class="uploader__cta">
+                                    <button mat-flat-button color="primary" type="button" (click)="openSocioFilePicker(socioCompInput)">Seleccionar</button>
+                                    <span class="uploader__badge">PDF · PNG · JPG</span>
+                                  </div>
+                                  <div class="uploader__status" *ngIf="socioCtrl.get('socioComprobanteDomicilioNombre')?.value || socioCtrl.get('socioComprobanteDomicilio')?.value">
+                                    <div class="uploader__filename">{{ socioCtrl.get('socioComprobanteDomicilioNombre')?.value || socioCtrl.get('socioComprobanteDomicilio')?.value }}</div>
+                                  </div>
+                                  <input #socioCompInput type="file" accept="application/pdf,image/png,image/jpeg,image/jpg" class="uploader__input" (change)="onSocioFileSelected($event, i, 'socioComprobanteDomicilio', 'socioComprobanteDomicilioNombre')" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div> -->
+            </div>
+          </div>
+
+          </ng-container>
+          <ng-template #cargandoDetalleInmuebleTpl>
+            <div class="col-12 text-center py-5 text-muted" role="status" aria-live="polite">
+              Cargando servicios, zonas, locales, documentos e imágenes…
+            </div>
+          </ng-template>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 justify-content-start mt-4">
+          <button class="button-success" role="button" type="button" [disabled]="loadingSubmit || cargandoDetalle"
+            (click)="submit()"><i class="fa fa-check"></i>&nbsp;&nbsp;{{
+            submitButton }}</button>
+          <button type="button" class="button-danger" (click)="regresar()"><i
+              class="fa fa-times">&nbsp;&nbsp;</i>Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<app-documento-preview #docPreview eyebrow="Archivo del inmueble"></app-documento-preview>
+
+<div class="docs-backdrop" *ngIf="mostrarModalMapa">
+  <div class="docs-modal" (click)="$event.stopPropagation()">
+    <div class="row docs-modal__header">
+      <div class="col-12">
+        <span class="docs-modal__eyebrow docs-modal__eyebrow--destacado">Ubicación obligatoria</span>
+        <h3 class="docs-modal__title">Inmueble: {{ inmuebleForm.get('nombreInmueble')?.value || 'Seleccionar ubicación' }}</h3>
+        <p class="docs-modal__subtitle docs-modal__subtitle--destacado">
+          Toca el mapa en la ubicación exacta de tu inmueble. Es obligatorio y debe ser correcta.
+        </p>
+      </div>
+    </div>
+    <div class="row docs-modal__body">
+      <div class="col-12">
+        <div class="docs-modal__viewer docs-modal__viewer--map">
+          <div id="mapInmueble"></div>
+        </div>
+      </div>
+    </div>
+    <div class="row docs-modal__footer">
+      <div class="col-12 d-flex justify-content-end align-items-center flex-wrap gap-2">
+        <button type="button" class="docs-modal__btn docs-modal__btn--ghost" (click)="cancelarModalMapa()"
+          [disabled]="loadingSubmit">
+          {{ mapaModalInicial ? 'Cancelar' : 'Cancelar' }}
+        </button>
+        <button type="button" class="docs-modal__btn" (click)="confirmarUbicacionMapa()"
+          [disabled]="loadingSubmit">
+          {{ mapaModalInicial ? 'Confirmar ubicación' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

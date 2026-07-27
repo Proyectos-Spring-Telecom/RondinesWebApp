@@ -1,0 +1,1224 @@
+<div
+  [@routeAnimation]
+  class="card card--panel perm-wrapper mono-shell"
+  [class.mono-shell--inmueble]="vistaEntidad === 'inmueble'"
+  [class.mono-shell--local]="vistaEntidad === 'local'"
+>
+  <section class="container-fluid mt-1 p-5 responsive-section">
+    <div class="hero-header">
+      <div class="hero-header__background"></div>
+      <div class="hero-header__content">
+        <div class="hero-header__left">
+          <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: left;">
+            <span class="mono-entity-pill" aria-label="Tipo de vista">
+              <mat-icon class="mono-entity-pill__icon" aria-hidden="true">{{
+                vistaEntidad === 'local' ? 'storefront' : 'apartment'
+              }}</mat-icon>
+              <span class="mono-entity-pill__text">{{ vistaEntidad === 'local' ? 'Local:' : 'Inmueble:' }}</span>
+              <h1 class="hero-header__title">{{ heroTituloEntidad }}</h1>
+            </span>
+            <div class="hero-header__row hero-header__row--top">
+              <div
+                class="d-flex align-items-center flex-wrap gap-2"
+                *ngIf="vistaEntidad === 'local'"
+              >
+                <span
+                  class="hero-header__status hero-header__status--local"
+                  [class.hero-header__status--ocupado]="localEstatus === 'ocupado'"
+                  [class.hero-header__status--libre]="localEstatus === 'libre'"
+                >
+                  {{ localEstatus === 'ocupado' ? 'OCUPADA' : 'LIBRE' }}
+                </span>
+              </div>
+            </div>
+            <div class="hero-header__meta" *ngIf="showInmuebleExtras">
+              <span class="hero-header__status">{{ inmuebleEsRenta ? 'RENTADO' : 'PROPIO' }}</span>
+            </div>
+          </div>
+          <div class="hero-header__row hero-header__row--top">
+            <div class="d-flex align-items-center flex-wrap gap-2">
+              <span class="hero-header__status hero-header__status--local">Arrendador: {{ detalleArrendador }}</span>
+              <span class="hero-header__status hero-header__status--local" *ngIf="vistaEntidad === 'local'">
+                Inmueble: {{ detalleInmuebleNombre }}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="hero-header__edit-btn"
+              (click)="irAEditarInmueble()"
+              [disabled]="
+                vistaEntidad === 'local'
+                  ? idArrendatarioContext == null
+                  : idInmuebleContext == null
+              "
+            >
+              <mat-icon>edit</mat-icon>
+              <span>Editar</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-header__right">
+          <button type="button" class="hero-header__back-btn" (click)="regresar()">
+            <mat-icon>arrow_back</mat-icon>
+            <span>Regresar</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-header__accent"></div>
+    </div>
+
+    <section
+      *ngIf="vistaEntidad === 'local'"
+      class="mono-local-contratos"
+      aria-labelledby="mono-local-contratos-title"
+    >
+      <header class="mono-local-contratos__header">
+        <div class="mono-local-contratos__header-text flex-grow-1">
+          <span class="mono-local-contratos__eyebrow" id="mono-local-contratos-title">Contratos del local</span>
+          <h2 class="mono-local-contratos__title m-0">
+            <ng-container [ngSwitch]="contratosLocalResumen.length">
+              <span *ngSwitchCase="0">Sin contratos vinculados</span>
+              <span *ngSwitchCase="1">1 contrato registrado</span>
+              <span *ngSwitchDefault>{{ contratosLocalResumen.length }} contratos registrados</span>
+            </ng-container>
+          </h2>
+          <p class="mono-local-contratos__lede m-0" *ngIf="detalleLocalNombre">
+            Historial y condiciones vigentes para <strong>{{ detalleLocalNombre }}</strong>
+            <ng-container *ngIf="detalleArrendatario"> · {{ detalleArrendatario }}</ng-container>.
+          </p>
+        </div>
+        <span class="mono-local-contratos__pill" aria-hidden="true">
+          <mat-icon>gavel</mat-icon>
+          <span>{{ contratosLocalResumen.length }}</span>
+        </span>
+      </header>
+
+      <div class="text-center py-3 text-muted" *ngIf="cargandoArrendatarioDetalle">
+        Cargando contratos…
+      </div>
+
+      <div
+        class="mono-local-contratos__empty"
+        *ngIf="!cargandoArrendatarioDetalle && contratosLocalResumen.length === 0"
+        role="status"
+      >
+        <mat-icon aria-hidden="true">description</mat-icon>
+        <p class="m-0">No hay contratos vinculados a este local en el arrendatario.</p>
+      </div>
+
+      <div
+        class="mono-local-contratos__list"
+        *ngIf="!cargandoArrendatarioDetalle && contratosLocalResumen.length > 0"
+        role="list"
+      >
+        <article
+          class="mono-local-contrato-row"
+          role="listitem"
+          *ngFor="let ctr of contratosLocalResumen; trackBy: trackByContratoLocal"
+          [class.mono-local-contrato-row--active]="ctr.id === contratoActivoId"
+          [attr.aria-current]="ctr.id === contratoActivoId ? 'true' : null"
+        >
+          <div class="mono-local-contrato-row__top">
+            <div class="mono-local-contrato-row__titles">
+              <h3 class="mono-local-contrato-row__name m-0">{{ ctr.titulo }}</h3>
+              <span class="mono-local-contrato-row__vinculo">{{ etiquetaVinculoContrato(ctr) }}</span>
+            </div>
+            <div class="mono-local-contrato-row__top-right">
+              <span class="mono-local-contrato-row__badge" *ngIf="ctr.esVigente">Más reciente</span>
+              <button
+                type="button"
+                class="btn btn-sm mono-local-contrato-card__btn mono-local-contrato-card__btn--primary"
+                (click)="abrirModalContratoLocal(ctr.id)"
+              >
+                <mat-icon aria-hidden="true">visibility</mat-icon>
+                <span>Ver detalle</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mono-local-contrato-row__metrics">
+            <div class="mono-local-contrato-row__metric">
+              <span class="mono-local-contrato-row__metric-label">Registro</span>
+              <span class="mono-local-contrato-row__metric-value">{{ ctr.fechaRegistroTexto }}</span>
+            </div>
+            <div class="mono-local-contrato-row__metric">
+              <span class="mono-local-contrato-row__metric-label">Vigencia</span>
+              <span class="mono-local-contrato-row__metric-value">{{ ctr.vigenciaTexto }}</span>
+            </div>
+            <div class="mono-local-contrato-row__metric" *ngIf="ctr.rentaContratoFmt">
+              <span class="mono-local-contrato-row__metric-label">Renta</span>
+              <span class="mono-local-contrato-row__metric-value mono-local-contrato-row__metric-value--money">
+                {{ ctr.rentaContratoFmt }} <span>{{ ctr.moneda }}</span>
+              </span>
+            </div>
+            <div class="mono-local-contrato-row__metric" *ngIf="ctr.mantenimientoContratoFmt">
+              <span class="mono-local-contrato-row__metric-label">Mantenimiento</span>
+              <span class="mono-local-contrato-row__metric-value mono-local-contrato-row__metric-value--money">
+                {{ ctr.mantenimientoContratoFmt }} <span>{{ ctr.moneda }}</span>
+              </span>
+            </div>
+            <div class="mono-local-contrato-row__metric">
+              <span class="mono-local-contrato-row__metric-label">Superficie rentada</span>
+              <span class="mono-local-contrato-row__metric-value">{{ ctr.metrosRentadosTexto }}</span>
+            </div>
+          </div>
+
+          <p class="mono-local-contrato-row__obs m-0" *ngIf="ctr.observacionesCorta">
+            {{ ctr.observacionesCorta }}
+          </p>
+          <p class="mono-local-contrato-row__obs mono-local-contrato-row__obs--empty m-0" *ngIf="!ctr.observacionesCorta">
+            Sin observaciones
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section
+      *ngIf="vistaEntidad !== 'local'"
+      class="mono-docs"
+      aria-label="Documentos e imágenes del inmueble"
+    >
+      <header class="mono-docs__header mono-docs__header--expediente">
+        <div class="mono-docs__header-text">
+          <span class="mono-docs__eyebrow">Expediente</span>
+          <h5 class="m-0 mono-docs__title-main">Documentos e imágenes</h5>
+          <p class="mono-docs__lede m-0">
+            Misma checklist que en el formulario de inmuebles: escritura, licencias, fachada, contratos y constancias.
+          </p>
+        </div>
+        <span class="mono-docs__header-pill" aria-hidden="true">
+          <mat-icon>folder_open</mat-icon>
+          <span>{{ expedienteDocumentosInmueble.length }} Archivos</span>
+        </span>
+      </header>
+
+      <div class="mono-docs__content">
+        <article
+          class="mono-docs__panel mono-docs__panel--expediente"
+          *ngIf="expedienteDocumentosInmueble.length; else sinExpedienteInmueble"
+        >
+          <ul class="mono-docs__list mono-docs__list--stacked">
+            <li class="mono-docs__row mono-docs__row--expediente" *ngFor="let fila of expedienteDocumentosInmueble">
+              <div class="mono-docs__row-main mono-docs__row-main--expediente">
+                <div class="mono-docs__label-block">
+                  <span class="mono-docs__doc-label">{{ fila.etiqueta }}</span>
+                  <span class="mono-docs__file-inline mono-docs__file-inline--block">
+                    <mat-icon class="mono-docs__file-icon" aria-hidden="true">description</mat-icon>
+                    <span class="mono-docs__file-name">{{ fila.detalle }}</span>
+                  </span>
+                </div>
+              </div>
+              <div class="mono-docs__row-actions">
+                <button type="button" class="mono-docs__action-btn mono-docs__action-btn--view"
+                  (click)="visualizarExpedienteDoc(fila)">
+                  <mat-icon aria-hidden="true">visibility</mat-icon>
+                  <span>Visualizar</span>
+                </button>
+                <button type="button" class="mono-docs__action-btn mono-docs__action-btn--download"
+                  (click)="descargarExpedienteDoc(fila)">
+                  <mat-icon aria-hidden="true">download</mat-icon>
+                  <span>Descargar</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </article>
+        <ng-template #sinExpedienteInmueble>
+          <div class="mono-empty-state mono-empty-state--docs mono-empty-state--card" role="status">
+            <div class="mono-empty-state__icon" aria-hidden="true">
+              <mat-icon>folder_off</mat-icon>
+            </div>
+            <h6 class="mono-empty-state__title m-0">Sin documentos cargados</h6>
+            <p class="mono-empty-state__lede m-0">
+              Aún no hay escritura, licencias ni archivos del expediente para este inmueble.
+            </p>
+          </div>
+        </ng-template>
+      </div>
+    </section>
+
+    <section
+      *ngIf="vistaEntidad === 'local'"
+      class="mono-docs"
+      aria-label="Documentos del local"
+    >
+      <header class="mono-docs__header mono-docs__header--expediente">
+        <div class="mono-docs__header-text">
+          <span class="mono-docs__eyebrow">Expediente</span>
+          <h5 class="m-0 mono-docs__title-main">Documentos del local</h5>
+          <p class="mono-docs__lede m-0">
+            Checklist alineada al alta de arrendatario: contrato, identificación, fiscales y permisos del giro.
+          </p>
+        </div>
+        <span class="mono-docs__header-pill" aria-hidden="true">
+          <mat-icon>folder_open</mat-icon>
+          <span>{{ expedienteDocumentosLocal.length }} Archivos</span>
+        </span>
+      </header>
+
+      <div class="mono-docs__content">
+        <article
+          class="mono-docs__panel mono-docs__panel--expediente"
+          *ngIf="expedienteDocumentosLocal.length; else sinExpedienteLocal"
+        >
+          <ul class="mono-docs__list mono-docs__list--stacked">
+            <li class="mono-docs__row mono-docs__row--expediente" *ngFor="let fila of expedienteDocumentosLocal">
+              <div class="mono-docs__row-main mono-docs__row-main--expediente">
+                <div class="mono-docs__label-block">
+                  <span class="mono-docs__doc-label">{{ fila.etiqueta }}</span>
+                  <span class="mono-docs__file-inline mono-docs__file-inline--block">
+                    <mat-icon class="mono-docs__file-icon" aria-hidden="true">description</mat-icon>
+                    <span class="mono-docs__file-name">{{ fila.detalle }}</span>
+                  </span>
+                </div>
+              </div>
+              <div class="mono-docs__row-actions">
+                <button
+                  type="button"
+                  class="mono-docs__action-btn mono-docs__action-btn--view"
+                  (click)="visualizarExpedienteDoc(fila)"
+                >
+                  <mat-icon aria-hidden="true">visibility</mat-icon>
+                  <span>Visualizar</span>
+                </button>
+                <button
+                  type="button"
+                  class="mono-docs__action-btn mono-docs__action-btn--download"
+                  (click)="descargarExpedienteDoc(fila)"
+                >
+                  <mat-icon aria-hidden="true">download</mat-icon>
+                  <span>Descargar</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </article>
+        <ng-template #sinExpedienteLocal>
+          <div class="mono-empty-state mono-empty-state--docs mono-empty-state--card" role="status">
+            <div class="mono-empty-state__icon" aria-hidden="true">
+              <mat-icon>folder_off</mat-icon>
+            </div>
+            <h6 class="mono-empty-state__title m-0">Sin documentos del local</h6>
+            <p class="mono-empty-state__lede m-0">
+              No hay contrato, identificación ni permisos cargados en el expediente de este local.
+            </p>
+          </div>
+        </ng-template>
+      </div>
+    </section>
+
+    <section class="mono-block" aria-label="Servicios y zonas">
+      <article class="mono-block__card">
+        <header class="mono-block__head d-flex align-items-center justify-content-between">
+          <h5 class="m-0">Servicios</h5>
+        </header>
+        <div class="mono-block__body">
+          <div class="mono-block__panel mono-block__panel--servicios-dx">
+            <dx-data-grid
+              [dataSource]="serviciosDataSource"
+              [columnAutoWidth]="true"
+              [showBorders]="false"
+              [rowAlternationEnabled]="true"
+              [hoverStateEnabled]="true"
+              [paging]="{ enabled: true, pageSize: 8 }"
+            >
+              <dxo-search-panel [visible]="true" [width]="220" placeholder="Buscar servicio"></dxo-search-panel>
+              <dxi-column
+                caption="Acciones"
+                cellTemplate="monoServicioAcciones"
+                alignment="center"
+                [width]="110"
+              ></dxi-column>
+              <dxi-column dataField="concepto" caption="Concepto de servicio" alignment="center"></dxi-column>
+              <dxi-column dataField="contrato" caption="Número de contrato" alignment="center"></dxi-column>
+              <dxi-column dataField="fechaPago" caption="Fecha de pago" dataType="date" alignment="center"></dxi-column>
+              <dxi-column dataField="fechaLimitePago" caption="Fecha límite de pago" dataType="date" alignment="center"></dxi-column>
+              <div *dxTemplate="let row of 'monoServicioAcciones'" class="d-flex justify-content-center">
+                <button
+                  type="button"
+                  class="mono-grid-row-action-btn mono-grid-row-action-btn--icon"
+                  (click)="verComprobanteImagenServicio(row.data)"
+                  aria-label="Ver comprobante"
+                >
+                  <mat-icon aria-hidden="true">image</mat-icon>
+                </button>
+              </div>
+            </dx-data-grid>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="row g-3" aria-label="Pagos">
+      <div class="col-12">
+        <article class="mono-grid-card h-100">
+          <header class="mono-grid-card__head mono-grid-card__head--actions">
+            <h5 class="m-0">Pagos</h5>
+            <div class="mono-pagos-head-actions">
+              <div class="mono-pagos-fechas-filter">
+                <label class="form-label mb-1 mono-pagos-fechas-filter__label" for="monoPagosFechaInicio">
+                  Fecha inicio <span class="text-danger">*</span>
+                </label>
+                <input
+                  id="monoPagosFechaInicio"
+                  type="date"
+                  class="form-control form-control-sm mono-pagos-fechas-filter__input"
+                  [(ngModel)]="fechaInicioFiltroPagos"
+                />
+              </div>
+              <div class="mono-pagos-fechas-filter">
+                <label class="form-label mb-1 mono-pagos-fechas-filter__label" for="monoPagosFechaFin">
+                  Fecha fin <span class="text-danger">*</span>
+                </label>
+                <input
+                  id="monoPagosFechaFin"
+                  type="date"
+                  class="form-control form-control-sm mono-pagos-fechas-filter__input"
+                  [(ngModel)]="fechaFinFiltroPagos"
+                />
+              </div>
+              <div class="mono-pagos-fechas-filter">
+                <label class="form-label mb-1 mono-pagos-fechas-filter__label" for="monoPagosEstatus">
+                  Estatus
+                </label>
+                <select
+                  id="monoPagosEstatus"
+                  class="form-select form-select-sm mono-pagos-fechas-filter__input"
+                  [(ngModel)]="estatusFiltroPagos"
+                >
+                  <option *ngFor="let op of opcionesEstatusPagoFiltro" [ngValue]="op.value">
+                    {{ op.label }}
+                  </option>
+                </select>
+              </div>
+              <button type="button" class="mono-grid-action-btn mono-grid-action-btn--consult" (click)="aplicarFiltrosPagos()">
+                <mat-icon aria-hidden="true">search</mat-icon>
+                <span>Consultar</span>
+              </button>
+              <button type="button" class="mono-grid-action-btn mono-grid-action-btn--reset" (click)="limpiarFiltrosPagos()">
+                <mat-icon aria-hidden="true">refresh</mat-icon>
+                <span>Restablecer</span>
+              </button>
+              <button type="button" class="mono-grid-action-btn mono-grid-action-btn--add" (click)="abrirModalPago()">
+                <mat-icon aria-hidden="true">add</mat-icon>
+                <span>Agregar Pago</span>
+              </button>
+            </div>
+          </header>
+          <div class="mono-grid-card__body">
+            <dx-data-grid
+              [dataSource]="pagosData"
+              [columnAutoWidth]="true"
+              [showBorders]="false"
+              [rowAlternationEnabled]="true"
+              [hoverStateEnabled]="true"
+              [paging]="{ enabled: true, pageSize: 8 }"
+            >
+              <dxo-search-panel [visible]="true" [width]="220" placeholder="Buscar pago"></dxo-search-panel>
+              <dxi-column
+                caption="Acciones"
+                cellTemplate="monoPagoAcciones"
+                alignment="center"
+                [width]="168"
+              ></dxi-column>
+              <dxi-column dataField="concepto" caption="Concepto" alignment="center"></dxi-column>
+              <dxi-column dataField="fechaPago" caption="Fecha de pago" dataType="date" alignment="center"></dxi-column>
+              <!-- <dxi-column dataField="fechaLimitePago" caption="Fecha límite de pago" dataType="date" alignment="center"></dxi-column> -->
+              <dxi-column
+                dataField="monto"
+                caption="Monto"
+                dataType="number"
+                [customizeText]="formatoMoneda"
+                alignment="center"
+              ></dxi-column>
+              <dxi-column dataField="metodo" caption="Método" alignment="center"></dxi-column>
+              <dxi-column
+                dataField="estatus"
+                caption="Estatus"
+                alignment="center"
+                cellTemplate="monoPagoEstatusTpl"
+              ></dxi-column>
+              <div *dxTemplate="let cell of 'monoPagoEstatusTpl'" class="d-flex justify-content-center">
+                <span [ngClass]="clasesEstatusPago(cell.value)">{{ cell.value }}</span>
+              </div>
+              <div *dxTemplate="let row of 'monoPagoAcciones'" class="d-flex justify-content-center align-items-center gap-1 flex-wrap">
+                <button
+                  type="button"
+                  class="mono-grid-row-action-btn mono-grid-row-action-btn--icon mono-grid-row-action-btn--view"
+                  (click)="abrirModalPagoDetalle(row.data)"
+                  aria-label="Ver detalle del pago"
+                >
+                  <mat-icon aria-hidden="true">visibility</mat-icon>
+                </button>
+                <button
+                  *ngIf="row.data?.estatus !== 'Pagado'"
+                  type="button"
+                  class="mono-grid-row-action-btn mono-grid-row-action-btn--icon mono-grid-row-action-btn--status"
+                  (click)="solicitarCambioEstatusPago(row.data)"
+                  aria-label="Cambiar estatus del pago"
+                  title="Cambiar estatus"
+                >
+                  <mat-icon aria-hidden="true">sync_alt</mat-icon>
+                </button>
+              </div>
+            </dx-data-grid>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mono-block" *ngIf="vistaEntidad !== 'local'" aria-label="Zonas">
+      <article class="mono-block__card">
+        <header class="mono-block__head mono-block__head--zonas">
+          <div class="mono-zonas-head">
+            <h5 class="mono-zonas-head__title m-0">Zonas</h5>
+            <p class="mono-zonas-total m-0">
+              Superficie disponible del predio:
+              <strong>{{ superficieDisponiblePredioTexto }}</strong>
+            </p>
+          </div>
+        </header>
+        <div class="mono-block__body">
+          <div class="mono-block__panel mono-block__panel--zonas" *ngIf="zonas.length; else sinZonasMonitoreo">
+            <dx-accordion
+              class="mono-accordion mono-accordion--zonas"
+              width="100%"
+              [collapsible]="true"
+              [multiple]="true"
+              [animationDuration]="260"
+              [focusStateEnabled]="false"
+              itemTitleTemplate="monoZonaAccordionTitle"
+            >
+              <div *dxTemplate="let data of 'monoZonaAccordionTitle'" class="mono-accordion-title">
+                <span class="mono-accordion-title__label">{{ tituloZonaAccordionDesdeClave(data) }}</span>
+                <span class="mono-accordion-title__meta">{{ metaZonaAccordionDesdeClave(data) }}</span>
+              </div>
+              <dxi-item
+                *ngFor="let zona of zonas; let zi = index; trackBy: trackZonaMonitoreo"
+                [title]="claveZonaAccordion(zi)"
+              >
+                <div class="mono-zona-block mono-zona-block--accordion">
+                  <div class="mono-zona-metrics" aria-label="Resumen de la zona">
+                    <div class="mono-zona-metric">
+                      <span class="mono-zona-metric__icon" aria-hidden="true">
+                        <mat-icon>square_foot</mat-icon>
+                      </span>
+                      <div class="mono-zona-metric__text">
+                        <span class="mono-zona-metric__label">Superficie zona</span>
+                        <span class="mono-zona-metric__value">{{ zona.superficieZonaM2 }}</span>
+                      </div>
+                    </div>
+                    <div class="mono-zona-metric">
+                      <span class="mono-zona-metric__icon" aria-hidden="true">
+                        <mat-icon>crop_free</mat-icon>
+                      </span>
+                      <div class="mono-zona-metric__text">
+                        <span class="mono-zona-metric__label">Superficie disponible</span>
+                        <span class="mono-zona-metric__value">{{ zona.superficieDisponibleM2 }}</span>
+                      </div>
+                    </div>
+                    <div class="mono-zona-metric mono-zona-metric--accent">
+                      <span class="mono-zona-metric__icon" aria-hidden="true">
+                        <mat-icon>storefront</mat-icon>
+                      </span>
+                      <div class="mono-zona-metric__text">
+                        <span class="mono-zona-metric__label">Locales</span>
+                        <span class="mono-zona-metric__value">{{ zona.locales.length }}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mono-zona-block__body" *ngIf="zona.locales.length">
+                    <div class="mono-locales-table-wrap">
+                      <table class="table table-borderless mono-table mono-table--locales m-0">
+                        <thead>
+                          <tr>
+                            <th scope="col">Local</th>
+                            <th scope="col">Área</th>
+                            <th scope="col">Estatus</th>
+                            <th scope="col">Mensualidad</th>
+                            <th scope="col">Giro</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let loc of zona.locales; trackBy: trackLocalMonitoreo">
+                            <td>{{ loc.nombre }}</td>
+                            <td>{{ loc.areaM2 }}</td>
+                            <td>
+                              <span [ngClass]="loc.estatusClass">{{ loc.estatusLabel }}</span>
+                            </td>
+                            <td>{{ loc.mensualidad }}</td>
+                            <td>{{ loc.giro }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <p class="mono-zona-block__empty m-0" *ngIf="!zona.locales.length">
+                    Sin locales en esta zona.
+                  </p>
+                </div>
+              </dxi-item>
+            </dx-accordion>
+          </div>
+          <ng-template #sinZonasMonitoreo>
+            <p class="mono-zona-block__empty m-0 px-2 py-3">Sin zonas registradas.</p>
+          </ng-template>
+        </div>
+      </article>
+    </section>
+
+    <section aria-label="Multimedia">
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <article class="mono-card h-100">
+            <header class="mono-card__head">
+              <h5 class="m-0">{{ vistaEntidad === 'local' ? 'Documentación' : 'Plano' }}</h5>
+            </header>
+            <div class="mono-card__body mono-card__body--fill">
+              <ng-container *ngIf="vistaEntidad === 'local'; else monoPlanoInmuebleCardTpl">
+                <ng-container *ngIf="tieneDocumentacionLocal; else sinDocumentacionLocalTpl">
+                  <div
+                    class="mono-map-shell"
+                    *ngIf="documentacionLocalUsaIframe && documentacionLocalEmbedUrl; else monoDocLocalImgTpl"
+                  >
+                    <iframe
+                      class="mono-iframe"
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                      [src]="documentacionLocalEmbedUrl"
+                      [title]="documentacionLocalTitulo"
+                    ></iframe>
+                  </div>
+                  <ng-template #monoDocLocalImgTpl>
+                    <div class="mono-doc-image" *ngIf="imagenDocumentacionLocal">
+                      <img
+                        [src]="imagenDocumentacionLocal"
+                        [alt]="documentacionLocalTitulo"
+                      />
+                    </div>
+                  </ng-template>
+                </ng-container>
+                <ng-template #sinDocumentacionLocalTpl>
+                  <div class="mono-empty-state mono-empty-state--docs mono-empty-state--card" role="status">
+                    <div class="mono-empty-state__icon" aria-hidden="true">
+                      <mat-icon>description</mat-icon>
+                    </div>
+                    <h6 class="mono-empty-state__title m-0">Sin documentación</h6>
+                    <p class="mono-empty-state__lede m-0">
+                      No hay contrato ni archivo de documentación vinculado a este local.
+                    </p>
+                  </div>
+                </ng-template>
+              </ng-container>
+              <ng-template #monoPlanoInmuebleCardTpl>
+                <div class="mono-doc-image">
+                  <img [src]="imagenPlanoInmueble" alt="Plano de edificio" />
+                </div>
+              </ng-template>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <article class="mono-card h-100">
+            <header class="mono-card__head">
+              <h5 class="m-0">{{ vistaEntidad === 'local' ? 'Ubicación' : 'Licencia de funcionamiento' }}</h5>
+            </header>
+            <div class="mono-card__body">
+              <div class="mono-map-shell" *ngIf="vistaEntidad === 'local'; else licenciaFuncionamientoTpl">
+                <iframe
+                  class="mono-iframe"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  [src]="mapaEmbedSafeUrl"
+                  title="Ubicación del inmueble"
+                ></iframe>
+              </div>
+              <ng-template #licenciaFuncionamientoTpl>
+                <div class="mono-map-shell" *ngIf="licenciaTarjetaUsaIframe && licenciaEmbedUrl; else licenciaImgTpl">
+                  <iframe
+                    class="mono-iframe"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    [src]="licenciaEmbedUrl"
+                    title="Licencia o uso de suelo"
+                  ></iframe>
+                </div>
+                <ng-template #licenciaImgTpl>
+                  <div class="mono-doc-image">
+                    <img
+                      [src]="imagenLicenciaFuncionamiento"
+                      alt="Licencia de funcionamiento de Cuernavaca (demostración)"
+                    />
+                  </div>
+                </ng-template>
+              </ng-template>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <article class="mono-card h-100">
+            <header class="mono-card__head">
+              <h5 class="m-0">StreetView</h5>
+            </header>
+            <div class="mono-card__body">
+              <div class="mono-map-shell">
+                <iframe
+                  class="mono-iframe"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  [src]="streetViewEmbedSafeUrl"
+                  title="Street View del inmueble"
+                ></iframe>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <article class="mono-card h-100">
+            <header class="mono-card__head">
+              <h5 class="m-0">Galería</h5>
+            </header>
+            <div class="mono-card__body mono-card__body--fill">
+              <div class="mono-gallery" *ngIf="galleryImages.length">
+                <img
+                  [src]="galleryImages[galleryIndex]"
+                  [@gallerySwap]="galleryIndex"
+                  alt="Galería del inmueble"
+                  class="mono-gallery__img"
+                  (error)="onGalleryImageError(galleryIndex)"
+                />
+                <button
+                  type="button"
+                  class="mono-gallery__nav mono-gallery__nav--prev"
+                  *ngIf="galleryImages.length > 1"
+                  (click)="prevGallery()"
+                >
+                  <mat-icon>chevron_left</mat-icon>
+                </button>
+                <button
+                  type="button"
+                  class="mono-gallery__nav mono-gallery__nav--next"
+                  *ngIf="galleryImages.length > 1"
+                  (click)="nextGallery()"
+                >
+                  <mat-icon>chevron_right</mat-icon>
+                </button>
+              </div>
+              <div
+                class="mono-empty-state mono-empty-state--gallery mono-empty-state--card"
+                *ngIf="!galleryImages.length"
+                role="status"
+              >
+                <div class="mono-empty-state__icon" aria-hidden="true">
+                  <mat-icon>photo_library</mat-icon>
+                </div>
+                <h6 class="mono-empty-state__title m-0">Galería vacía</h6>
+                <p class="mono-empty-state__lede m-0">
+                  Todavía no hay fotos de fachada, interiores ni exteriores asociadas a esta unidad.
+                </p>
+              </div>
+              <div class="mono-gallery__dots" *ngIf="galleryImages.length > 1">
+                <button
+                  type="button"
+                  *ngFor="let image of galleryImages; let i = index"
+                  class="mono-gallery__dot"
+                  [class.is-active]="i === galleryIndex"
+                  (click)="goToGallery(i)"
+                  [attr.aria-label]="'Ir a imagen ' + (i + 1)"
+                ></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <ng-container *ngIf="mostrarModalContratoLocal">
+    <div class="contract-page-dim" [@contractDimAnim]></div>
+    <div
+      class="docs-backdrop contract-docs-backdrop"
+      [@contractModalAnim]
+    >
+      <div
+        class="docs-modal contract-docs-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contract-docs-title"
+        (click)="$event.stopPropagation()"
+      >
+
+      <div class="row docs-modal__header" *ngIf="!contratoModalLoading && !contratoModalError">
+        <div class="col-10 col-md-11">
+          <span class="docs-modal__eyebrow">Contrato del local</span>
+          <h3 class="docs-modal__title" id="contract-docs-title">Detalle del contrato</h3>
+          <p class="docs-modal__subtitle m-0" *ngIf="contratoModal?.idContrato as idContratoModal">
+            Contrato #{{ idContratoModal }}
+            <ng-container *ngIf="detalleLocalNombre"> · {{ detalleLocalNombre }}</ng-container>
+          </p>
+        </div>
+        <div class="col-2 col-md-1 docs-modal__close-col">
+          <button
+            type="button"
+            class="docs-modal__close"
+            (click)="cerrarModalContratoLocal()"
+            aria-label="Cerrar detalle del contrato"
+          >
+            <mat-icon aria-hidden="true">close</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="row docs-modal__body">
+        <div class="col-12 contract-docs__scroll">
+          <div *ngIf="contratoModalLoading" class="contract-docs__loading">
+            <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+            <p>Obteniendo datos del contrato…</p>
+          </div>
+
+          <div *ngIf="!contratoModalLoading && contratoModalError" class="contract-docs__alert">
+            <mat-icon>error_outline</mat-icon>
+            <p>{{ contratoModalError }}</p>
+          </div>
+
+          <ng-container *ngIf="!contratoModalLoading && contratoModal as cv">
+            <section class="contract-docs-shell">
+              <article class="contract-docs-card contract-docs-card--hero">
+                <div class="contract-docs-card__hero-row">
+                  <div>
+                    <span class="contract-docs-card__kicker">Contrato</span>
+                    <h4 class="contract-docs-card__hero-title">{{ cv.numeroContrato }}</h4>
+                  </div>
+                  <span class="contract-docs-card__chip">{{ cv.tipoModificacion }}</span>
+                </div>
+                <div class="contract-docs-card__hero-meta">
+                  <span><strong>Arrendador:</strong> {{ cv.arrendador }}</span>
+                  <span><strong>Arrendatario:</strong> {{ cv.arrendatario }}</span>
+                </div>
+              </article>
+
+              <article class="contract-docs-card">
+                <h5 class="contract-docs-card__title">Vigencia y alcance</h5>
+                <div class="contract-docs-grid">
+                  <div class="contract-docs-field"><span>Inmueble(s)</span><p>{{ cv.inmuebles }}</p></div>
+                  <div class="contract-docs-field"><span>Fecha de inicio</span><p>{{ cv.fechaInicio }}</p></div>
+                  <div class="contract-docs-field"><span>Fecha de término</span><p>{{ cv.fechaTermino }}</p></div>
+                  <div class="contract-docs-field"><span>Tipo de moneda</span><p>{{ cv.tipoMoneda }}</p></div>
+                </div>
+              </article>
+
+              <article class="contract-docs-card">
+                <h5 class="contract-docs-card__title">Condiciones económicas</h5>
+                <div class="contract-docs-grid">
+                  <div class="contract-docs-field"><span>Metros rentados</span><p>{{ cv.metrosRentados }}</p></div>
+                  <div class="contract-docs-field"><span>Costo por m²</span><p class="is-money">{{ cv.costoPorM2 | currency:'$' }}</p></div>
+                  <div class="contract-docs-field"><span>% mantenimiento</span><p>{{ cv.pctMantenimiento }}</p></div>
+                  <div class="contract-docs-field"><span>Meses depósito</span><p>{{ cv.mesesDeposito }}</p></div>
+                  <div class="contract-docs-field"><span>Monto depósito</span><p class="is-money">{{ cv.montoDeposito }}</p></div>
+                  <div class="contract-docs-field"><span>Meses adelanto</span><p>{{ cv.mesesAdelanto }}</p></div>
+                  <div class="contract-docs-field"><span>Monto adelanto</span><p class="is-money">{{ cv.montoAdelanto }}</p></div>
+                  <div class="contract-docs-field"><span>Años forzosos arrendador</span><p>{{ cv.anosForzososArrendador }}</p></div>
+                  <div class="contract-docs-field"><span>Años forzosos arrendatario</span><p>{{ cv.anosForzososArrendatario }}</p></div>
+                </div>
+              </article>
+
+              <article class="contract-docs-card contract-docs-card--totals">
+                <h5 class="contract-docs-card__title">Totales calculados (IVA 16%)</h5>
+                <div class="contract-docs-grid contract-docs-grid--totals">
+                  <div class="contract-docs-field"><span>Subtotal renta</span><p class="is-money">{{ cv.subtotalRenta }}</p></div>
+                  <div class="contract-docs-field"><span>IVA renta</span><p class="is-money">{{ cv.ivaRenta }}</p></div>
+                  <div class="contract-docs-field"><span>Renta total</span><p class="is-strong is-money">{{ cv.rentaTotal }}</p></div>
+                  <div class="contract-docs-field"><span>Subtotal mantenimiento</span><p class="is-money">{{ cv.subtotalMantenimiento }}</p></div>
+                  <div class="contract-docs-field"><span>IVA mantenimiento</span><p class="is-money">{{ cv.ivaMantenimiento }}</p></div>
+                  <div class="contract-docs-field"><span>Mantenimiento total</span><p class="is-strong is-money">{{ cv.mantenimientoTotal }}</p></div>
+                </div>
+              </article>
+
+              <article class="contract-docs-card">
+                <h5 class="contract-docs-card__title">Observaciones</h5>
+                <p class="contract-docs__notes">{{ cv.observaciones }}</p>
+              </article>
+            </section>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="row docs-modal__footer">
+        <div class="col-12 d-flex justify-content-end align-items-center flex-wrap gap-2">
+          <button type="button" class="docs-modal__btn" (click)="cerrarModalContratoLocal()">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="mostrarModalPagoDetalle">
+    <div class="contract-page-dim" (click)="cerrarModalPagoDetalle()" [@contractDimAnim]></div>
+    <div
+      class="docs-backdrop contract-docs-backdrop"
+      [@contractModalAnim]
+      (click)="cerrarModalPagoDetalle()"
+    >
+      <div
+        class="docs-modal contract-docs-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mono-pago-detalle-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="row docs-modal__header">
+          <div class="col-10 col-md-11">
+            <span class="docs-modal__eyebrow">Pagos</span>
+            <h3 class="docs-modal__title" id="mono-pago-detalle-title">Detalle del pago</h3>
+            <!-- <p class="docs-modal__subtitle" *ngIf="pagoDetalleModal">
+              Folio {{ pagoDetalleModal.id }} · {{ pagoDetalleModal.concepto }}
+            </p> -->
+          </div>
+          <div class="col-2 col-md-1 docs-modal__close-col">
+            <button
+              type="button"
+              class="docs-modal__close"
+              (click)="cerrarModalPagoDetalle()"
+              aria-label="Cerrar detalle del pago"
+            >
+              <mat-icon aria-hidden="true">close</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row docs-modal__body">
+          <div class="col-12 contract-docs__scroll">
+            <div *ngIf="pagoDetalleModalLoading" class="contract-docs__loading">
+              <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+              <p>Obteniendo datos del pago…</p>
+            </div>
+
+            <div *ngIf="!pagoDetalleModalLoading && pagoDetalleModalError" class="contract-docs__alert">
+              <mat-icon>error_outline</mat-icon>
+              <p>{{ pagoDetalleModalError }}</p>
+            </div>
+
+            <ng-container *ngIf="!pagoDetalleModalLoading && pagoDetalleModal as pv">
+              <section class="contract-docs-shell">
+                <article class="contract-docs-card contract-docs-card--hero">
+                  <div class="contract-docs-card__hero-row">
+                    <div>
+                      <span class="contract-docs-card__kicker">Pago #{{ pv.id }}</span>
+                      <h4 class="contract-docs-card__hero-title">{{ pv.concepto }}</h4>
+                    </div>
+                    <button
+                      *ngIf="pv.tieneComprobante"
+                      type="button"
+                      class="mono-grid-action-btn d-inline-flex align-items-center gap-1"
+                      (click)="verComprobantePagoDetalleModal()"
+                    >
+                      <mat-icon aria-hidden="true">visibility</mat-icon>
+                      <span>Comprobante de pago</span>
+                    </button>
+                  </div>
+                </article>
+
+                <article class="contract-docs-card">
+                  <h5 class="contract-docs-card__title">Información del pago</h5>
+                  <div class="contract-docs-grid">
+                    <div class="contract-docs-field"><span>Servicio</span><p>{{ pv.servicio }}</p></div>
+                    <div class="contract-docs-field"><span>Fecha de pago</span><p>{{ pv.fechaPago }}</p></div>
+                    <div class="contract-docs-field"><span>Monto</span><p class="is-money">{{ pv.monto }}</p></div>
+                    <div class="contract-docs-field"><span>Método de pago</span><p>{{ pv.metodo }}</p></div>
+                    <div class="contract-docs-field">
+                      <span>Estatus</span>
+                      <p>
+                        <span class="mono-pago-estatus" [ngClass]="clasesEstatusPago(pv.estatus)">
+                          {{ pv.estatus }}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </section>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="row docs-modal__footer">
+          <div class="col-12 d-flex justify-content-end align-items-center flex-wrap gap-2">
+            <button type="button" class="docs-modal__btn" (click)="cerrarModalPagoDetalle()">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="mostrarModalPago">
+    <div class="contract-page-dim" (click)="cerrarModalPago()" [@contractDimAnim]></div>
+    <div class="docs-backdrop contract-docs-backdrop" [@contractModalAnim] (click)="cerrarModalPago()">
+      <div
+        class="docs-modal contract-docs-modal mono-pago-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mono-pago-modal-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="row docs-modal__header">
+          <div class="col-10 col-md-11">
+            <!-- <span class="docs-modal__eyebrow">Pagos</span> -->
+            <h3 class="docs-modal__title" id="mono-pago-modal-title">Agregar Pago</h3>
+            <p class="docs-modal__subtitle">Captura el pago y administra su estatus.</p>
+          </div>
+          <div class="col-2 col-md-1 docs-modal__close-col">
+            <button
+              type="button"
+              class="docs-modal__close"
+              (click)="cerrarModalPago()"
+              aria-label="Cerrar modal de pago"
+            >
+              <mat-icon aria-hidden="true">close</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="row docs-modal__body">
+          <div class="col-12">
+            <div class="perm-form-nc">
+            <form [formGroup]="pagoForm" class="perm-form-body mono-pago-form">
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-4" *ngIf="vistaEntidad !== 'local'">
+                  <label for="pagoServicioInmueble" class="form-label perm-label">Servicio</label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold">
+                      <mat-icon aria-hidden="true">design_services</mat-icon>
+                    </span>
+                    <div class="form-floating flex-grow-1">
+                      <select
+                        id="pagoServicioInmueble"
+                        class="form-select"
+                        formControlName="idServicioInmueble"
+                        (change)="onPagoServicioInmuebleChange()"
+                      >
+                        <option *ngFor="let srv of serviciosInmueblePago" [ngValue]="srv.id">
+                          {{ srv.nombre }}
+                        </option>
+                      </select>
+                      <label for="pagoServicioInmueble">Servicio del inmueble</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-4" *ngIf="vistaEntidad === 'local'">
+                  <label for="pagoServicioArrendatario" class="form-label perm-label"
+                    >Tipo de servicio <span class="text-danger">*</span></label
+                  >
+                  <div *ngIf="serviciosArrendatarioModalPagoCargando" class="mono-pago-servicio-loading mb-0">
+                    <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
+                    <span>Cargando servicios del arrendatario…</span>
+                  </div>
+                  <div
+                    class="input-group input-group-lg perm-ig"
+                    *ngIf="!serviciosArrendatarioModalPagoCargando"
+                  >
+                    <span class="input-group-text fw-bold">
+                      <mat-icon aria-hidden="true">design_services</mat-icon>
+                    </span>
+                    <div class="form-floating flex-grow-1">
+                      <select
+                        id="pagoServicioArrendatario"
+                        class="form-select"
+                        formControlName="idServicioInmueble"
+                        (change)="onPagoServicioInmuebleChange()"
+                      >
+                        <option [ngValue]="null" disabled hidden>
+                          {{
+                            serviciosArrendatarioModalPago.length
+                              ? 'Seleccione tipo de servicio'
+                              : 'Sin servicios del arrendatario'
+                          }}
+                        </option>
+                        <option *ngFor="let srv of serviciosArrendatarioModalPago" [ngValue]="srv.id">
+                          {{ srv.etiquetaTipoServicio }}
+                        </option>
+                      </select>
+                      <label for="pagoServicioArrendatario">Tipo de servicio</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                  <label for="pagoConcepto" class="form-label perm-label">Concepto</label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold">
+                      <mat-icon aria-hidden="true">receipt_long</mat-icon>
+                    </span>
+                    <div class="form-floating flex-grow-1">
+                      <input
+                        id="pagoConcepto"
+                        type="text"
+                        class="form-control"
+                        formControlName="concepto"
+                        placeholder="Ej.: Renta mensual"
+                      />
+                      <label for="pagoConcepto">Ej.: Renta mensual</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                  <label for="pagoFecha" class="form-label perm-label">Fecha de pago <span class="text-danger">*</span></label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold">
+                      <mat-icon aria-hidden="true">event</mat-icon>
+                    </span>
+                    <div class="form-floating flex-grow-1">
+                      <input id="pagoFecha" type="date" class="form-control" formControlName="fechaPago" />
+                      <label for="pagoFecha">Fecha de pago</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                  <label for="pagoMonto" class="form-label perm-label">Monto <span class="text-danger">*</span></label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold">
+                      <mat-icon aria-hidden="true">payments</mat-icon>
+                    </span>
+                    <div class="form-floating flex-grow-1">
+                      <input
+                        #pagoMontoInput
+                        id="pagoMonto"
+                        type="text"
+                        inputmode="decimal"
+                        class="form-control"
+                        placeholder=" "
+                        autocomplete="off"
+                        (keydown)="onMontoKeydown($event)"
+                        (paste)="onMontoPaste($event)"
+                        (blur)="onMontoBlur()"
+                        aria-label="Monto del pago"
+                      />
+                      <label for="pagoMonto">Monto</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                  <label for="pagoMetodo" class="form-label perm-label">Método de pago</label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold">
+                      <mat-icon aria-hidden="true">credit_card</mat-icon>
+                    </span>
+                    <div class="form-floating flex-grow-1">
+                      <select
+                        id="pagoMetodo"
+                        class="form-select"
+                        formControlName="idMetodoPago"
+                        [disabled]="metodosPagoCargando"
+                      >
+                        <option [ngValue]="null" disabled hidden>
+                          {{ metodosPagoCargando ? 'Cargando métodos…' : 'Seleccione método de pago' }}
+                        </option>
+                        <option *ngFor="let mp of listaCatMetodosPago" [ngValue]="mp.id">
+                          {{ etiquetaCatMetodoPago(mp) }}
+                        </option>
+                      </select>
+                      <label for="pagoMetodo">Método de pago</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                  <label for="pagoEstatus" class="form-label perm-label">Estatus</label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold">
+                      <mat-icon aria-hidden="true">flag</mat-icon>
+                    </span>
+                    <div class="form-floating flex-grow-1">
+                      <select id="pagoEstatus" class="form-select" formControlName="estatus">
+                        <option [ngValue]="'Pagado'">Pagado</option>
+                        <option [ngValue]="'Pendiente'">Pendiente</option>
+                        <option [ngValue]="'Cancelado'">Cancelado</option>
+                      </select>
+                      <label for="pagoEstatus">Estatus</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label perm-label d-block mb-2">
+                    Comprobante de pago <span class="text-danger">*</span>
+                  </label>
+                  <div
+                    class="mono-pago-file"
+                    [class.mono-pago-file--filled]="!!pagoForm.get('comprobantePagoNombre')?.value"
+                    role="button"
+                    tabindex="0"
+                    (click)="pagoComprobanteInput.click()"
+                    (keydown.enter)="pagoComprobanteInput.click()"
+                    (keydown.space)="$event.preventDefault(); pagoComprobanteInput.click()"
+                  >
+                    <div class="mono-pago-file__icon" aria-hidden="true">
+                      <mat-icon>{{
+                        pagoForm.get('comprobantePagoNombre')?.value ? 'description' : 'upload_file'
+                      }}</mat-icon>
+                    </div>
+                    <div class="mono-pago-file__text">
+                      <span class="mono-pago-file__title">
+                        {{
+                          pagoForm.get('comprobantePagoNombre')?.value
+                            ? pagoForm.get('comprobantePagoNombre')?.value
+                            : 'Adjunta el comprobante de pago'
+                        }}
+                      </span>
+                      <span class="mono-pago-file__hint">
+                        {{
+                          pagoForm.get('comprobantePagoNombre')?.value
+                            ? 'Haz clic para reemplazar el archivo'
+                            : 'PDF, PNG o JPG · un solo archivo'
+                        }}
+                      </span>
+                    </div>
+                    <span class="mono-pago-file__action">
+                      {{ pagoForm.get('comprobantePagoNombre')?.value ? 'Cambiar' : 'Seleccionar' }}
+                    </span>
+                    <input
+                      #pagoComprobanteInput
+                      type="file"
+                      accept="application/pdf,image/png,image/jpeg,image/jpg"
+                      class="mono-pago-file__input"
+                      (change)="onPagoComprobanteFileSelected($event)"
+                      (click)="$event.stopPropagation()"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="d-flex gap-2 w-100 mono-pago-actions mono-pago-actions--footer justify-content-lg-end">
+                    <button type="button" class="button-danger mono-pago-form-btn" (click)="cerrarModalPago()">
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      class="button-success mono-pago-form-btn"
+                      (click)="guardarPagoDesdeModal()"
+                      [disabled]="pagoGuardando"
+                    >
+                      {{ pagoGuardando ? 'Enviando…' : 'Agregar' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<app-documento-preview #docPreview eyebrow="Documento del inmueble"></app-documento-preview>
