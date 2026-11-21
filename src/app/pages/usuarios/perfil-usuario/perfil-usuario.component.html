@@ -1,134 +1,229 @@
-<div [@routeAnimation] class="perfil-wrap">
-  <div class="perfil-shell">
-    <header class="perm-head" role="region" aria-label="Sección: Usuario">
-      <div class="perm-head__icon" aria-hidden="true">
-        <mat-icon class="mi mi--lg">admin_panel_settings</mat-icon>
-      </div>
-      <div class="perm-head__text">
-        <span class="eyebrow">Sección</span>
-        <h2>Perfil Usuario</h2>
-      </div>
-      <nav class="perm-head__crumbs" aria-label="Ruta">
-        <span class="crumb">Administración</span>
-        <span class="sep">/</span>
-        <span class="crumb active">Usuario</span>
-      </nav>
-    </header>
-    <div class="perfil-grid">
-      <aside class="card-side">
-        <div class="card-side__cut"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring">
-            <div class="avatar">
-              <img [src]="showImage" alt="Avatar" (error)="onAvatarError()" />
-            </div>
-          </div>
-          <div class="chip-status is-on">
-            <span class="dot"></span>
-            Activo
-          </div>
-        </div>
-        <div class="side-meta">
-          <div class="side-meta__name">
-            {{ showNombreCompleto }}
-          </div>
-          <div class="side-pills">
-            <div class="pill">
-              <i class="fa fa-envelope"></i>
-              <span>{{ valueOrSinRegistro(user?.userName) }}</span>
-            </div>
-          </div>
-        </div>
-        <div class="side-footer">
-          <div class="mini-line"></div>
-          <div class="side-footer__hint">
-            Último Acceso:
-            <span class="fecha-capitalize">{{ formatUltimoLogin(user?.ultimoLogin) }}</span>
-          </div>
-        </div>
-      </aside>
-
-      <section class="card-main">
-        <div class="card-main__bg"></div>
-        <div class="main-header">
-          <div class="main-header__left">
-            <div class="badge-section">
-              <mat-icon class="mi mi--sm">badge</mat-icon>
-              Información del perfil
-            </div>
-            <div class="subtitle">
-              Administra tus datos y seguridad sin salir del panel.
-            </div>
-          </div>
-          <div class="main-header__right">
-            <div class="mini-chip">
-              <mat-icon class="mi mi--sm">shield</mat-icon>
-              Seguridad
-            </div>
-          </div>
-        </div>
-        <div class="main-content">
-          <div class="info-grid">
-            <div class="info-card">
-              <div class="info-card__head">
-                <div class="info-card__icon">
-                  <mat-icon class="mi mi--md">account_circle</mat-icon>
-                </div>
-                <div class="info-card__title">Datos generales</div>
-              </div>
-              <div class="kv">
-                <div class="kv__row">
-                  <div class="kv__k">Teléfono</div>
-                  <div class="kv__v">{{ valueOrSinRegistro(user?.telefono) }}</div>
-                </div>
-                <div class="kv__row">
-                  <div class="kv__k">Arrendador</div>
-                  <div class="kv__v">{{ nombreClienteDisplay }}</div>
-                </div>
-                <div class="kv__row">
-                  <div class="kv__k">Teléfono Arrendador</div>
-                  <div class="kv__v">{{ valueOrSinRegistro(user?.telefonoCliente) }}</div>
-                </div>
-                <div class="kv__row">
-                  <div class="kv__k">Correo Arrendador</div>
-                  <div class="kv__v">{{ valueOrSinRegistro(user?.emailCliente) }}</div>
-                </div>
-              </div>
-            </div>
-            <div class="info-card info-card--accent">
-              <div class="info-card__head">
-                <div class="info-card__icon">
-                  <mat-icon class="mi mi--md">flash_on</mat-icon>
-                </div>
-                <div class="info-card__title">Acciones rápidas</div>
-              </div>
-              <div class="action-grid">
-                <button class="action-tile action-tile--blue" type="button" (click)="onCambiarPassword()">
-                  <div class="action-tile__icon">
-                    <mat-icon class="mi mi--md">key</mat-icon>
-                  </div>
-                  <div class="action-tile__txt">
-                    <div class="action-tile__t">Cambiar Contraseña</div>
-                    <div class="action-tile__d">Actualiza tu acceso</div>
-                  </div>
-                  <mat-icon class="action-tile__arrow mi mi--md">chevron_right</mat-icon>
-                </button>
-                <button class="action-tile action-tile--wine" type="button" (click)="onCerrarSesion()">
-                  <div class="action-tile__icon">
-                    <mat-icon class="mi mi--md">logout</mat-icon>
-                  </div>
-                  <div class="action-tile__txt">
-                    <div class="action-tile__t">Cerrar Sesión</div>
-                    <div class="action-tile__d">Salir del sistema</div>
-                  </div>
-                  <mat-icon class="action-tile__arrow mi mi--md">chevron_right</mat-icon>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<div [@routeAnimation] class="pf">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Gestión</span>
+      <h1 class="st-page-head__title">Mi Perfil</h1>
+      <p class="st-page-head__sub">Tu cuenta, tus datos y la seguridad de tu acceso en un solo lugar.</p>
     </div>
+  </header>
+
+  <div class="pf-layout">
+    <!-- ======================================================= LATERAL -->
+    <aside class="pf-side">
+      <div class="pf-side__cover" aria-hidden="true">
+        <span class="pf-side__ring pf-side__ring--1"></span>
+        <span class="pf-side__ring pf-side__ring--2"></span>
+      </div>
+
+      <div class="pf-side__body">
+        <div class="pf-photo">
+          <img [src]="showImage" alt="Foto de perfil" (error)="onAvatarError()" />
+          <span class="pf-photo__dot" title="En línea"></span>
+        </div>
+
+        <h2 class="pf-side__name">{{ showNombreCompleto | titlecase }}</h2>
+        <p class="pf-side__mail">{{ valueOrSinRegistro(user?.userName) }}</p>
+
+        <div class="pf-side__chips">
+          <span class="pf-chip pf-chip--role">
+            <mat-icon class="pf-mi">shield</mat-icon>{{ showRol || 'Sin Rol' }}
+          </span>
+          <span class="pf-chip pf-chip--ok"><span class="pf-dot"></span>Activo</span>
+        </div>
+
+        <div class="pf-progress" [attr.data-tono]="nivelPerfil.tono">
+          <div class="pf-progress__title">
+            <mat-icon class="pf-mi">fact_check</mat-icon>
+            <span>Perfil completado</span>
+          </div>
+          <p class="pf-progress__desc">Cuántos de tus datos personales están registrados en Sentinel.</p>
+          <div class="pf-progress__top">
+            <span>{{ datosCapturados }} de {{ datosPerfil.length }} datos</span>
+            <strong>{{ perfilCompleto }}%</strong>
+          </div>
+          <div class="pf-progress__bar"><span [style.width.%]="perfilCompleto"></span></div>
+          <p class="pf-progress__hint">
+            @if (datosFaltantes) {
+              Te falta: <b>{{ datosFaltantes }}</b>.
+            } @else {
+              Tu perfil tiene todos sus datos.
+            }
+          </p>
+        </div>
+
+        <dl class="pf-facts">
+          <div>
+            <dt><mat-icon class="pf-mi">apartment</mat-icon>Cliente</dt>
+            <dd>{{ nombreClienteDisplay }}</dd>
+          </div>
+          <div>
+            <dt><mat-icon class="pf-mi">event_available</mat-icon>Miembro Desde</dt>
+            <dd>{{ fechaCorta(user?.fechaCreacion) }}</dd>
+          </div>
+          <div>
+            <dt><mat-icon class="pf-mi">schedule</mat-icon>Último Acceso</dt>
+            <dd>{{ ultimoAccesoRelativo | titlecase }}</dd>
+          </div>
+        </dl>
+
+        <div class="pf-side__actions">
+          <button type="button" class="pf-btn pf-btn--primary" (click)="onCambiarPassword()">
+            <mat-icon class="pf-mi">key</mat-icon>Cambiar Contraseña
+          </button>
+          <button type="button" class="pf-btn pf-btn--danger" (click)="onCerrarSesion()">
+            <mat-icon class="pf-mi">logout</mat-icon>Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================= CONTENIDO -->
+    <section class="pf-main">
+      <nav class="pf-tabs" role="tablist" [attr.data-tab]="tab">
+        <span class="pf-tabs__ind" aria-hidden="true"></span>
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'info'" [class.is-on]="tab === 'info'" (click)="tab = 'info'">
+          <mat-icon class="pf-mi">person</mat-icon><span>Información</span>
+        </button>
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'seguridad'" [class.is-on]="tab === 'seguridad'" (click)="tab = 'seguridad'">
+          <mat-icon class="pf-mi">lock</mat-icon><span>Seguridad</span>
+        </button>
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'sesion'" [class.is-on]="tab === 'sesion'" (click)="tab = 'sesion'">
+          <mat-icon class="pf-mi">devices</mat-icon><span>Sesión</span>
+        </button>
+      </nav>
+
+      @switch (tab) {
+        <!-- ---------------------------------------------- Información -->
+        @case ('info') {
+          <div class="pf-pane" role="tabpanel">
+            <section class="pf-block">
+              <header class="pf-block__head">
+                <h3>Datos Personales</h3>
+                <p>Así apareces en Sentinel. Pasa el cursor sobre un dato para copiarlo.</p>
+              </header>
+              <div class="pf-fields">
+                <div class="pf-field">
+                  <span class="pf-field__k">Nombre</span>
+                  <span class="pf-field__v" [class.is-empty]="!showNombre">{{ valueOrSinRegistro(showNombre) }}</span>
+                  <button type="button" class="pf-copy" (click)="copiar(showNombre, 'Nombre')" aria-label="Copiar Nombre"><mat-icon class="pf-mi">content_copy</mat-icon></button>
+                </div>
+                <div class="pf-field">
+                  <span class="pf-field__k">Apellido paterno</span>
+                  <span class="pf-field__v" [class.is-empty]="!showApellidoPaterno">{{ valueOrSinRegistro(showApellidoPaterno) }}</span>
+                  <button type="button" class="pf-copy" (click)="copiar(showApellidoPaterno, 'Apellido')" aria-label="Copiar Apellido Paterno"><mat-icon class="pf-mi">content_copy</mat-icon></button>
+                </div>
+                <div class="pf-field">
+                  <span class="pf-field__k">Apellido materno</span>
+                  <span class="pf-field__v" [class.is-empty]="!showApellidoMaterno">{{ valueOrSinRegistro(showApellidoMaterno) }}</span>
+                  <button type="button" class="pf-copy" (click)="copiar(showApellidoMaterno, 'Apellido')" aria-label="Copiar Apellido Materno"><mat-icon class="pf-mi">content_copy</mat-icon></button>
+                </div>
+                <div class="pf-field">
+                  <span class="pf-field__k">Teléfono</span>
+                  <span class="pf-field__v" [class.is-empty]="!user?.telefono">{{ valueOrSinRegistro(user?.telefono) }}</span>
+                  <button type="button" class="pf-copy" (click)="copiar(user?.telefono, 'Teléfono')" aria-label="Copiar Teléfono"><mat-icon class="pf-mi">content_copy</mat-icon></button>
+                </div>
+                <div class="pf-field pf-field--wide">
+                  <span class="pf-field__k">Correo / usuario</span>
+                  <span class="pf-field__v" [class.is-empty]="!user?.userName">{{ valueOrSinRegistro(user?.userName) }}</span>
+                  <button type="button" class="pf-copy" (click)="copiar(user?.userName, 'Correo')" aria-label="Copiar Correo"><mat-icon class="pf-mi">content_copy</mat-icon></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="pf-block">
+              <header class="pf-block__head">
+                <h3>Organización</h3>
+                <p>Cliente o arrendador al que perteneces.</p>
+              </header>
+              <div class="pf-org">
+                <span class="pf-org__logo"><mat-icon class="pf-mi">apartment</mat-icon></span>
+                <div class="pf-org__body">
+                  <strong>{{ nombreClienteDisplay }}</strong>
+                  <div class="pf-org__meta">
+                    <span [class.is-empty]="!user?.telefonoCliente"><mat-icon class="pf-mi">call</mat-icon>{{ valueOrSinRegistro(user?.telefonoCliente) }}</span>
+                    <span [class.is-empty]="!user?.emailCliente"><mat-icon class="pf-mi">mail</mat-icon>{{ valueOrSinRegistro(user?.emailCliente) }}</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        }
+
+        <!-- ------------------------------------------------ Seguridad -->
+        @case ('seguridad') {
+          <div class="pf-pane" role="tabpanel">
+            <section class="pf-block">
+              <div class="pf-pass">
+                <span class="pf-pass__ic"><mat-icon class="pf-mi">password</mat-icon></span>
+                <div class="pf-pass__txt">
+                  <strong>Contraseña</strong>
+                  <small>Usa al menos 7 caracteres con mayúscula, minúscula, número y símbolo.</small>
+                </div>
+                <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" (click)="onCambiarPassword()">Cambiar</button>
+              </div>
+            </section>
+
+            <section class="pf-block">
+              <header class="pf-block__head">
+                <h3>Estado De La Cuenta</h3>
+                <p>Completa lo pendiente para tener un perfil {{ nivelPerfil.texto === 'Completo' ? 'al día' : 'completo' }}.</p>
+              </header>
+              <ul class="pf-checks">
+                @for (c of checklist; track c.texto) {
+                  <li [class.is-ok]="c.ok">
+                    <span class="pf-checks__ic"><mat-icon class="pf-mi">{{ c.ok ? 'check' : 'priority_high' }}</mat-icon></span>
+                    <span class="pf-checks__t">{{ c.texto }}</span>
+                    <span class="pf-checks__s">{{ c.ok ? 'Listo' : 'Pendiente' }}</span>
+                  </li>
+                }
+              </ul>
+            </section>
+          </div>
+        }
+
+        <!-- --------------------------------------------------- Sesión -->
+        @case ('sesion') {
+          <div class="pf-pane" role="tabpanel">
+            <section class="pf-block">
+              <header class="pf-block__head">
+                <h3>Este Dispositivo</h3>
+                <p>Sesión abierta ahora mismo.</p>
+              </header>
+              <div class="pf-device">
+                <span class="pf-device__ic"><mat-icon class="pf-mi">{{ sesion.movil ? 'smartphone' : 'laptop_windows' }}</mat-icon></span>
+                <div class="pf-device__txt">
+                  <strong>{{ sesion.navegador }} <span class="pf-chip pf-chip--ok pf-chip--xs"><span class="pf-dot"></span>Actual</span></strong>
+                  <small>{{ sesion.sistema }} · {{ sesion.zona }}</small>
+                </div>
+              </div>
+            </section>
+
+            <section class="pf-block">
+              <header class="pf-block__head">
+                <h3>Actividad</h3>
+                <p>Movimientos de tu cuenta.</p>
+              </header>
+              <ol class="pf-timeline">
+                <li>
+                  <span class="pf-timeline__dot pf-timeline__dot--ok"></span>
+                  <div>
+                    <strong>Último inicio de sesión</strong>
+                    <small class="pf-cap">{{ formatUltimoLogin(user?.ultimoLogin) | titlecase }}</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="pf-timeline__dot"></span>
+                  <div>
+                    <strong>Alta en Sentinel</strong>
+                    <small class="pf-cap">{{ formatUltimoLogin(user?.fechaCreacion) | titlecase }}{{ diasEnSentinel != null ? ' · hace ' + diasEnSentinel + ' días' : '' }}</small>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+        }
+      }
+    </section>
   </div>
 </div>
 
@@ -161,8 +256,7 @@
           <label class="neo-label">Contraseña Actual</label>
           <div class="neo-input neo-input--with-toggle">
             <mat-icon class="neo-input__icon mi mi--sm">lock</mat-icon>
-            <input [type]="hidePasswordActual ? 'password' : 'text'" placeholder="Escribe tu contraseña actual"
-              [(ngModel)]="passwordActual" autocomplete="current-password" />
+            <dx-text-box class="st-dx" [(value)]="passwordActual" valueChangeEvent="input" placeholder="Escribe tu contraseña actual" [inputAttr]="{ autocomplete: 'current-password' }" [mode]="hidePasswordActual ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
             <button type="button" class="neo-input__toggle" (click)="hidePasswordActual = !hidePasswordActual"
               [attr.aria-label]="hidePasswordActual ? 'Mostrar contraseña' : 'Ocultar contraseña'">
               <mat-icon class="mi mi--sm">{{ hidePasswordActual ? 'visibility_off' : 'visibility' }}</mat-icon>
@@ -173,8 +267,7 @@
           <label class="neo-label">Nueva Contraseña</label>
           <div class="neo-input neo-input--with-toggle">
             <mat-icon class="neo-input__icon mi mi--sm">lock_reset</mat-icon>
-            <input [type]="hidePasswordNueva ? 'password' : 'text'" placeholder="Crea tu nueva contraseña"
-              [(ngModel)]="passwordNueva" (input)="onNuevaPasswordInput()" autocomplete="new-password" />
+            <dx-text-box class="st-dx" [(value)]="passwordNueva" valueChangeEvent="input" placeholder="Crea tu nueva contraseña" (onInput)="onNuevaPasswordInput()" [inputAttr]="{ autocomplete: 'new-password' }" [mode]="hidePasswordNueva ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
             <button type="button" class="neo-input__toggle" (click)="hidePasswordNueva = !hidePasswordNueva"
               [attr.aria-label]="hidePasswordNueva ? 'Mostrar contraseña' : 'Ocultar contraseña'">
               <mat-icon class="mi mi--sm">{{ hidePasswordNueva ? 'visibility_off' : 'visibility' }}</mat-icon>
@@ -197,9 +290,7 @@
           <label class="neo-label">Confirmar Nueva Contraseña</label>
           <div class="neo-input neo-input--with-toggle">
             <mat-icon class="neo-input__icon mi mi--sm">verified</mat-icon>
-            <input [type]="hidePasswordConfirmar ? 'password' : 'text'" placeholder="Repite la nueva contraseña"
-              [(ngModel)]="passwordConfirmar" (focus)="onConfirmFocus()" (blur)="onConfirmBlur()"
-              autocomplete="new-password" />
+            <dx-text-box class="st-dx" [(value)]="passwordConfirmar" valueChangeEvent="input" placeholder="Repite la nueva contraseña" (onFocusIn)="onConfirmFocus()" (onFocusOut)="onConfirmBlur()" [inputAttr]="{ autocomplete: 'new-password' }" [mode]="hidePasswordConfirmar ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
             <button type="button" class="neo-input__toggle" (click)="hidePasswordConfirmar = !hidePasswordConfirmar"
               [attr.aria-label]="hidePasswordConfirmar ? 'Mostrar contraseña' : 'Ocultar contraseña'">
               <mat-icon class="mi mi--sm">{{ hidePasswordConfirmar ? 'visibility_off' : 'visibility' }}</mat-icon>

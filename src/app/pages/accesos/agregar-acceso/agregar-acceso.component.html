@@ -1,0 +1,209 @@
+<div class="rf">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Operación · Control De Accesos</span>
+      <h1 class="st-page-head__title">{{ title }}</h1>
+      <p class="st-page-head__sub">Registra quién entra o sale de la caseta, con su identificación, vehículo y hora exacta.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="accesoForm" class="rf-layout" (ngSubmit)="submit()" novalidate>
+    <div class="rf-steps">
+
+      <!-- 1 · Movimiento -->
+      <section class="rf-step" [class.is-done]="pasos[0].ok && pasos[1].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">1</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>swap_horiz</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Movimiento <b class="rf-req">*</b></h2>
+              <p>¿Entra o sale? ¿Qué tipo de acceso es?</p>
+            </div>
+          </header>
+
+          <span class="rf-sublabel">Entrada O Salida</span>
+          <div class="rf-states rf-states--2 rf-states--mov" role="radiogroup" aria-label="Entrada O Salida" [class.is-invalid]="invalido('tipoRegistro')">
+            @for (m of movimientos; track m.valor) {
+              <button type="button" class="rf-state rf-state--big rf-state--{{ m.tono }}" role="radio" [attr.aria-checked]="val('tipoRegistro') === m.valor" [class.is-on]="val('tipoRegistro') === m.valor" (click)="elegir('tipoRegistro', m.valor)">
+                <span class="rf-state__ic"><mat-icon>{{ m.icono }}</mat-icon></span>
+                <span>{{ m.texto }}</span>
+                <mat-icon class="rf-state__check">check_circle</mat-icon>
+              </button>
+            }
+          </div>
+          @if (invalido('tipoRegistro')) { <small class="rf-err">Indica si es entrada o salida.</small> }
+
+          <span class="rf-sublabel">Tipo De Acceso</span>
+          <div class="rf-states rf-states--tipo" role="radiogroup" aria-label="Tipo De Acceso" [class.is-invalid]="invalido('tipo')">
+            @for (t of tipos; track t.valor) {
+              <button type="button" class="rf-state rf-state--brand" role="radio" [attr.aria-checked]="val('tipo') === t.valor" [class.is-on]="val('tipo') === t.valor" (click)="elegir('tipo', t.valor)">
+                <span class="rf-state__ic"><mat-icon>{{ t.icono }}</mat-icon></span>
+                <span>{{ t.texto }}</span>
+                <mat-icon class="rf-state__check">check_circle</mat-icon>
+              </button>
+            }
+          </div>
+          @if (invalido('tipo')) { <small class="rf-err">Selecciona el tipo de acceso.</small> }
+        </div>
+      </section>
+
+      <!-- 2 · Persona -->
+      <section class="rf-step" [class.is-done]="pasos[2].ok && pasos[3].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">2</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>person</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Persona</h2>
+              <p>Datos de quien entra o sale, como aparecen en su identificación.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid rf-grid--2">
+            <div class="rf-field" [class.is-invalid]="invalido('nombre')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>person</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="accNombre">Nombre Completo <b>*</b></label>
+                  <dx-text-box formControlName="nombre" id="accNombre" placeholder="Ej. María López Hernández" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('nombre')) { <small class="rf-err">Escribe el nombre completo.</small> }
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="invalido('identificacion')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="accIdentificacion">Identificación <b>*</b></label>
+                  <dx-text-box formControlName="identificacion" id="accIdentificacion" placeholder="INE, gafete o folio" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('identificacion')) { <small class="rf-err">Indica el documento o folio.</small> }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Registro -->
+      <section class="rf-step rf-step--last" [class.is-done]="pasos[4].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">3</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>schedule</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Vehículo Y Hora</h2>
+              <p>Placa del vehículo si aplica y el momento exacto del registro.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid rf-grid--2">
+            <div class="rf-field">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>directions_car</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="accPlaca">Placa <span class="rf-opt">Opcional</span></label>
+                  <dx-text-box formControlName="placa" id="accPlaca" placeholder="Ej. MOR-123-A" valueChangeEvent="input" [inputAttr]="{ style: 'text-transform: uppercase' }" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="invalido('hora')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>schedule</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="accHora">Fecha Y Hora <b>*</b></label>
+                  <dx-date-box formControlName="hora" id="accHora" type="datetime" placeholder="dd/mm/aaaa hh:mm" displayFormat="dd/MM/yyyy HH:mm" dateSerializationFormat="yyyy-MM-ddTHH:mm:ss" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                </div>
+                <button type="button" class="rf-now" (click)="ahora()" title="Usar La Hora Actual">Ahora</button>
+              </div>
+              @if (invalido('hora')) { <small class="rf-err">Indica la fecha y hora del registro.</small> }
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== RESUMEN -->
+    <aside class="rf-summary">
+      <div class="rf-summary__card">
+        <header class="rf-summary__head">
+          <div class="rf-summary__brand">
+            <span class="rf-summary__logo"><mat-icon>{{ movimientoActual?.icono || 'door_front' }}</mat-icon></span>
+            <div class="rf-summary__name">
+              <span class="rf-summary__eyebrow">Resumen Del Acceso</span>
+              <h3 [class.is-empty]="!val('nombre')">{{ val('nombre') || 'Sin Nombre' }}</h3>
+            </div>
+          </div>
+          <div class="rf-summary__status">
+            @if (movimientoActual; as m) {
+              <span class="rf-chip rf-chip--{{ m.tono }}"><mat-icon>{{ m.icono }}</mat-icon>{{ m.texto }}</span>
+            } @else {
+              <span class="rf-chip"><mat-icon>help_outline</mat-icon>Sin Movimiento</span>
+            }
+            <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+              <span>{{ avance }}<small>%</small></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="rf-tiles">
+          <div class="rf-tile" [class.is-set]="tipoActual">
+            <span class="rf-tile__ic"><mat-icon>{{ tipoActual?.icono || 'category' }}</mat-icon></span>
+            <small>Tipo</small>
+            <strong>{{ tipoActual?.texto || 'Sin Tipo' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('identificacion')">
+            <span class="rf-tile__ic"><mat-icon>badge</mat-icon></span>
+            <small>Identificación</small>
+            <strong>{{ val('identificacion') || 'Sin Documento' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('placa')">
+            <span class="rf-tile__ic"><mat-icon>directions_car</mat-icon></span>
+            <small>Placa</small>
+            <strong>{{ val('placa') ? (val('placa') | uppercase) : 'Sin Vehículo' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('hora')">
+            <span class="rf-tile__ic"><mat-icon>event</mat-icon></span>
+            <small>Hora</small>
+            <strong>{{ val('hora') ? (val('hora') | date: 'dd MMM · HH:mm') : 'Sin Hora' }}</strong>
+          </div>
+        </div>
+
+        <div class="rf-progress">
+          <div class="rf-progress__top">
+            <span>Captura</span>
+            <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+          </div>
+          <div class="rf-segs">
+            @for (p of pasos; track p.texto) { <span [class.is-ok]="p.ok" [title]="p.texto"></span> }
+          </div>
+          @if (pasosListos < pasos.length) {
+            <div class="rf-pend">
+              @for (p of pasos; track p.texto) {
+                @if (!p.ok) { <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span> }
+              }
+            </div>
+          } @else {
+            <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+          }
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-btn rf-btn--save" [disabled]="loading">
+            <mat-icon>{{ loading ? 'hourglass_top' : 'check' }}</mat-icon>
+            {{ submitButton }}
+          </button>
+          <button type="button" class="rf-btn rf-btn--cancel" (click)="regresar()">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </form>
+</div>

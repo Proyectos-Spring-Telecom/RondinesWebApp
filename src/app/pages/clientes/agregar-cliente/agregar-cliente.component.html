@@ -24,18 +24,13 @@
                         </button>
                       </div>
                     <div class="col-12 col-md-4">
-                        <label for="idPadre" class="form-label perm-label">Cliente vinculado</label>
+                        <label for="idPadre" class="form-label perm-label">Cliente Vinculado</label>
                         <div class="input-group input-group-lg perm-ig">
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">business</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1 perm-select-floating">
-                                <select class="form-select" id="idPadre" formControlName="idPadre">
-                                    <option *ngFor="let c of listaClientesParaPadre" [ngValue]="c.id">
-                                        {{ etiquetaArrendadorOpcion(c) }}
-                                    </option>
-                                </select>
-                                <label for="idPadre">Selecciona un cliente</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-select-box class="st-dx" id="idPadre" formControlName="idPadre" label="Selecciona Un Cliente" labelMode="floating" [dataSource]="listaClientesParaPadre" valueExpr="id" [displayExpr]="etiquetaPadre" [searchEnabled]="true" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
                             </div>
                         </div>
                     </div>
@@ -46,11 +41,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">badge</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="rfc" class="form-control" id="rfc"
-                                    maxlength="13" (input)="sanitizeInput($event)"
-                                    placeholder="Ej.: ABCD800101XX0" required>
-                                <label for="rfc">Ej.: ABCD800101XX0</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="rfc" id="rfc" [maxLength]="13" (onInput)="sanitizeInput($any($event.event))" label="Ej.: ABCD800101XX0" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -61,14 +53,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">person</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1 perm-select-floating">
-                                <select class="form-select" id="tipoPersona" formControlName="tipoPersona" required
-                                    (change)="onTipoPersonaChange($event)">
-                                    <option [ngValue]="null" disabled>Selecciona tipo de persona</option>
-                                    <option [ngValue]="1">Física</option>
-                                    <option [ngValue]="2">Moral</option>
-                                </select>
-                                <label for="tipoPersona">Selecciona tipo de persona</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-select-box class="st-dx" id="tipoPersona" formControlName="tipoPersona" (onValueChanged)="onTipoPersonaChange($event.value)" label="Selecciona Tipo De Persona" labelMode="floating" [items]="[{ valor: 1, texto: 'Física' }, { valor: 2, texto: 'Moral' }]" valueExpr="valor" displayExpr="texto" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
                             </div>
                         </div>
                     </div>
@@ -84,15 +70,8 @@
                                     <mat-icon aria-hidden="true">{{ clienteForm.value.tipoPersona == 2 ? 'business' :
                                         'person' }}</mat-icon>
                                 </span>
-                                <div class="form-floating flex-grow-1">
-                                    <input type="text" class="form-control" id="nombre" formControlName="nombre"
-                                        [placeholder]="clienteForm.value.tipoPersona == 2 ? 'Ej: Comercializadora Ejemplo S.A. de C.V.' : 'Ej: Juan'"
-                                        required />
-                                    <label for="nombre">
-                                        {{ clienteForm.value.tipoPersona == 2 ? 'Ej: Comercializadora Ejemplo S.A. de
-                                        C.V.'
-                                        : 'Ej: Juan' }}
-                                    </label>
+                                <div class="st-dx-field flex-grow-1">
+                                    <dx-text-box class="st-dx" id="nombre" formControlName="nombre" label="{{ clienteForm.value.tipoPersona == 2 ? 'Ej: Comercializadora Ejemplo S.A. de C.V.' : 'Ej: Juan' }}" labelMode="floating" stylingMode="outlined"></dx-text-box>
                                 </div>
                             </div>
                         </div>
@@ -105,10 +84,8 @@
                                     <span class="input-group-text fw-bold">
                                         <mat-icon aria-hidden="true">badge</mat-icon>
                                     </span>
-                                    <div class="form-floating flex-grow-1">
-                                        <input type="text" class="form-control" id="apellidoPaterno"
-                                            formControlName="apellidoPaterno" placeholder="Ej: Rodríguez" />
-                                        <label for="apellidoPaterno">Ej: Rodríguez</label>
+                                    <div class="st-dx-field flex-grow-1">
+                                        <dx-text-box class="st-dx" id="apellidoPaterno" formControlName="apellidoPaterno" label="Ej: Rodríguez" labelMode="floating" stylingMode="outlined"></dx-text-box>
                                     </div>
                                 </div>
                             </div>
@@ -119,10 +96,8 @@
                                     <span class="input-group-text fw-bold">
                                         <mat-icon aria-hidden="true">badge</mat-icon>
                                     </span>
-                                    <div class="form-floating flex-grow-1">
-                                        <input type="text" class="form-control" id="apellidoMaterno"
-                                            formControlName="apellidoMaterno" placeholder="Ej: Santos" />
-                                        <label for="apellidoMaterno">Ej: Santos</label>
+                                    <div class="st-dx-field flex-grow-1">
+                                        <dx-text-box class="st-dx" id="apellidoMaterno" formControlName="apellidoMaterno" label="Ej: Santos" labelMode="floating" stylingMode="outlined"></dx-text-box>
                                     </div>
                                 </div>
                             </div>
@@ -135,10 +110,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">call</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input maxlength="10" (keypress)="allowOnlyNumbers($event)" formControlName="telefono"
-                                    class="form-control" id="telefono" placeholder="Ej.: 55 1234 5678">
-                                <label for="telefono">Ej.: 55 1234 5678</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" formControlName="telefono" id="telefono" label="Ej.: 55 1234 5678" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -149,10 +122,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">mail</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="email" formControlName="correo" class="form-control" id="correo"
-                                    placeholder="Ej.: cliente@empresa.com">
-                                <label for="correo">Ej.: cliente&#64;empresa.com</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="correo" id="correo" label="Ej.: cliente&#64;empresa.com" labelMode="floating" mode="email" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -163,10 +134,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">map</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="estado" class="form-control" id="estado"
-                                    placeholder="Ej.: CDMX">
-                                <label for="estado">Ej.: CDMX</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="estado" id="estado" label="Ej.: CDMX" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -177,10 +146,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">location_city</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="municipio" class="form-control" id="municipio"
-                                    placeholder="Ej.: Benito Juárez">
-                                <label for="municipio">Ej.: Benito Juárez</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="municipio" id="municipio" label="Ej.: Benito Juárez" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -191,10 +158,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">home</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="colonia" class="form-control" id="colonia"
-                                    placeholder="Ej.: Del Valle">
-                                <label for="colonia">Ej.: Del Valle</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="colonia" id="colonia" label="Ej.: Del Valle" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -205,10 +170,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">signpost</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="calle" class="form-control" id="calle"
-                                    placeholder="Ej.: Insurgentes Sur">
-                                <label for="calle">Ej.: Insurgentes Sur</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="calle" id="calle" label="Ej.: Insurgentes Sur" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -219,10 +182,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">alt_route</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="entreCalles" class="form-control" id="entreCalles"
-                                    placeholder="Ej.: Xola y Eugenia">
-                                <label for="entreCalles">Ej.: Xola y Eugenia</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="entreCalles" id="entreCalles" label="Ej.: Xola Y Eugenia" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -233,10 +194,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">local_post_office</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input maxlength="5" (keypress)="allowOnlyNumbers($event)" formControlName="cp"
-                                    class="form-control" id="cp" placeholder="Ej.: 03100">
-                                <label for="cp">Ej.: 03100</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" [maxLength]="5" (onKeyDown)="allowOnlyNumbers($any($event.event))" formControlName="cp" id="cp" label="Ej.: 03100" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -247,10 +206,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">tag</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="numeroExterior" class="form-control"
-                                    id="numeroExterior" placeholder="Ej.: 123">
-                                <label for="numeroExterior">Ej.: 123</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="numeroExterior" id="numeroExterior" label="Ej.: 123" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -261,10 +218,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">tag</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="numeroInterior" class="form-control"
-                                    id="numeroInterior" placeholder="Ej.: 4B">
-                                <label for="numeroInterior">Ej.: 4B</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="numeroInterior" id="numeroInterior" label="Ej.: 4B" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -277,10 +232,8 @@
                                 <span class="input-group-text fw-bold">
                                     <mat-icon aria-hidden="true">supervisor_account</mat-icon>
                                 </span>
-                                <div class="form-floating flex-grow-1">
-                                    <input type="text" formControlName="nombreEncargado" class="form-control"
-                                        id="nombreEncargado" placeholder="Ej.: María López">
-                                    <label for="nombreEncargado">Ej.: María López</label>
+                                <div class="st-dx-field flex-grow-1">
+                                    <dx-text-box class="st-dx" formControlName="nombreEncargado" id="nombreEncargado" label="Ej.: María López" labelMode="floating" stylingMode="outlined"></dx-text-box>
                                 </div>
                             </div>
                         </div>
@@ -292,11 +245,8 @@
                                 <span class="input-group-text fw-bold">
                                     <mat-icon aria-hidden="true">call</mat-icon>
                                 </span>
-                                <div class="form-floating flex-grow-1">
-                                    <input maxlength="10" (keypress)="allowOnlyNumbers($event)"
-                                        formControlName="telefonoEncargado" class="form-control" id="telefonoEncargado"
-                                        placeholder="Ej.: 55 9876 5432">
-                                    <label for="telefonoEncargado">Ej.: 55 9876 5432</label>
+                                <div class="st-dx-field flex-grow-1">
+                                    <dx-text-box class="st-dx" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" formControlName="telefonoEncargado" id="telefonoEncargado" label="Ej.: 55 9876 5432" labelMode="floating" stylingMode="outlined"></dx-text-box>
                                 </div>
                             </div>
                         </div>
@@ -308,10 +258,8 @@
                                 <span class="input-group-text fw-bold">
                                     <mat-icon aria-hidden="true">alternate_email</mat-icon>
                                 </span>
-                                <div class="form-floating flex-grow-1">
-                                    <input type="email" formControlName="correoEncargado" class="form-control"
-                                        id="correoEncargado" placeholder="Ej.: encargado@empresa.com">
-                                    <label for="correoEncargado">Ej.: encargado&#64;empresa.com</label>
+                                <div class="st-dx-field flex-grow-1">
+                                    <dx-text-box class="st-dx" formControlName="correoEncargado" id="correoEncargado" label="Ej.: encargado&#64;empresa.com" labelMode="floating" mode="email" stylingMode="outlined"></dx-text-box>
                                 </div>
                             </div>
                         </div>
@@ -323,10 +271,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">language</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="sitioWeb" class="form-control" id="sitioWeb"
-                                    placeholder="Ej.: https://empresa.com">
-                                <label for="sitioWeb">Ej.: https://empresa.com</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="sitioWeb" id="sitioWeb" label="Ej.: https://empresa.com" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -339,7 +285,7 @@
                             <div
                                 class="docs-hero__head d-flex align-items-center justify-content-between flex-wrap gap-3">
                                 <div class="d-flex align-items-center flex-wrap gap-2 docs-hero-title-wrap">
-                                    <h6 class="docs-hero__title m-0">Documentos e Imágenes</h6>
+                                    <h6 class="docs-hero__title m-0">Documentos E Imágenes</h6>
                                 </div>
                             </div>
                         </div>
@@ -368,7 +314,7 @@
                                     <div class="uploader__glow"></div>
                                     <div class="uploader__body">
                                         <div class="uploader__icon"><mat-icon>cloud_upload</mat-icon></div>
-                                        <h6 class="uploader__title">Sube tu imagen</h6>
+                                        <h6 class="uploader__title">Sube Tu Imagen</h6>
                                         <p class="uploader__subtitle">Arrastra y suelta o</p>
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
@@ -405,7 +351,7 @@
                                     <div class="uploader__glow"></div>
                                     <div class="uploader__body">
                                         <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                                        <h6 class="uploader__title">Sube tu PDF</h6>
+                                        <h6 class="uploader__title">Sube Tu PDF</h6>
                                         <p class="uploader__subtitle">Arrastra y suelta o</p>
                                         <p class="autocarga-contrato-hint" *ngIf="resaltarAutocargaContrato">
                                             Sube Aquí El PDF De La Constancia Para Intentar Completar El Formulario.
@@ -457,7 +403,7 @@
                                     <div class="uploader__glow"></div>
                                     <div class="uploader__body">
                                         <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                                        <h6 class="uploader__title">Sube tu PDF</h6>
+                                        <h6 class="uploader__title">Sube Tu PDF</h6>
                                         <p class="uploader__subtitle">Arrastra y suelta o</p>
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
@@ -504,7 +450,7 @@
                                     <div class="uploader__glow"></div>
                                     <div class="uploader__body">
                                         <div class="uploader__icon"><mat-icon>gavel</mat-icon></div>
-                                        <h6 class="uploader__title">Sube archivo</h6>
+                                        <h6 class="uploader__title">Sube Archivo</h6>
                                         <p class="uploader__subtitle">Arrastra y suelta o</p>
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
@@ -552,7 +498,7 @@
                                     <div class="uploader__glow"></div>
                                     <div class="uploader__body">
                                         <div class="uploader__icon"><mat-icon>health_and_safety</mat-icon></div>
-                                        <h6 class="uploader__title">Sube archivo</h6>
+                                        <h6 class="uploader__title">Sube Archivo</h6>
                                         <p class="uploader__subtitle">Arrastra y suelta o</p>
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
@@ -599,7 +545,7 @@
                                     <div class="uploader__glow"></div>
                                     <div class="uploader__body">
                                         <div class="uploader__icon"><mat-icon>map</mat-icon></div>
-                                        <h6 class="uploader__title">Sube archivo</h6>
+                                        <h6 class="uploader__title">Sube Archivo</h6>
                                         <p class="uploader__subtitle">Arrastra y suelta o</p>
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
@@ -648,7 +594,7 @@
                                     <div class="uploader__glow"></div>
                                     <div class="uploader__body">
                                         <div class="uploader__icon"><mat-icon>layers</mat-icon></div>
-                                        <h6 class="uploader__title">Sube archivo</h6>
+                                        <h6 class="uploader__title">Sube Archivo</h6>
                                         <p class="uploader__subtitle">Arrastra y suelta o</p>
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
@@ -696,7 +642,7 @@
                                         <div class="uploader__glow"></div>
                                         <div class="uploader__body">
                                             <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                                            <h6 class="uploader__title">Sube tu PDF</h6>
+                                            <h6 class="uploader__title">Sube Tu PDF</h6>
                                             <p class="uploader__subtitle">Arrastra y suelta o</p>
                                             <div class="uploader__cta">
                                                 <button mat-flat-button color="primary" type="button"
@@ -744,7 +690,7 @@
                                         <div class="uploader__glow"></div>
                                         <div class="uploader__body">
                                             <div class="uploader__icon"><mat-icon>assignment_ind</mat-icon></div>
-                                            <h6 class="uploader__title">Sube tu PDF</h6>
+                                            <h6 class="uploader__title">Sube Tu PDF</h6>
                                             <p class="uploader__subtitle">Arrastra y suelta o</p>
                                             <div class="uploader__cta">
                                                 <button mat-flat-button color="primary" type="button"
@@ -793,7 +739,7 @@
                                         <div class="uploader__glow"></div>
                                         <div class="uploader__body">
                                             <div class="uploader__icon"><mat-icon>badge</mat-icon></div>
-                                            <h6 class="uploader__title">Sube archivo</h6>
+                                            <h6 class="uploader__title">Sube Archivo</h6>
                                             <p class="uploader__subtitle">Arrastra y suelta o</p>
                                             <div class="uploader__cta">
                                                 <button mat-flat-button color="primary" type="button"
@@ -872,33 +818,25 @@
                                         <div class="arrend-accordion-inner pt-3 pb-2" [formGroupName]="i">
                                             <div class="row g-3 socios-identidad">
                                                 <div class="col-12 col-md-6">
-                                                    <label class="form-label perm-label">Nombre (opcional)</label>
+                                                    <label class="form-label perm-label">Nombre (Opcional)</label>
                                                     <div class="input-group input-group-lg perm-ig">
                                                         <span class="input-group-text socios-input-group-icon">
                                                             <mat-icon aria-hidden="true">person</mat-icon>
                                                         </span>
-                                                        <div class="form-floating flex-grow-1">
-                                                            <input type="text" class="form-control"
-                                                                formControlName="nombre"
-                                                                placeholder="Nombre del socio" />
-                                                            <label>Nombre del socio</label>
+                                                        <div class="st-dx-field flex-grow-1">
+                                                            <dx-text-box class="st-dx" formControlName="nombre" label="Nombre Del Socio" labelMode="floating" stylingMode="outlined"></dx-text-box>
                                                         </div>
                                                     </div>
                                                 </div>
 
                                                 <div class="col-12 col-md-6">
-                                                    <label class="form-label perm-label">RFC (opcional)</label>
+                                                    <label class="form-label perm-label">RFC (Opcional)</label>
                                                     <div class="input-group input-group-lg perm-ig">
                                                         <span class="input-group-text socios-input-group-icon">
                                                             <mat-icon aria-hidden="true">badge</mat-icon>
                                                         </span>
-                                                        <div class="form-floating flex-grow-1">
-                                                            <input type="text" class="form-control"
-                                                                formControlName="rfc"
-                                                                maxlength="13"
-                                                                (input)="sanitizeSocioRfc($event, i)"
-                                                                placeholder="RFC del socio" />
-                                                            <label>RFC del socio</label>
+                                                        <div class="st-dx-field flex-grow-1">
+                                                            <dx-text-box class="st-dx" formControlName="rfc" [maxLength]="13" (onInput)="sanitizeSocioRfc($any($event.event), i)" label="RFC Del Socio" labelMode="floating" stylingMode="outlined"></dx-text-box>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -914,7 +852,7 @@
                                                             <div class="uploader__body">
                                                                 <div class="uploader__icon">
                                                                     <mat-icon>picture_as_pdf</mat-icon></div>
-                                                                <h6 class="uploader__title">Sube archivo</h6>
+                                                                <h6 class="uploader__title">Sube Archivo</h6>
                                                                 <p class="uploader__subtitle">Arrastra y suelta o</p>
                                                                 <div class="uploader__cta">
                                                                     <button mat-flat-button color="primary"
@@ -953,7 +891,7 @@
                                                             <div class="uploader__body">
                                                                 <div class="uploader__icon">
                                                                     <mat-icon>picture_as_pdf</mat-icon></div>
-                                                                <h6 class="uploader__title">Sube archivo</h6>
+                                                                <h6 class="uploader__title">Sube Archivo</h6>
                                                                 <p class="uploader__subtitle">Arrastra y suelta o</p>
                                                                 <div class="uploader__cta">
                                                                     <button mat-flat-button color="primary"
@@ -985,14 +923,14 @@
 
                                                 <div class="col-12 col-sm-6 col-lg-4 d-flex flex-column">
                                                     <label class="form-label perm-label d-block mb-2">Identificación
-                                                        oficial del socio</label>
+                                                        Oficial Del Socio</label>
                                                     <div class="uploader-hero flex-grow-1">
                                                         <div class="uploader">
                                                             <div class="uploader__glow"></div>
                                                             <div class="uploader__body">
                                                                 <div class="uploader__icon">
                                                                     <mat-icon>picture_as_pdf</mat-icon></div>
-                                                                <h6 class="uploader__title">Sube archivo</h6>
+                                                                <h6 class="uploader__title">Sube Archivo</h6>
                                                                 <p class="uploader__subtitle">Arrastra y suelta o</p>
                                                                 <div class="uploader__cta">
                                                                     <button mat-flat-button color="primary"

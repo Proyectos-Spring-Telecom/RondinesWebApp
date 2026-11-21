@@ -1,0 +1,57 @@
+/* Badges de acción estilo Swagger (translúcidos, texto blanco) */
+
+.bitacora-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.bitacora-accion--post {
+  background: rgba(73, 204, 144, 0.22);
+  border-color: #49cc90;
+  color: #ffffff;
+}
+
+.bitacora-accion--get {
+  background: rgba(97, 175, 254, 0.22);
+  border-color: #61affe;
+  color: #ffffff;
+}
+
+.bitacora-accion--put {
+  background: rgba(252, 161, 48, 0.22);
+  border-color: #fca130;
+  color: #ffffff;
+}
+
+.bitacora-accion--patch {
+  background: rgba(144, 18, 254, 0.22);
+  border-color: #9012fe;
+  color: #ffffff;
+}
+
+.bitacora-accion--delete {
+  background: rgba(249, 62, 62, 0.22);
+  border-color: #f93e3e;
+  color: #ffffff;
+}
+
+.bitacora-accion--evaluate {
+  background: rgba(19, 194, 194, 0.22);
+  border-color: #13c2c2;
+  color: #ffffff;
+}
+
+.bitacora-accion--default {
+  background: rgba(148, 163, 184, 0.22);
+  border-color: #94a3b8;
+  color: #ffffff;
+}

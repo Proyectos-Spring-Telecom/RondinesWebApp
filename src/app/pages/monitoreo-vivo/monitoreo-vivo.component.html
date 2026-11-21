@@ -1,0 +1,150 @@
+<div class="mv">
+  @if (alertaPanico; as p) {
+    <div class="mv-panic" role="alert">
+      <span class="mv-panic__icon"><i-tabler name="urgent" class="icon-24 d-flex"></i-tabler></span>
+      <div>
+        <strong>¡Botón de pánico activado!</strong>
+        <span>{{ p.guardia }} · {{ p.zona }} · {{ p.fecha }}</span>
+      </div>
+      <button type="button" class="st-btn st-btn--sm" (click)="atender(p)">Atender Ahora</button>
+    </div>
+  }
+
+  <header class="st-page-head mv-head">
+    <div>
+      <span class="st-page-head__eyebrow">Monitoreo</span>
+      <h1 class="st-page-head__title">Supervisión En Vivo</h1>
+      <p class="st-page-head__sub">
+        Ubicación y estado de los guardias en servicio. Se actualiza cada 5 segundos.
+      </p>
+    </div>
+    <div class="st-page-head__actions">
+      <button type="button" class="mv-live" [class.is-paused]="!enVivo" (click)="enVivo = !enVivo">
+        <span class="st-dot" [class.st-dot--pulse]="enVivo"></span>
+        {{ enVivo ? 'En Vivo' : 'En Pausa' }}
+        @if (ultima) { <small>{{ ultima | date: 'HH:mm:ss' }}</small> }
+      </button>
+      <div class="mv-seg" role="tablist">
+        <button type="button" [class.is-on]="vista === 'mapa'" (click)="vista = 'mapa'" [disabled]="!!errorMapa">
+          <i-tabler name="map-2" class="icon-16"></i-tabler> Mapa
+        </button>
+        <button type="button" [class.is-on]="vista === 'lista'" (click)="vista = 'lista'">
+          <i-tabler name="list" class="icon-16"></i-tabler> Lista
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Resumen + filtros -->
+  <section class="mv-bar st-card">
+    <div class="mv-stats">
+      <span class="mv-stat"><b>{{ resumen.total }}</b> en servicio</span>
+      <span class="mv-stat mv-stat--ok"><i class="st-dot"></i><b>{{ resumen.ronda }}</b> en rondín</span>
+      <span class="mv-stat mv-stat--warn"><i class="st-dot"></i><b>{{ resumen.detenidos }}</b> detenidos</span>
+      <span class="mv-stat mv-stat--muted"><i class="st-dot"></i><b>{{ resumen.sinSenal }}</b> sin señal</span>
+      <span class="mv-stat mv-stat--danger"><i class="st-dot"></i><b>{{ resumen.panico }}</b> pánico</span>
+    </div>
+    <div class="mv-filters">
+      <div class="mv-input">
+        <i-tabler name="search" class="icon-16"></i-tabler>
+        <dx-text-box placeholder="Guardia…" [(value)]="filtroGuardia" valueChangeEvent="input" (onValueChanged)="aplicarFiltros()" [showClearButton]="true" stylingMode="outlined"></dx-text-box>
+      </div>
+      <div class="mv-input">
+        <i-tabler name="map-2" class="icon-16"></i-tabler>
+        <dx-select-box [items]="zonas" [(value)]="filtroZona" (onValueChanged)="aplicarFiltros()" placeholder="Todas las zonas" [showClearButton]="true" [searchEnabled]="true" noDataText="Sin zonas" stylingMode="outlined"></dx-select-box>
+      </div>
+      <div class="mv-input">
+        <i-tabler name="clock-hour-8" class="icon-16"></i-tabler>
+        <dx-select-box [items]="turnos" [(value)]="filtroTurno" (onValueChanged)="aplicarFiltros()" placeholder="Todos los turnos" [showClearButton]="true" noDataText="Sin turnos" stylingMode="outlined"></dx-select-box>
+      </div>
+    </div>
+  </section>
+
+  @if (errorApi) {
+    <div class="mv-note">
+      <i-tabler name="plug-connected-x" class="icon-18"></i-tabler>
+      El servicio de posiciones (<code>/monitoreo/posiciones</code>) no respondió. Se reintentará automáticamente.
+    </div>
+  }
+
+  <div class="mv-layout">
+    <!-- Mapa / lista -->
+    <section class="st-card mv-stage">
+      <div #mapa class="mv-map" [hidden]="vista !== 'mapa'"></div>
+      @if (errorMapa) {
+        <div class="mv-note mv-note--in">{{ errorMapa }}</div>
+      }
+      @if (vista === 'lista') {
+        <div class="mv-list">
+          @for (p of filtradas; track p.idGuardia) {
+            <button type="button" class="mv-guard" [class.is-sel]="seleccionado === p.idGuardia" (click)="seleccionar(p.idGuardia)" [style.--c]="colorTono(tono(p.estado))">
+              <span class="mv-guard__av">{{ iniciales(p.guardia) }}</span>
+              <span class="mv-guard__body">
+                <strong>{{ p.guardia }}</strong>
+                <small>{{ p.zona }} · {{ p.turno }}</small>
+              </span>
+              <span class="st-chip st-chip--{{ tono(p.estado) }}">{{ p.estado }}</span>
+            </button>
+          } @empty {
+            <div class="st-empty"><i-tabler name="user-off" class="icon-30 d-flex"></i-tabler>Sin guardias en servicio con esos filtros.</div>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Columna lateral -->
+    <aside class="mv-side">
+      <section class="st-card mv-panel">
+        <header class="mv-panel__head">
+          <h2><i-tabler name="users" class="icon-18"></i-tabler> Guardias</h2>
+          <span class="st-chip st-chip--muted">{{ filtradas.length }}</span>
+        </header>
+        <div class="mv-scroll">
+          @for (p of filtradas; track p.idGuardia) {
+            <button type="button" class="mv-guard" [class.is-sel]="seleccionado === p.idGuardia" (click)="seleccionar(p.idGuardia)" [style.--c]="colorTono(tono(p.estado))">
+              <span class="mv-guard__av">{{ iniciales(p.guardia) }}</span>
+              <span class="mv-guard__body">
+                <strong>{{ p.guardia }}</strong>
+                <small>{{ p.rondin || p.zona }}</small>
+                @if (p.avance != null) {
+                  <span class="mv-progress"><span [style.width.%]="p.avance"></span></span>
+                }
+              </span>
+              <span class="mv-guard__meta">
+                <span class="st-chip st-chip--{{ tono(p.estado) }}">{{ p.estado }}</span>
+                @if (p.bateria != null) {
+                  <small [class.mv-low]="p.bateria < 20">
+                    <i-tabler [name]="p.bateria < 20 ? 'battery-1' : 'battery-3'" class="icon-14"></i-tabler>{{ p.bateria }}%
+                  </small>
+                }
+              </span>
+            </button>
+          } @empty {
+            <div class="st-empty"><i-tabler name="radar-2" class="icon-30 d-flex"></i-tabler>Esperando posiciones…</div>
+          }
+        </div>
+      </section>
+
+      <section class="st-card mv-panel">
+        <header class="mv-panel__head">
+          <h2><i-tabler name="bell-ringing" class="icon-18"></i-tabler> Alertas Nuevas</h2>
+          <a routerLink="/alertas" class="mv-link">Ver todas</a>
+        </header>
+        <div class="mv-scroll mv-scroll--sm">
+          @for (a of alertas; track a.id) {
+            <div class="mv-alert" [attr.data-p]="a.prioridad">
+              <span class="mv-alert__icon"><i-tabler [name]="iconoAlerta(a.tipo)" class="icon-18 d-flex"></i-tabler></span>
+              <span class="mv-alert__body">
+                <strong>{{ a.titulo || a.tipo }}</strong>
+                <small>{{ a.guardia }} · {{ a.zona }} · {{ a.fecha }}</small>
+              </span>
+              <button type="button" class="st-btn st-btn--sm" (click)="atender(a)">Atender</button>
+            </div>
+          } @empty {
+            <div class="st-empty"><i-tabler name="shield-check" class="icon-30 d-flex"></i-tabler>Sin alertas pendientes.</div>
+          }
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>

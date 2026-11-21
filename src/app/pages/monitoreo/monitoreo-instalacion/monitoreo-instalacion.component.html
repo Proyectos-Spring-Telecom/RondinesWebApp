@@ -10,7 +10,7 @@
       <div class="hero-header__content">
         <div class="hero-header__left">
           <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: left;">
-            <span class="mono-entity-pill" aria-label="Tipo de vista">
+            <span class="mono-entity-pill" aria-label="Tipo De Vista">
               <mat-icon class="mono-entity-pill__icon" aria-hidden="true">{{
                 vistaEntidad === 'local' ? 'storefront' : 'apartment'
               }}</mat-icon>
@@ -77,9 +77,9 @@
           <span class="mono-local-contratos__eyebrow" id="mono-local-contratos-title">Contratos del local</span>
           <h2 class="mono-local-contratos__title m-0">
             <ng-container [ngSwitch]="contratosLocalResumen.length">
-              <span *ngSwitchCase="0">Sin contratos vinculados</span>
-              <span *ngSwitchCase="1">1 contrato registrado</span>
-              <span *ngSwitchDefault>{{ contratosLocalResumen.length }} contratos registrados</span>
+              <span *ngSwitchCase="0">Sin Contratos Vinculados</span>
+              <span *ngSwitchCase="1">1 Contrato Registrado</span>
+              <span *ngSwitchDefault>{{ contratosLocalResumen.length }} Contratos Registrados</span>
             </ng-container>
           </h2>
           <p class="mono-local-contratos__lede m-0" *ngIf="detalleLocalNombre">
@@ -131,7 +131,7 @@
                 (click)="abrirModalContratoLocal(ctr.id)"
               >
                 <mat-icon aria-hidden="true">visibility</mat-icon>
-                <span>Ver detalle</span>
+                <span>Ver Detalle</span>
               </button>
             </div>
           </div>
@@ -176,12 +176,12 @@
     <section
       *ngIf="vistaEntidad !== 'local'"
       class="mono-docs"
-      aria-label="Documentos e imágenes del inmueble"
+      aria-label="Documentos E Imágenes Del Inmueble"
     >
       <header class="mono-docs__header mono-docs__header--expediente">
         <div class="mono-docs__header-text">
           <span class="mono-docs__eyebrow">Expediente</span>
-          <h5 class="m-0 mono-docs__title-main">Documentos e imágenes</h5>
+          <h5 class="m-0 mono-docs__title-main">Documentos E Imágenes</h5>
           <p class="mono-docs__lede m-0">
             Misma checklist que en el formulario de inmuebles: escritura, licencias, fachada, contratos y constancias.
           </p>
@@ -228,7 +228,7 @@
             <div class="mono-empty-state__icon" aria-hidden="true">
               <mat-icon>folder_off</mat-icon>
             </div>
-            <h6 class="mono-empty-state__title m-0">Sin documentos cargados</h6>
+            <h6 class="mono-empty-state__title m-0">Sin Documentos Cargados</h6>
             <p class="mono-empty-state__lede m-0">
               Aún no hay escritura, licencias ni archivos del expediente para este inmueble.
             </p>
@@ -240,12 +240,12 @@
     <section
       *ngIf="vistaEntidad === 'local'"
       class="mono-docs"
-      aria-label="Documentos del local"
+      aria-label="Documentos Del Local"
     >
       <header class="mono-docs__header mono-docs__header--expediente">
         <div class="mono-docs__header-text">
           <span class="mono-docs__eyebrow">Expediente</span>
-          <h5 class="m-0 mono-docs__title-main">Documentos del local</h5>
+          <h5 class="m-0 mono-docs__title-main">Documentos Del Local</h5>
           <p class="mono-docs__lede m-0">
             Checklist alineada al alta de arrendatario: contrato, identificación, fiscales y permisos del giro.
           </p>
@@ -298,7 +298,7 @@
             <div class="mono-empty-state__icon" aria-hidden="true">
               <mat-icon>folder_off</mat-icon>
             </div>
-            <h6 class="mono-empty-state__title m-0">Sin documentos del local</h6>
+            <h6 class="mono-empty-state__title m-0">Sin Documentos Del Local</h6>
             <p class="mono-empty-state__lede m-0">
               No hay contrato, identificación ni permisos cargados en el expediente de este local.
             </p>
@@ -307,7 +307,7 @@
       </div>
     </section>
 
-    <section class="mono-block" aria-label="Servicios y zonas">
+    <section class="mono-block" aria-label="Servicios Y Zonas">
       <article class="mono-block__card">
         <header class="mono-block__head d-flex align-items-center justify-content-between">
           <h5 class="m-0">Servicios</h5>
@@ -329,16 +329,16 @@
                 alignment="center"
                 [width]="110"
               ></dxi-column>
-              <dxi-column dataField="concepto" caption="Concepto de servicio" alignment="center"></dxi-column>
-              <dxi-column dataField="contrato" caption="Número de contrato" alignment="center"></dxi-column>
-              <dxi-column dataField="fechaPago" caption="Fecha de pago" dataType="date" alignment="center"></dxi-column>
-              <dxi-column dataField="fechaLimitePago" caption="Fecha límite de pago" dataType="date" alignment="center"></dxi-column>
+              <dxi-column dataField="concepto" caption="Concepto De Servicio" alignment="center"></dxi-column>
+              <dxi-column dataField="contrato" caption="Número De Contrato" alignment="center"></dxi-column>
+              <dxi-column dataField="fechaPago" caption="Fecha De Pago" dataType="date" alignment="center"></dxi-column>
+              <dxi-column dataField="fechaLimitePago" caption="Fecha Límite De Pago" dataType="date" alignment="center"></dxi-column>
               <div *dxTemplate="let row of 'monoServicioAcciones'" class="d-flex justify-content-center">
                 <button
                   type="button"
                   class="mono-grid-row-action-btn mono-grid-row-action-btn--icon"
                   (click)="verComprobanteImagenServicio(row.data)"
-                  aria-label="Ver comprobante"
+                  aria-label="Ver Comprobante"
                 >
                   <mat-icon aria-hidden="true">image</mat-icon>
                 </button>
@@ -357,7 +357,7 @@
             <div class="mono-pagos-head-actions">
               <div class="mono-pagos-fechas-filter">
                 <label class="form-label mb-1 mono-pagos-fechas-filter__label" for="monoPagosFechaInicio">
-                  Fecha inicio <span class="text-danger">*</span>
+                  Fecha Inicio <span class="text-danger">*</span>
                 </label>
                 <input
                   id="monoPagosFechaInicio"
@@ -368,7 +368,7 @@
               </div>
               <div class="mono-pagos-fechas-filter">
                 <label class="form-label mb-1 mono-pagos-fechas-filter__label" for="monoPagosFechaFin">
-                  Fecha fin <span class="text-danger">*</span>
+                  Fecha Fin <span class="text-danger">*</span>
                 </label>
                 <input
                   id="monoPagosFechaFin"
@@ -422,8 +422,8 @@
                 [width]="168"
               ></dxi-column>
               <dxi-column dataField="concepto" caption="Concepto" alignment="center"></dxi-column>
-              <dxi-column dataField="fechaPago" caption="Fecha de pago" dataType="date" alignment="center"></dxi-column>
-              <!-- <dxi-column dataField="fechaLimitePago" caption="Fecha límite de pago" dataType="date" alignment="center"></dxi-column> -->
+              <dxi-column dataField="fechaPago" caption="Fecha De Pago" dataType="date" alignment="center"></dxi-column>
+              <!-- <dxi-column dataField="fechaLimitePago" caption="Fecha Límite De Pago" dataType="date" alignment="center"></dxi-column> -->
               <dxi-column
                 dataField="monto"
                 caption="Monto"
@@ -446,7 +446,7 @@
                   type="button"
                   class="mono-grid-row-action-btn mono-grid-row-action-btn--icon mono-grid-row-action-btn--view"
                   (click)="abrirModalPagoDetalle(row.data)"
-                  aria-label="Ver detalle del pago"
+                  aria-label="Ver Detalle Del Pago"
                 >
                   <mat-icon aria-hidden="true">visibility</mat-icon>
                 </button>
@@ -455,7 +455,7 @@
                   type="button"
                   class="mono-grid-row-action-btn mono-grid-row-action-btn--icon mono-grid-row-action-btn--status"
                   (click)="solicitarCambioEstatusPago(row.data)"
-                  aria-label="Cambiar estatus del pago"
+                  aria-label="Cambiar Estatus Del Pago"
                   title="Cambiar estatus"
                 >
                   <mat-icon aria-hidden="true">sync_alt</mat-icon>
@@ -498,7 +498,7 @@
                 [title]="claveZonaAccordion(zi)"
               >
                 <div class="mono-zona-block mono-zona-block--accordion">
-                  <div class="mono-zona-metrics" aria-label="Resumen de la zona">
+                  <div class="mono-zona-metrics" aria-label="Resumen De La Zona">
                     <div class="mono-zona-metric">
                       <span class="mono-zona-metric__icon" aria-hidden="true">
                         <mat-icon>square_foot</mat-icon>
@@ -603,7 +603,7 @@
                     <div class="mono-empty-state__icon" aria-hidden="true">
                       <mat-icon>description</mat-icon>
                     </div>
-                    <h6 class="mono-empty-state__title m-0">Sin documentación</h6>
+                    <h6 class="mono-empty-state__title m-0">Sin Documentación</h6>
                     <p class="mono-empty-state__lede m-0">
                       No hay contrato ni archivo de documentación vinculado a este local.
                     </p>
@@ -622,7 +622,7 @@
         <div class="col-12 col-lg-6">
           <article class="mono-card h-100">
             <header class="mono-card__head">
-              <h5 class="m-0">{{ vistaEntidad === 'local' ? 'Ubicación' : 'Licencia de funcionamiento' }}</h5>
+              <h5 class="m-0">{{ vistaEntidad === 'local' ? 'Ubicación' : 'Licencia De Funcionamiento' }}</h5>
             </header>
             <div class="mono-card__body">
               <div class="mono-map-shell" *ngIf="vistaEntidad === 'local'; else licenciaFuncionamientoTpl">
@@ -715,7 +715,7 @@
                 <div class="mono-empty-state__icon" aria-hidden="true">
                   <mat-icon>photo_library</mat-icon>
                 </div>
-                <h6 class="mono-empty-state__title m-0">Galería vacía</h6>
+                <h6 class="mono-empty-state__title m-0">Galería Vacía</h6>
                 <p class="mono-empty-state__lede m-0">
                   Todavía no hay fotos de fachada, interiores ni exteriores asociadas a esta unidad.
                 </p>
@@ -754,7 +754,7 @@
       <div class="row docs-modal__header" *ngIf="!contratoModalLoading && !contratoModalError">
         <div class="col-10 col-md-11">
           <span class="docs-modal__eyebrow">Contrato del local</span>
-          <h3 class="docs-modal__title" id="contract-docs-title">Detalle del contrato</h3>
+          <h3 class="docs-modal__title" id="contract-docs-title">Detalle Del Contrato</h3>
           <p class="docs-modal__subtitle m-0" *ngIf="contratoModal?.idContrato as idContratoModal">
             Contrato #{{ idContratoModal }}
             <ng-container *ngIf="detalleLocalNombre"> · {{ detalleLocalNombre }}</ng-container>
@@ -765,7 +765,7 @@
             type="button"
             class="docs-modal__close"
             (click)="cerrarModalContratoLocal()"
-            aria-label="Cerrar detalle del contrato"
+            aria-label="Cerrar Detalle Del Contrato"
           >
             <mat-icon aria-hidden="true">close</mat-icon>
           </button>
@@ -801,7 +801,7 @@
               </article>
 
               <article class="contract-docs-card">
-                <h5 class="contract-docs-card__title">Vigencia y alcance</h5>
+                <h5 class="contract-docs-card__title">Vigencia Y Alcance</h5>
                 <div class="contract-docs-grid">
                   <div class="contract-docs-field"><span>Inmueble(s)</span><p>{{ cv.inmuebles }}</p></div>
                   <div class="contract-docs-field"><span>Fecha de inicio</span><p>{{ cv.fechaInicio }}</p></div>
@@ -811,7 +811,7 @@
               </article>
 
               <article class="contract-docs-card">
-                <h5 class="contract-docs-card__title">Condiciones económicas</h5>
+                <h5 class="contract-docs-card__title">Condiciones Económicas</h5>
                 <div class="contract-docs-grid">
                   <div class="contract-docs-field"><span>Metros rentados</span><p>{{ cv.metrosRentados }}</p></div>
                   <div class="contract-docs-field"><span>Costo por m²</span><p class="is-money">{{ cv.costoPorM2 | currency:'$' }}</p></div>
@@ -826,7 +826,7 @@
               </article>
 
               <article class="contract-docs-card contract-docs-card--totals">
-                <h5 class="contract-docs-card__title">Totales calculados (IVA 16%)</h5>
+                <h5 class="contract-docs-card__title">Totales Calculados (IVA 16%)</h5>
                 <div class="contract-docs-grid contract-docs-grid--totals">
                   <div class="contract-docs-field"><span>Subtotal renta</span><p class="is-money">{{ cv.subtotalRenta }}</p></div>
                   <div class="contract-docs-field"><span>IVA renta</span><p class="is-money">{{ cv.ivaRenta }}</p></div>
@@ -874,7 +874,7 @@
         <div class="row docs-modal__header">
           <div class="col-10 col-md-11">
             <span class="docs-modal__eyebrow">Pagos</span>
-            <h3 class="docs-modal__title" id="mono-pago-detalle-title">Detalle del pago</h3>
+            <h3 class="docs-modal__title" id="mono-pago-detalle-title">Detalle Del Pago</h3>
             <!-- <p class="docs-modal__subtitle" *ngIf="pagoDetalleModal">
               Folio {{ pagoDetalleModal.id }} · {{ pagoDetalleModal.concepto }}
             </p> -->
@@ -884,7 +884,7 @@
               type="button"
               class="docs-modal__close"
               (click)="cerrarModalPagoDetalle()"
-              aria-label="Cerrar detalle del pago"
+              aria-label="Cerrar Detalle Del Pago"
             >
               <mat-icon aria-hidden="true">close</mat-icon>
             </button>
@@ -918,13 +918,13 @@
                       (click)="verComprobantePagoDetalleModal()"
                     >
                       <mat-icon aria-hidden="true">visibility</mat-icon>
-                      <span>Comprobante de pago</span>
+                      <span>Comprobante De Pago</span>
                     </button>
                   </div>
                 </article>
 
                 <article class="contract-docs-card">
-                  <h5 class="contract-docs-card__title">Información del pago</h5>
+                  <h5 class="contract-docs-card__title">Información Del Pago</h5>
                   <div class="contract-docs-grid">
                     <div class="contract-docs-field"><span>Servicio</span><p>{{ pv.servicio }}</p></div>
                     <div class="contract-docs-field"><span>Fecha de pago</span><p>{{ pv.fechaPago }}</p></div>
@@ -977,7 +977,7 @@
               type="button"
               class="docs-modal__close"
               (click)="cerrarModalPago()"
-              aria-label="Cerrar modal de pago"
+              aria-label="Cerrar Modal De Pago"
             >
               <mat-icon aria-hidden="true">close</mat-icon>
             </button>
@@ -1006,18 +1006,18 @@
                           {{ srv.nombre }}
                         </option>
                       </select>
-                      <label for="pagoServicioInmueble">Servicio del inmueble</label>
+                      <label for="pagoServicioInmueble">Servicio Del Inmueble</label>
                     </div>
                   </div>
                 </div>
 
                 <div class="col-12 col-lg-4" *ngIf="vistaEntidad === 'local'">
                   <label for="pagoServicioArrendatario" class="form-label perm-label"
-                    >Tipo de servicio <span class="text-danger">*</span></label
+                    >Tipo De Servicio <span class="text-danger">*</span></label
                   >
                   <div *ngIf="serviciosArrendatarioModalPagoCargando" class="mono-pago-servicio-loading mb-0">
                     <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
-                    <span>Cargando servicios del arrendatario…</span>
+                    <span>Cargando Servicios Del Arrendatario…</span>
                   </div>
                   <div
                     class="input-group input-group-lg perm-ig"
@@ -1036,15 +1036,15 @@
                         <option [ngValue]="null" disabled hidden>
                           {{
                             serviciosArrendatarioModalPago.length
-                              ? 'Seleccione tipo de servicio'
-                              : 'Sin servicios del arrendatario'
+                              ? 'Seleccione Tipo De Servicio'
+                              : 'Sin Servicios Del Arrendatario'
                           }}
                         </option>
                         <option *ngFor="let srv of serviciosArrendatarioModalPago" [ngValue]="srv.id">
                           {{ srv.etiquetaTipoServicio }}
                         </option>
                       </select>
-                      <label for="pagoServicioArrendatario">Tipo de servicio</label>
+                      <label for="pagoServicioArrendatario">Tipo De Servicio</label>
                     </div>
                   </div>
                 </div>
@@ -1063,20 +1063,20 @@
                         formControlName="concepto"
                         placeholder="Ej.: Renta mensual"
                       />
-                      <label for="pagoConcepto">Ej.: Renta mensual</label>
+                      <label for="pagoConcepto">Ej.: Renta Mensual</label>
                     </div>
                   </div>
                 </div>
 
                 <div class="col-12 col-lg-4">
-                  <label for="pagoFecha" class="form-label perm-label">Fecha de pago <span class="text-danger">*</span></label>
+                  <label for="pagoFecha" class="form-label perm-label">Fecha De Pago <span class="text-danger">*</span></label>
                   <div class="input-group input-group-lg perm-ig">
                     <span class="input-group-text fw-bold">
                       <mat-icon aria-hidden="true">event</mat-icon>
                     </span>
                     <div class="form-floating flex-grow-1">
                       <input id="pagoFecha" type="date" class="form-control" formControlName="fechaPago" />
-                      <label for="pagoFecha">Fecha de pago</label>
+                      <label for="pagoFecha">Fecha De Pago</label>
                     </div>
                   </div>
                 </div>
@@ -1099,7 +1099,7 @@
                         (keydown)="onMontoKeydown($event)"
                         (paste)="onMontoPaste($event)"
                         (blur)="onMontoBlur()"
-                        aria-label="Monto del pago"
+                        aria-label="Monto Del Pago"
                       />
                       <label for="pagoMonto">Monto</label>
                     </div>
@@ -1107,7 +1107,7 @@
                 </div>
 
                 <div class="col-12 col-lg-4">
-                  <label for="pagoMetodo" class="form-label perm-label">Método de pago</label>
+                  <label for="pagoMetodo" class="form-label perm-label">Método De Pago</label>
                   <div class="input-group input-group-lg perm-ig">
                     <span class="input-group-text fw-bold">
                       <mat-icon aria-hidden="true">credit_card</mat-icon>
@@ -1126,7 +1126,7 @@
                           {{ etiquetaCatMetodoPago(mp) }}
                         </option>
                       </select>
-                      <label for="pagoMetodo">Método de pago</label>
+                      <label for="pagoMetodo">Método De Pago</label>
                     </div>
                   </div>
                 </div>
@@ -1150,7 +1150,7 @@
 
                 <div class="col-12">
                   <label class="form-label perm-label d-block mb-2">
-                    Comprobante de pago <span class="text-danger">*</span>
+                    Comprobante De Pago <span class="text-danger">*</span>
                   </label>
                   <div
                     class="mono-pago-file"

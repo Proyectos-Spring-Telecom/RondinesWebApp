@@ -1,0 +1,55 @@
+@if (nav.paletaAbierta()) {
+  <div class="st-palette-scrim" (click)="nav.cerrarPaleta()"></div>
+  <div class="st-palette" role="dialog" aria-modal="true" aria-label="Buscar En El Sistema">
+    <div class="st-palette__search">
+      <i-tabler name="search" class="icon-20 d-flex"></i-tabler>
+      <input
+        #campo
+        type="text"
+        [(ngModel)]="consulta"
+        (ngModelChange)="filtrar()"
+        (keydown)="teclado($event)"
+        placeholder="Escribe una pantalla o acción…  (rondines, incidencia, tema…)"
+        aria-label="Buscar"
+        autocomplete="off"
+      />
+      <kbd>Esc</kbd>
+    </div>
+
+    <div class="st-palette__list" role="listbox">
+      @for (c of resultados; track c.titulo + c.grupo; let i = $index) {
+        @if (i === 0 || resultados[i - 1].grupo !== c.grupo) {
+          <div class="st-palette__group">{{ c.grupo }}</div>
+        }
+        <button
+          type="button"
+          role="option"
+          class="st-palette__item"
+          [class.is-active]="i === indice"
+          [attr.aria-selected]="i === indice"
+          [style.--hub]="c.color"
+          (mouseenter)="indice = i"
+          (click)="ejecutar(c)"
+        >
+          <span class="st-palette__icon"><i-tabler [name]="c.icono" class="icon-18 d-flex"></i-tabler></span>
+          <span class="st-palette__text">
+            <strong>{{ c.titulo }}</strong>
+            <small>{{ c.sub }}</small>
+          </span>
+          <i-tabler name="corner-down-left" class="icon-16 d-flex st-palette__enter"></i-tabler>
+        </button>
+      } @empty {
+        <div class="st-empty">
+          <i-tabler name="mood-empty" class="icon-30 d-flex"></i-tabler>
+          Sin resultados para “{{ consulta }}”.
+        </div>
+      }
+    </div>
+
+    <footer class="st-palette__foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> moverse</span>
+      <span><kbd>Enter</kbd> abrir</span>
+      <span><kbd>Esc</kbd> cerrar</span>
+    </footer>
+  </div>
+}

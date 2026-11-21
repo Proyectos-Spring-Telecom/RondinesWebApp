@@ -283,7 +283,7 @@
             [@monitorRightPanel]="'mapa'">
             <!-- <button *ngIf="zonasViewActive && mapScopeMode === 'locales'" type="button"
               class="btn btn-sm map-back-to-diagram" (click)="volverDiagramaDesdeMapaLocal()">
-              Volver al diagrama
+              Volver Al Diagrama
             </button> -->
             <div id="map"></div>
           </div>
@@ -293,7 +293,7 @@
               [@monitorRightPanel]="'locales'">
               <div class="locales-card">
                 <div class="locales-card__head">
-                  <h5 class="m-0">Locales del Inmueble</h5>
+                  <h5 class="m-0">Locales Del Inmueble</h5>
                   <div class="locales-layout-actions d-flex flex-wrap gap-2">
                     <button type="button"
                       class="btn btn-sm monitor-list-btn monitor-list-btn--efectivo locales-layout-btn locales-layout-btn--save"
@@ -414,7 +414,7 @@
         [@monitorListPanel]="'clientes'">
         <div class="clientes-flow-head mb-2">
           <div class="clientes-search" role="search">
-            <label class="clientes-search-label" for="clientesSearchInput">Buscar arrendador</label>
+            <label class="clientes-search-label" for="clientesSearchInput">Buscar Arrendador</label>
             <div class="clientes-search-field">
               <span class="clientes-search-icon" aria-hidden="true">
                 <mat-icon>search</mat-icon>
@@ -424,7 +424,7 @@
                 autocomplete="off" spellcheck="false" />
               <button type="button" class="clientes-search-clear"
                 *ngIf="clienteSearchTerm.trim().length > 0" (click)="limpiarBusquedaClientes()"
-                aria-label="Limpiar búsqueda">
+                aria-label="Limpiar Búsqueda">
                 <mat-icon>close</mat-icon>
               </button>
             </div>
@@ -442,7 +442,7 @@
             <mat-icon>{{ errorCargaArrendadores ? 'error_outline' : 'business' }}</mat-icon>
           </div>
           <div class="insta-empty-text">
-            <h6>{{ errorCargaArrendadores ? 'Error al cargar arrendadores' : 'Sin arrendadores' }}</h6>
+            <h6>{{ errorCargaArrendadores ? 'Error Al Cargar Arrendadores' : 'Sin Arrendadores' }}</h6>
             <p *ngIf="errorCargaArrendadores">
               No se pudo obtener el listado desde el servidor. Verifica la conexión o contacta al administrador.
             </p>

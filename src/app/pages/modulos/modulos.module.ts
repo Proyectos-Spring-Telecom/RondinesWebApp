@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { ModulosRoutingModule } from './modulos-routing.module';
 import { MatIconModule } from '@angular/material/icon';
-import { DxButtonModule, DxDataGridModule } from 'devextreme-angular';
+import { DxButtonModule, DxDataGridModule, DxTextBoxModule, DxSelectBoxModule, DxDateBoxModule, DxNumberBoxModule, DxTextAreaModule } from 'devextreme-angular';
 import { ListaModulosComponent } from './lista-modulos/lista-modulos.component';
 import { MaterialModule } from 'src/app/material.module';
 import { AgregarModuloComponent } from './agregar-modulo/agregar-modulo.component';
@@ -17,6 +17,7 @@ import { HasPermissionDirective } from 'src/app/core/haspermission.directive';
     AgregarModuloComponent
   ],
   imports: [
+    DxTextBoxModule, DxSelectBoxModule, DxDateBoxModule, DxNumberBoxModule, DxTextAreaModule,
     CommonModule,
     ModulosRoutingModule,
     MatIconModule,

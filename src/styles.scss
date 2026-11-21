@@ -1,12 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import './dx-data-grid-app-theme';
-@import './app/pages/inmuebles/lista-inmuebles-detalle/swal-estatus-local.scss';
-@import './assets/scss/layouts/mono-pago-contract-modal';
-@import './assets/scss/layouts/contract-docs';
-@import './assets/scss/layouts/docs-modal';
-@import './assets/scss/layouts/operacion-hub-vista';
-@import './assets/scss/layouts/hist-renta-filtros-panel';
+@use './dx-data-grid-app-theme';
+@use './app/pages/inmuebles/lista-inmuebles-detalle/swal-estatus-local';
+@use './assets/scss/layouts/mono-pago-contract-modal';
+@use './assets/scss/layouts/contract-docs';
+@use './assets/scss/layouts/docs-modal';
+@use './assets/scss/layouts/operacion-hub-vista';
+@use './assets/scss/layouts/hist-renta-filtros-panel';
+@use './assets/scss/sentinel-theme';
+@use './assets/scss/sentinel-legacy';
+@use './assets/scss/sentinel-dx';
+@use './assets/scss/sentinel-forms';
+@use './assets/scss/sentinel-upload-perms';
+@use './assets/scss/sentinel-swal';
+@use './assets/scss/sentinel-opform';
+@use './app/layouts/full/shell/shell';
 
 html,
 body {
@@ -107,7 +115,7 @@ body {
 .perm-wrapper .perm-head__text .eyebrow {
   font-size: 13px;
   letter-spacing: .08em;
-  /* text-transform: uppercase; */
+  /* */
   color: var(--muted);
 }
 
@@ -354,6 +362,28 @@ body {
     .form-floating > label {
           font-family: var(--mat-list-list-item-label-text-font, var(--mat-sys-body-large-font));
       color: #d4ced0;
+    }
+
+    /* Solo corrige fondo blanco del label flotante en textarea (Bootstrap label::after) */
+    .form-floating > textarea.form-control ~ label {
+      background: transparent !important;
+    }
+
+    .form-floating > textarea:focus ~ label::after,
+    .form-floating > textarea:not(:placeholder-shown) ~ label::after,
+    .form-floating > textarea:disabled ~ label::after {
+      background-color: #1c252e !important;
+    }
+
+    /* Icono a la altura completa del textarea */
+    &.perm-ig--textarea {
+      align-items: stretch;
+
+      .input-group-text {
+        height: auto;
+        min-height: 100%;
+        align-self: stretch;
+      }
     }
   }
 

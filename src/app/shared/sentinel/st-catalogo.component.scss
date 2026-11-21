@@ -1,0 +1,130 @@
+.stc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-gap);
+}
+
+.stc-head {
+  margin-bottom: 0;
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--hub), color-mix(in srgb, var(--hub) 55%, #681330));
+    box-shadow: 0 14px 30px -12px var(--hub);
+  }
+}
+
+.stc-spin { animation: stc-spin 1s linear infinite; }
+@keyframes stc-spin { to { transform: rotate(360deg); } }
+
+.stc-card {
+  padding: 16px;
+  min-width: 0;
+}
+
+.stc-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--st-warn);
+  background: color-mix(in srgb, var(--st-warn) 12%, transparent);
+
+  span { flex: 1; }
+}
+
+html.light-theme .stc-error { color: #b45309; }
+
+.stc-coords {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--st-info);
+  text-decoration: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stc-muted { color: var(--st-muted); }
+
+.stc-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  &__av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--hub), #681330);
+    flex-shrink: 0;
+  }
+}
+
+.stc-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.stc-act {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--st-brand);
+  background: color-mix(in srgb, var(--st-brand) 14%, transparent);
+  transition: transform .15s;
+
+  &:hover { transform: translateY(-1px); }
+  &--off { color: var(--st-warn); background: color-mix(in srgb, var(--st-warn) 14%, transparent); }
+  &--on { color: var(--st-ok); background: color-mix(in srgb, var(--st-ok) 14%, transparent); }
+}
+
+// --------------------------------------------- Vista de formulario
+.stc-req { color: var(--st-danger); margin-left: 2px; }
+.stc-err { color: var(--st-danger); font-size: 12px; font-weight: 600; }
+.stc-help { color: var(--st-muted); font-size: 12px; }
+
+.stc-error--info {
+  color: var(--st-text-2);
+  background: var(--st-surface-2);
+}
+
+.stc-coords-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .stc-head__icon { width: 46px; height: 46px; border-radius: 15px; }
+  .st-page-head__actions { width: 100%; }
+  .st-page-head__actions .st-btn--primary { flex: 1; }
+  .stc-card { padding: 8px; }
+}

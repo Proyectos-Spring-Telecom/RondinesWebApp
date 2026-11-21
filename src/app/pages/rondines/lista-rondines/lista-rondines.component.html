@@ -1,0 +1,76 @@
+<div class="card card--panel perm-wrapper rl">
+    <header class="perm-head" role="region" aria-label="Sección: Rondines">
+        <div class="perm-head__icon" aria-hidden="true">
+            <mat-icon>route</mat-icon>
+        </div>
+
+        <div class="perm-head__text">
+            <span class="eyebrow">Sección</span>
+            <h2>Rondines</h2>
+        </div>
+
+        <nav class="perm-head__crumbs" aria-label="Ruta">
+            <span class="crumb">Operación</span>
+            <span class="sep">/</span>
+            <span class="crumb active">Rondines</span>
+        </nav>
+    </header>
+
+    <div class="surface">
+        <div class="d-flex flex-wrap gap-10 justify-content-end w-100">
+            <button (click)="agregarRondin()" mat-flat-button class="bg-secondary">
+                <i class="fa fa-plus"></i> Agregar</button>
+            <button (click)="limpiarCampos()" mat-flat-button class="bg-success"><i class="fa fa-eraser"></i>
+                Limpiar</button>
+            <button (click)="toggleExpandGroups()" mat-flat-button class="bg-warn">
+                <i [class]="autoExpandAllGroups ? 'fa fa-expand' : 'fa fa-compress'" aria-hidden="true"></i>
+                {{ autoExpandAllGroups ? ' Contraer Grupos' : ' Expandir Grupos' }}
+            </button>
+        </div>
+        <div class="mt-3">
+            <dx-data-grid id="gridContainer" class="inm-data-grid" [columnHidingEnabled]="true" [showBorders]="true"
+                [hoverStateEnabled]="false" [showColumnLines]="false" [showRowLines]="true"
+                [rowAlternationEnabled]="true" [dataSource]="listaRondines" [keyExpr]="'id'"
+                [remoteOperations]="{ paging: true }" [width]="'100%'" [paging]="{ pageSize: pageSize }" [pager]="{ 
+                                showPageSizeSelector: true, 
+                                allowedPageSizes: [50], 
+                                showInfo: true,
+                                infoText: 'Página {0} de {1}', 
+                                visible: true 
+                            }" (onPageIndexChanged)=" onPageIndexChanged($event)"
+                (onOptionChanged)="onGridOptionChanged($event)">
+                <dxo-search-panel [visible]="true" [width]="200" placeholder="Buscar..."></dxo-search-panel>
+                <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[20]" [showInfo]="true"></dxo-pager>
+                <dxo-group-panel [emptyPanelText]="mensajeAgrupar" [visible]="true"></dxo-group-panel>
+                <dxo-filter-row [visible]="showFilterRow"></dxo-filter-row>
+                <dxo-header-filter [visible]="showHeaderFilter"></dxo-header-filter>
+                <dxo-grouping #expand [autoExpandAll]="autoExpandAllGroups"></dxo-grouping>
+                <dxi-column caption="Acciones" cellTemplate="acciones" alignment="center" [width]="180"></dxi-column>
+                <dxi-column dataField="guardia" caption="Guardia" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="ruta" caption="Ruta" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="estado" caption="Estado" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="fechaInicio" caption="Inicio" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="fechaFin" caption="Fin" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="zona" caption="Zona" alignment="center" dataType="string"></dxi-column>
+                <div *dxTemplate="let row of 'acciones'" class="st-acts">
+                    <button valueExpr="id" id="actualizarButton" type="button" class="btnAcciones st-act st-act--edit" title="Editar" aria-label="Editar"
+                        (click)="actualizarRondin(row.data.id)">
+                        <mat-icon class="st-act__ic">edit_square</mat-icon><span class="st-act__lbl">Editar</span>
+                    </button>
+                    @if (row.data.estatus === 0) {
+                    <button id="pinButton" type="button" class="btnAcciones st-act st-act--on" title="Activar" aria-label="Activar" (click)="activar(row.data)">
+                        <mat-icon class="st-act__ic">toggle_on</mat-icon><span class="st-act__lbl">Activar</span>
+                    </button>
+                    } @else {
+                    <button id="deleteButton" type="button" class="btnAcciones st-act st-act--off" title="Desactivar" aria-label="Desactivar" (click)="desactivar(row.data)">
+                        <mat-icon class="st-act__ic">toggle_off</mat-icon><span class="st-act__lbl">Desactivar</span>
+                    </button>
+                    }
+                </div>
+                <dxo-export [enabled]="false" [allowExportSelectedData]="true"
+                    [texts]="{ exportAll: 'Exportar todos los datos a Excel', exportSelectedRows: 'Exportar filas seleccionadas a Excel' }">
+                </dxo-export>
+            </dx-data-grid>
+        </div>
+    </div>
+</div>

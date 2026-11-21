@@ -275,7 +275,7 @@ export class MonitoreoLocalesPlanoComponent
   toggleSeleccionMesa(m: MesaCatalogo, ev?: Event): void {
     if (!this.puedeSeleccionar(m)) {
       Swal.fire({
-        title: 'Mesa no disponible',
+        title: 'Mesa No Disponible',
         text: 'Asignada a otro usuario.',
         icon: 'info',
         background: '#141a21',
@@ -397,7 +397,7 @@ export class MonitoreoLocalesPlanoComponent
 
   retirarMesaPlanoConfirm(zona: ZonaVm, m: MesaEnZonaPersist): void {
     Swal.fire({
-      title: '¿Retirar del plano?',
+      title: '¿Retirar Del Plano?',
       icon: 'warning',
       showCancelButton: true,
       background: '#141a21',
@@ -496,7 +496,7 @@ export class MonitoreoLocalesPlanoComponent
         m.x = this.mesaDragActive.origX;
         m.y = this.mesaDragActive.origY;
         Swal.fire({
-          title: 'Posición no válida',
+          title: 'Posición No Válida',
           text: 'El local debe quedar dentro del área de la zona.',
           icon: 'warning',
           background: '#141a21',
@@ -638,7 +638,7 @@ export class MonitoreoLocalesPlanoComponent
 
   nuevaZona(): void {
     Swal.fire({
-      title: 'Nombre de zona',
+      title: 'Nombre De Zona',
       input: 'text',
       background: '#141a21',
       color: '#fff',

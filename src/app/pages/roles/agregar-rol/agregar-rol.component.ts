@@ -101,7 +101,7 @@ export class AgregarRolComponent implements OnInit {
         .join('');
 
       Swal.fire({
-        title: '¡Faltan campos obligatorios!',
+        title: '¡Faltan Campos Obligatorios!',
         html: `
             <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
               Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>
@@ -185,7 +185,7 @@ export class AgregarRolComponent implements OnInit {
         .join('');
 
       Swal.fire({
-        title: '¡Faltan campos obligatorios!',
+        title: '¡Faltan Campos Obligatorios!',
         html: `
             <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
               Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>

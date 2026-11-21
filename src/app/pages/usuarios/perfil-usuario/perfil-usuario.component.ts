@@ -27,7 +27,7 @@ type UserFromGetUser = {
 @Component({
   selector: 'app-perfil-usuario',
   templateUrl: './perfil-usuario.component.html',
-  styleUrls: ['./perfil-usuario.component.scss'],
+  styleUrls: ['./perfil-usuario.component.scss', './perfil-usuario.sentinel.scss'],
   standalone: false,
   animations: [routeAnimation],
 })
@@ -56,7 +56,9 @@ export class PerfilUsuarioComponent {
     this.showNombre = user?.nombre ?? '';
     this.showApellidoPaterno = user?.apellidoPaterno ?? '';
     this.showApellidoMaterno = user?.apellidoMaterno ?? '';
-    this.showRol = user?.rolNombre ?? '';
+    const u: any = user;
+    this.showRol =
+      u?.rolNombre ?? u?.nombreRol ?? u?.rol?.nombre ?? (typeof u?.rol === 'string' ? u.rol : '');
 
     this.showImage = this.hasValidFoto(user?.fotoPerfil)
       ? (user!.fotoPerfil as string)
@@ -93,6 +95,150 @@ export class PerfilUsuarioComponent {
       .map((x) => (x != null && x !== 'null' ? String(x).trim() : ''))
       .filter((x) => x.length > 0);
     return parts.length > 0 ? parts.join(' ') : this.SIN_REGISTRO;
+  }
+
+  /** Datos que se revisan para medir qué tan completo está el perfil. */
+  get datosPerfil(): { texto: string; ok: boolean }[] {
+    const u = this.user;
+    const lleno = (v: any) => v != null && v !== 'null' && String(v).trim() !== '';
+    return [
+      { texto: 'Nombre', ok: lleno(this.showNombre) },
+      { texto: 'Apellido Paterno', ok: lleno(this.showApellidoPaterno) },
+      { texto: 'Apellido Materno', ok: lleno(this.showApellidoMaterno) },
+      { texto: 'Teléfono', ok: lleno(u?.telefono) },
+      { texto: 'Correo', ok: lleno(u?.userName) },
+      { texto: 'Rol', ok: lleno(this.showRol) },
+      { texto: 'Foto', ok: this.hasValidFoto(u?.fotoPerfil) },
+      { texto: 'Cliente', ok: lleno(u?.nombreCliente) },
+    ];
+  }
+
+  get datosCapturados(): number {
+    return this.datosPerfil.filter((d) => d.ok).length;
+  }
+
+  /** Lo que falta, en texto: "foto y apellido materno". */
+  get datosFaltantes(): string {
+    // En la oración van en minúscula: 'Te falta: foto y apellido materno.'
+    const f = this.datosPerfil.filter((d) => !d.ok).map((d) => d.texto.toLowerCase());
+    return f.length <= 1 ? f.join('') : f.slice(0, -1).join(', ') + ' y ' + f[f.length - 1];
+  }
+
+  /** Porcentaje de datos del perfil capturados. */
+  get perfilCompleto(): number {
+    if (!this.user) return 0;
+    return Math.round((this.datosCapturados / this.datosPerfil.length) * 100);
+  }
+
+
+
+  // ------------------------------------------------------------------
+  //  Datos derivados para el diseño Sentinel del perfil
+  // ------------------------------------------------------------------
+
+  /** Iniciales del usuario. */
+  get iniciales(): string {
+    const a = String(this.showNombre ?? '').trim()[0] ?? '';
+    const b = String(this.showApellidoPaterno ?? '').trim()[0] ?? '';
+    return (a + b).toUpperCase() || 'U';
+  }
+
+  /** Días desde el alta de la cuenta. */
+  get diasEnSentinel(): number | null {
+    const f = this.user?.fechaCreacion;
+    if (!f || f === 'null') return null;
+    const d = new Date(f).getTime();
+    if (isNaN(d)) return null;
+    return Math.max(0, Math.floor((Date.now() - d) / 86400000));
+  }
+
+  /** 'hace 3 h', 'hace 2 días'… */
+  get ultimoAccesoRelativo(): string {
+    const f = this.user?.ultimoLogin;
+    if (!f || f === 'null') return 'Sin registro';
+    const t = new Date(f).getTime();
+    if (isNaN(t)) return 'Sin registro';
+    const seg = Math.round((t - Date.now()) / 1000);
+    const rtf = new Intl.RelativeTimeFormat('es', { numeric: 'auto' });
+    const abs = Math.abs(seg);
+    if (abs < 60) return rtf.format(seg, 'second');
+    if (abs < 3600) return rtf.format(Math.round(seg / 60), 'minute');
+    if (abs < 86400) return rtf.format(Math.round(seg / 3600), 'hour');
+    if (abs < 2592000) return rtf.format(Math.round(seg / 86400), 'day');
+    return rtf.format(Math.round(seg / 2592000), 'month');
+  }
+
+  /** Nivel del perfil según datos completos. */
+  get nivelPerfil(): { texto: string; tono: 'ok' | 'warn' | 'danger' } {
+    const p = this.perfilCompleto;
+    if (p >= 85) return { texto: 'Completo', tono: 'ok' };
+    if (p >= 50) return { texto: 'Intermedio', tono: 'warn' };
+    return { texto: 'Básico', tono: 'danger' };
+  }
+
+  /** Lista de verificación de la cuenta. */
+  get checklist(): { texto: string; ok: boolean }[] {
+    const u = this.user;
+    const lleno = (v: any) => v != null && v !== 'null' && String(v).trim() !== '';
+    return [
+      { texto: 'Nombre Completo', ok: lleno(this.showNombre) && lleno(this.showApellidoPaterno) },
+      { texto: 'Correo De Acceso', ok: lleno(u?.userName) },
+      { texto: 'Teléfono De Contacto', ok: lleno(u?.telefono) },
+      { texto: 'Foto De Perfil', ok: this.hasValidFoto(u?.fotoPerfil) },
+      { texto: 'Cliente Asignado', ok: lleno(u?.nombreCliente) },
+    ];
+  }
+
+  /** Información del dispositivo de la sesión actual. */
+  readonly sesion = (() => {
+    const ua = navigator.userAgent;
+    const navegador = ua.includes('Edg/')
+      ? 'Microsoft Edge'
+      : ua.includes('OPR/')
+        ? 'Opera'
+        : ua.includes('Chrome/')
+          ? 'Google Chrome'
+          : ua.includes('Firefox/')
+            ? 'Mozilla Firefox'
+            : ua.includes('Safari/')
+              ? 'Safari'
+              : 'Navegador';
+    const sistema = /Windows/.test(ua)
+      ? 'Windows'
+      : /Android/.test(ua)
+        ? 'Android'
+        : /iPhone|iPad/.test(ua)
+          ? 'iOS'
+          : /Mac OS X/.test(ua)
+            ? 'macOS'
+            : /Linux/.test(ua)
+              ? 'Linux'
+              : 'Desconocido';
+    const movil = /Android|iPhone|iPad|Mobile/.test(ua);
+    let zona = '';
+    try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { zona = ''; }
+    return { navegador, sistema, movil, zona: zona || '—' };
+  })();
+
+  /** Copia un dato al portapapeles. */
+  copiar(valor: any, etiqueta: string): void {
+    const v = this.valueOrSinRegistro(valor);
+    if (v === this.SIN_REGISTRO) return;
+    navigator.clipboard?.writeText(v).then(
+      () => this.toastr.success(etiqueta + ' copiado', '', { timeOut: 1400 }),
+      () => this.toastr.error('No se pudo copiar'),
+    );
+  }
+
+  /** Pestaña activa del perfil. */
+  tab: 'info' | 'seguridad' | 'sesion' = 'info';
+
+  /** Fecha corta para 'Miembro desde'. */
+  fechaCorta(value?: string): string {
+    if (!value || value === 'null') return this.SIN_REGISTRO;
+    const d = new Date(value);
+    if (isNaN(d.getTime())) return this.SIN_REGISTRO;
+    return new Intl.DateTimeFormat('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }).format(d);
   }
 
   onAvatarError(): void {

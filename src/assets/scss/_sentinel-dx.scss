@@ -1,0 +1,208 @@
+// =====================================================================
+//  SENTINEL · Editores DevExtreme (text/select/date/number/text-area)
+//  El tema base de DevExtreme es "fluent dark compact"; aquí se ajusta a
+//  los tokens del sistema para que se vean igual en claro y oscuro.
+// =====================================================================
+
+html.dark-theme,
+html.light-theme {
+  .dx-texteditor {
+    font-family: var(--st-font);
+    border-radius: 14px !important;
+
+    &.dx-editor-outlined,
+    &.dx-editor-filled,
+    &.dx-editor-underlined {
+      background: var(--st-surface-2) !important;
+      border: 1px solid var(--st-border) !important;
+      box-shadow: none !important;
+    }
+
+    &.dx-state-hover { border-color: var(--st-border-strong) !important; }
+
+    &.dx-state-focused {
+      border-color: var(--hub, var(--st-brand)) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--hub, var(--st-brand)) 25%, transparent) !important;
+    }
+
+    &.dx-invalid { border-color: var(--st-danger) !important; }
+
+    &.dx-state-disabled { opacity: .55; }
+
+    &::before, &::after { display: none !important; } // líneas de foco del tema fluent
+
+    .dx-texteditor-input {
+      color: var(--st-text) !important;
+      font: 500 14px var(--st-font) !important;
+      min-height: 40px;
+      padding-inline: 12px;
+    }
+
+    .dx-placeholder,
+    .dx-placeholder::before { color: var(--st-muted) !important; }
+
+    .dx-texteditor-buttons-container .dx-button,
+    .dx-dropdowneditor-icon,
+    .dx-clear-button-area .dx-icon-clear,
+    .dx-numberbox-spin-button .dx-icon {
+      background: transparent !important;
+      color: var(--st-text-2) !important;
+      border: 0 !important;
+    }
+  }
+
+  .dx-textarea .dx-texteditor-input { padding-block: 10px; }
+
+  // Listas desplegables, calendario y selector de hora
+  .dx-dropdowneditor-overlay .dx-overlay-content,
+  .dx-selectbox-popup-wrapper .dx-overlay-content,
+  .dx-datebox-wrapper .dx-overlay-content,
+  .dx-popup-wrapper.dx-dropdowneditor-overlay .dx-popup-content {
+    background: var(--st-surface) !important;
+    color: var(--st-text) !important;
+    border: 1px solid var(--st-border) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--st-shadow) !important;
+    overflow: hidden;
+  }
+
+  .dx-list-item { color: var(--st-text) !important; }
+  .dx-list-item.dx-state-hover,
+  .dx-list-item.dx-state-focused { background: var(--st-surface-2) !important; }
+  .dx-list-item.dx-list-item-selected,
+  .dx-list-item.dx-state-active {
+    background: color-mix(in srgb, var(--st-brand) 18%, transparent) !important;
+    color: var(--st-text) !important;
+  }
+
+  .dx-calendar {
+    background: var(--st-surface) !important;
+    color: var(--st-text) !important;
+
+    .dx-calendar-navigator .dx-button { background: transparent !important; color: var(--st-text) !important; border: 0 !important; }
+    .dx-calendar-cell { color: var(--st-text-2) !important; }
+    .dx-calendar-cell.dx-calendar-today span { border-color: var(--st-brand) !important; }
+    .dx-calendar-cell.dx-calendar-selected-date span,
+    .dx-calendar-cell.dx-calendar-selected-date.dx-calendar-today span {
+      background: var(--st-wine) !important;
+      color: #fff !important;
+    }
+    .dx-calendar-cell.dx-calendar-other-view { color: var(--st-muted) !important; }
+  }
+
+  .dx-popup-bottom .dx-button,
+  .dx-datebox-wrapper .dx-toolbar .dx-button {
+    border-radius: 999px !important;
+  }
+  .dx-datebox-wrapper .dx-toolbar .dx-button.dx-button-default {
+    background: var(--st-wine) !important;
+    color: #fff !important;
+  }
+}
+
+// Editor dentro de un contenedor con icono (formularios Sentinel):
+// el contenedor ya pinta borde y fondo.
+.stc-input,
+.st-field {
+  .dx-texteditor {
+    flex: 1;
+    min-width: 0;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    .dx-texteditor-input { padding-inline: 0; }
+  }
+}
+
+.stc-input--area { padding-left: 14px; }
+
+// Filtros con icono a la izquierda (alertas / supervisión en vivo)
+.al-input,
+.mv-input {
+  .dx-texteditor {
+    flex: 1;
+    min-width: 140px;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    .dx-texteditor-input { padding-inline: 0; min-height: 36px; }
+  }
+}
+
+.ro-field .dx-texteditor,
+.ss-f .dx-texteditor { min-width: 150px; }
+
+// Formularios heredados: grupo [icono | editor] con etiqueta flotante
+.perm-ig {
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+
+  .st-dx-field {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+  }
+
+  .st-dx-field > .dx-texteditor {
+    flex: 1;
+    min-width: 0;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+  }
+
+  .input-group-text { border-radius: 14px 0 0 14px !important; }
+}
+
+html.dark-theme,
+html.light-theme {
+  // Etiqueta flotante de DevExtreme
+  .dx-texteditor-label {
+    color: var(--st-muted) !important;
+    .dx-label, .dx-label-before, .dx-label-after { border-color: transparent !important; }
+    .dx-label span { color: var(--st-muted) !important; font: 600 12px var(--st-font) !important; }
+  }
+  .dx-texteditor.dx-state-focused .dx-texteditor-label .dx-label span { color: var(--hub, var(--st-brand)) !important; }
+  .dx-texteditor.dx-editor-outlined.dx-texteditor-with-floating-label .dx-texteditor-input { padding-top: 16px; }
+  .dx-invalid-message .dx-overlay-content {
+    background: var(--st-danger) !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+  }
+}
+
+// Filtros compactos (supervisión / reportes guardados)
+.hist-renta-filtro-fechas .dx-texteditor,
+.st-dx { min-width: 0; }
+
+// DevExtreme pinta su propio placeholder (.dx-placeholder); el nativo se
+// oculta para que no se vea duplicado, y ambos se alinean con el texto.
+html.dark-theme,
+html.light-theme {
+  .dx-texteditor .dx-texteditor-input::placeholder { color: transparent !important; opacity: 0 !important; }
+  .dx-texteditor .dx-placeholder::before { padding-inline: 12px !important; }
+}
+
+.stc-input, .st-field, .al-input, .mv-input {
+  .dx-texteditor .dx-placeholder::before { padding-inline: 0 !important; }
+}
+
+// Editores dentro de un contenedor que ya dibuja borde y fondo
+html.dark-theme,
+html.light-theme {
+  .stc-input, .st-field, .al-input, .mv-input {
+    .dx-texteditor.dx-editor-outlined,
+    .dx-texteditor.dx-editor-outlined.dx-state-hover,
+    .dx-texteditor.dx-editor-outlined.dx-state-focused {
+      flex: 1;
+      min-width: 0;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .dx-texteditor .dx-texteditor-input { padding-inline: 0 !important; }
+  }
+}

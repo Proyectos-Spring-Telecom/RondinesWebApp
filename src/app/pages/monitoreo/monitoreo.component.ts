@@ -3777,7 +3777,7 @@ export class MonitoreoComponent implements OnInit, AfterViewInit, OnDestroy {
       .iw-card__eyebrow {
         font-size: 0.68rem;
         letter-spacing: 0.1em;
-        text-transform: uppercase;
+
         color: #9eb0d8;
       }
       .iw-card__title {
@@ -3812,7 +3812,7 @@ export class MonitoreoComponent implements OnInit, AfterViewInit, OnDestroy {
         border-radius: 999px;
         font-size: 10px;
         letter-spacing: 0.06em;
-        text-transform: uppercase;
+
         line-height: 1.2;
         color: #e8edf6;
         border: 1px solid rgba(255, 255, 255, 0.14);
@@ -3871,7 +3871,7 @@ export class MonitoreoComponent implements OnInit, AfterViewInit, OnDestroy {
       .iw-card__hero-label {
         font-size: 0.68rem;
         letter-spacing: 0.08em;
-        text-transform: uppercase;
+
         color: #9eb0d8;
         line-height: 1.3;
       }
@@ -3922,7 +3922,7 @@ export class MonitoreoComponent implements OnInit, AfterViewInit, OnDestroy {
       .iw-line__label {
         color: #9eb0d8;
         letter-spacing: 0.06em;
-        text-transform: uppercase;
+
         font-size: 0.68rem;
         line-height: 1.35;
         white-space: normal;

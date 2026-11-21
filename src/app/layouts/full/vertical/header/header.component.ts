@@ -33,6 +33,7 @@ const PANEL_ROUTE_FOR_MENU_LEVEL: Record<string, string> = {
 /** Texto secundario del Panel de accesos (no mostrar rutas). */
 const PANEL_SUBTEXT_BY_DISPLAY_NAME: Record<string, string> = {
   Administración: 'Configuración general del sistema y gestión de módulos.',
+  Bitácora: 'Consulta del historial de movimientos del sistema.',
   Usuarios: 'Alta, edición y control de usuarios del sistema.',
   Roles: 'Definición de permisos y niveles de acceso.',
   Arrendadores: 'Monitoreo y gestión de inmuebles y arrendatarios.',
@@ -220,7 +221,7 @@ export class HeaderComponent {
   profiledd: profiledd[] = [
     {
       id: 1,
-      title: 'Perfil de Usuario',
+      title: 'Perfil De Usuario',
       // link: '/',
     },
     {

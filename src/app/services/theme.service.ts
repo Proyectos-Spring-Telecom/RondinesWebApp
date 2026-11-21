@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
 import { CoreService } from './core.service';
 
 export type AppThemeMode = 'light' | 'dark';
@@ -10,22 +11,29 @@ const THEME_STORAGE_KEY = 'inmuebles-app-theme';
 })
 export class ThemeService {
   constructor(private core: CoreService) {
-    // La app SIEMPRE inicia en oscuro. El tema claro solo se activa si el
-    // usuario presiona el botón durante la sesión (no se hereda de visitas
-    // anteriores), por eso aquí se ignora lo guardado en localStorage.
-    this.core.setOptions({ theme: 'dark' });
-    this.persist('dark');
-    this.applyToDocument('dark');
+    // Respeta la última elección del usuario; si no hay, usa la preferencia
+    // del sistema operativo (oscuro por defecto).
+    const prefiereClaro =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-color-scheme: light)').matches;
+    const inicial: AppThemeMode =
+      this.readStoredTheme() ?? (prefiereClaro ? 'light' : 'dark');
+    this.core.setOptions({ theme: inicial });
+    this.applyToDocument(inicial);
   }
 
   getTheme(): AppThemeMode {
     return this.core.getOptions().theme === 'light' ? 'light' : 'dark';
   }
 
+  /** Emite cada vez que cambia el tema (para re-pintar gráficas, mapas, etc.). */
+  readonly cambios$ = new Subject<AppThemeMode>();
+
   setTheme(theme: AppThemeMode): void {
     this.core.setOptions({ theme });
     this.persist(theme);
     this.applyToDocument(theme);
+    this.cambios$.next(theme);
   }
 
   toggle(): AppThemeMode {

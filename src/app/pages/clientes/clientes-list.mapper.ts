@@ -94,15 +94,15 @@ export function urlLogotipoCliente(item: Record<string, unknown>): string {
 
 /** Archivos planos en GET lista/detalle cliente (`string` URL), sin logotipo. */
 const CAMPOS_ARCHIVO_CLIENTE: { key: string; etiqueta: string }[] = [
-  { key: 'constanciaSituacionFiscal', etiqueta: 'Constancia situación fiscal' },
-  { key: 'comprobanteDomicilio', etiqueta: 'Comprobante domicilio' },
-  { key: 'actaConstitutiva', etiqueta: 'Acta constitutiva' },
-  { key: 'licenciaFuncionamiento', etiqueta: 'Licencia de funcionamiento' },
-  { key: 'constanciaProteccionCivil', etiqueta: 'Constancia protección civil' },
-  { key: 'usoSuelo', etiqueta: 'Uso de suelo' },
-  { key: 'planoCatastral', etiqueta: 'Plano catastral' },
-  { key: 'poderRepresentanteLegal', etiqueta: 'Poder representante legal' },
-  { key: 'ineRepresentanteLegal', etiqueta: 'INE representante legal' },
+  { key: 'constanciaSituacionFiscal', etiqueta: 'Constancia Situación Fiscal' },
+  { key: 'comprobanteDomicilio', etiqueta: 'Comprobante Domicilio' },
+  { key: 'actaConstitutiva', etiqueta: 'Acta Constitutiva' },
+  { key: 'licenciaFuncionamiento', etiqueta: 'Licencia De Funcionamiento' },
+  { key: 'constanciaProteccionCivil', etiqueta: 'Constancia Protección Civil' },
+  { key: 'usoSuelo', etiqueta: 'Uso De Suelo' },
+  { key: 'planoCatastral', etiqueta: 'Plano Catastral' },
+  { key: 'poderRepresentanteLegal', etiqueta: 'Poder Representante Legal' },
+  { key: 'ineRepresentanteLegal', etiqueta: 'INE Representante Legal' },
 ];
 
 export interface ClienteArchivoItem {

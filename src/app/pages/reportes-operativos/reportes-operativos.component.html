@@ -1,0 +1,154 @@
+<div class="ro" [style.--hub]="actual.color">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Reportes</span>
+      <h1 class="st-page-head__title">Generador De Reportes</h1>
+      <p class="st-page-head__sub">Reportes automáticos para el cliente y para la nómina, listos para exportar.</p>
+    </div>
+    <div class="st-page-head__actions">
+      <button type="button" class="st-btn" (click)="exportar('excel')">
+        <i-tabler name="file-spreadsheet" class="icon-18"></i-tabler> Excel
+      </button>
+      <button type="button" class="st-btn st-btn--primary" (click)="exportar('pdf')">
+        <i-tabler name="file-type-pdf" class="icon-18"></i-tabler> Descargar PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Selector de reporte -->
+  <section class="ro-pick">
+    @for (r of reportes; track r.id) {
+      <button type="button" class="ro-opt" [class.is-on]="actual.id === r.id" [style.--c]="r.color" (click)="elegir(r)">
+        <span class="ro-opt__icon"><i-tabler [name]="r.icono" class="icon-22 d-flex"></i-tabler></span>
+        <span class="ro-opt__body">
+          <strong>{{ r.titulo }}</strong>
+          <small>{{ r.descripcion }}</small>
+        </span>
+        <i-tabler name="circle-check-filled" class="icon-20 ro-opt__check"></i-tabler>
+      </button>
+    }
+  </section>
+
+  <!-- Filtros -->
+  <section class="st-card ro-filters">
+    <div class="ro-quick">
+      <span>Periodo:</span>
+      <button type="button" class="st-btn st-btn--sm" (click)="rango(1)">Hoy</button>
+      <button type="button" class="st-btn st-btn--sm" (click)="rango(7)">7 Días</button>
+      <button type="button" class="st-btn st-btn--sm" (click)="rango(15)">Quincena</button>
+      <button type="button" class="st-btn st-btn--sm" (click)="rango(30)">30 Días</button>
+    </div>
+    <form class="ro-grid" (ngSubmit)="generar()">
+      <div class="ro-field">
+        <span>Desde</span>
+        <dx-date-box [(value)]="fechaInicio" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [max]="fechaFin" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+      </div>
+      <div class="ro-field">
+        <span>Hasta</span>
+        <dx-date-box [(value)]="fechaFin" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [min]="fechaInicio" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+      </div>
+      <div class="ro-field">
+        <span>Guardia</span>
+        <dx-text-box [(value)]="guardia" placeholder="Todos" [showClearButton]="true" stylingMode="outlined"></dx-text-box>
+      </div>
+      <div class="ro-field">
+        <span>Zona</span>
+        <dx-text-box [(value)]="zona" placeholder="Todas" [showClearButton]="true" stylingMode="outlined"></dx-text-box>
+      </div>
+      <div class="ro-field">
+        <span>Turno</span>
+        <dx-text-box [(value)]="turno" placeholder="Todos" [showClearButton]="true" stylingMode="outlined"></dx-text-box>
+      </div>
+      <button type="submit" class="st-btn st-btn--primary ro-go" [disabled]="cargando">
+        <i-tabler [name]="cargando ? 'loader-2' : 'player-play'" class="icon-18" [class.ro-spin]="cargando"></i-tabler>
+        Generar
+      </button>
+    </form>
+  </section>
+
+  @if (error) {
+    <div class="ro-note"><i-tabler name="plug-connected-x" class="icon-18"></i-tabler> {{ error }}</div>
+  }
+
+  <!-- Resumen + gráfica -->
+  <section class="ro-top">
+    <div class="ro-sum">
+      @for (s of resumen; track s.etiqueta) {
+        <div class="ro-sum__item">
+          <span>{{ s.etiqueta }}</span>
+          <strong>{{ cargando ? '–' : s.valor }}</strong>
+        </div>
+      }
+    </div>
+    <div class="st-card ro-chart">
+      @if (grafica) {
+        <apx-chart
+          [series]="grafica.series"
+          [chart]="grafica.chart"
+          [colors]="grafica.colors"
+          [plotOptions]="grafica.plotOptions"
+          [dataLabels]="grafica.dataLabels"
+          [xaxis]="grafica.xaxis"
+          [grid]="grafica.grid"
+          [tooltip]="grafica.tooltip"
+          [fill]="grafica.fill"
+        ></apx-chart>
+      } @else {
+        <div class="st-empty">
+          <i-tabler name="chart-bar" class="icon-30 d-flex"></i-tabler>
+          {{ cargando ? 'Generando…' : 'Sin datos para graficar en este periodo.' }}
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Detalle -->
+  <section class="st-card ro-table">
+    <dx-data-grid
+      [dataSource]="filas"
+      keyExpr="id"
+      [showBorders]="false"
+      [showColumnLines]="false"
+      [showRowLines]="true"
+      [columnHidingEnabled]="true"
+      [columnAutoWidth]="true"
+      [wordWrapEnabled]="true"
+      [noDataText]="cargando ? 'Generando reporte…' : 'Sin registros en el periodo seleccionado.'"
+    >
+      <dxo-search-panel [visible]="true" [width]="240" placeholder="Buscar en el reporte…"></dxo-search-panel>
+      <dxo-group-panel [visible]="true" emptyPanelText="Arrastra una columna aquí para agrupar"></dxo-group-panel>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+      <dxo-paging [pageSize]="20"></dxo-paging>
+      <dxo-pager [visible]="true" [showInfo]="true" infoText="Página {0} de {1} ({2} registros)"></dxo-pager>
+      <dxo-load-panel [enabled]="false"></dxo-load-panel>
+
+      @for (c of actual.columnas; track c.campo) {
+        <dxi-column
+          [dataField]="c.campo"
+          [caption]="c.titulo"
+          [dataType]="c.tipo === 'number' || c.tipo === 'porcentaje' ? 'number' : 'string'"
+          [cellTemplate]="c.tipo === 'chip' ? 'tpl-chip' : c.tipo === 'evidencia' ? 'tpl-ev' : c.tipo === 'porcentaje' ? 'tpl-pct' : undefined"
+        ></dxi-column>
+      }
+
+      <div *dxTemplate="let cell of 'tpl-chip'">
+        <span class="st-chip st-chip--{{ tono(cell.column.dataField, cell.value) }}">{{ cell.value || '—' }}</span>
+      </div>
+      <div *dxTemplate="let cell of 'tpl-pct'">
+        <span class="ro-pct" [attr.data-t]="tonoPct(cell.value ?? 0)">
+          <span class="ro-pct__bar"><span [style.width.%]="cell.value ?? 0"></span></span>
+          {{ cell.value ?? 0 }}%
+        </span>
+      </div>
+      <div *dxTemplate="let cell of 'tpl-ev'">
+        @if (esUrl(cell.value)) {
+          <a class="ro-ev" [href]="cell.value" target="_blank" rel="noopener">
+            <i-tabler name="photo" class="icon-14"></i-tabler> Ver
+          </a>
+        } @else {
+          <span class="ro-muted">Sin evidencia</span>
+        }
+      </div>
+    </dx-data-grid>
+  </section>
+</div>

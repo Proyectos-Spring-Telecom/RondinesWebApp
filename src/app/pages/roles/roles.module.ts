@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { RolesRoutingModule } from './roles-routing.module';
 import { MatIconModule } from '@angular/material/icon';
-import { DxButtonModule, DxDataGridModule } from 'devextreme-angular';
+import { DxButtonModule, DxDataGridModule, DxTextBoxModule, DxSelectBoxModule, DxDateBoxModule, DxNumberBoxModule, DxTextAreaModule } from 'devextreme-angular';
 import { ListaRolesComponent } from './lista-roles/lista-roles.component';
 import { AgregarRolComponent } from './agregar-rol/agregar-rol.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -17,6 +17,7 @@ import { HasPermissionDirective } from 'src/app/core/haspermission.directive';
     AgregarRolComponent
   ],
   imports: [
+    DxTextBoxModule, DxSelectBoxModule, DxDateBoxModule, DxNumberBoxModule, DxTextAreaModule,
     CommonModule,
     RolesRoutingModule,
     MatIconModule,

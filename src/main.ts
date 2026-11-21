@@ -4,12 +4,14 @@ import { AppComponent } from './app/app.component';
 
 // 👇 REGISTRA TU LICENCIA DE DEVEXTREME ANTES DEL BOOTSTRAP
 import config from 'devextreme/core/config';
-import { locale } from 'devextreme/localization';
+import { loadMessages, locale } from 'devextreme/localization';
+import esMessages from 'devextreme/localization/messages/es.json';
 import { environment } from './environments/environment';
 // import { installInmGridOverflowTooltip } from './app/shared/inm-grid-overflow-tooltip';
 
 // Configurar locale de DevExtreme en español
 // DevExtreme cargará automáticamente los mensajes si están disponibles en node_modules
+loadMessages(esMessages);
 locale('es');
 
 if (environment?.dxLicenseKey) {

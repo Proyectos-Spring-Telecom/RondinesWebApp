@@ -1,0 +1,117 @@
+<div class="ss">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Gestión</span>
+      <h1 class="st-page-head__title">Sesiones Y Accesos</h1>
+      <p class="st-page-head__sub">Quién está conectado, desde dónde y el historial de ingresos al sistema.</p>
+    </div>
+    <div class="st-page-head__actions">
+      <div class="ss-seg">
+        <button type="button" [class.is-on]="pestana === 'activas'" (click)="cambiar('activas')">
+          <i-tabler name="plug-connected" class="icon-16"></i-tabler> Activas
+        </button>
+        <button type="button" [class.is-on]="pestana === 'historial'" (click)="cambiar('historial')">
+          <i-tabler name="history" class="icon-16"></i-tabler> Historial
+        </button>
+      </div>
+    </div>
+  </header>
+
+  @if (pestana === 'activas') {
+    <section class="st-kpis">
+      <div class="st-kpi" style="--kpi-color: #10d9a0">
+        <div class="st-kpi__icon"><i-tabler name="users" class="icon-20 d-flex"></i-tabler></div>
+        <div class="st-kpi__label">Sesiones activas</div>
+        <div class="st-kpi__value">{{ cargando ? '–' : activas.length }}</div>
+      </div>
+      @for (r of porRol; track r.rol) {
+        <div class="st-kpi" style="--kpi-color: var(--st-brand)">
+          <div class="st-kpi__icon"><i-tabler name="user-shield" class="icon-20 d-flex"></i-tabler></div>
+          <div class="st-kpi__label">{{ r.rol }}</div>
+          <div class="st-kpi__value">{{ r.n }}</div>
+        </div>
+      }
+    </section>
+
+    <section class="st-card ss-card">
+      <div class="ss-card__head">
+        <h2><i-tabler name="plug-connected" class="icon-18"></i-tabler> Conectados Ahora</h2>
+        <button type="button" class="st-btn st-btn--sm" (click)="cargarActivas()">
+          <i-tabler name="refresh" class="icon-16"></i-tabler> Actualizar
+        </button>
+      </div>
+
+      @if (error) {
+        <div class="ss-note"><i-tabler name="plug-connected-x" class="icon-18"></i-tabler> No fue posible consultar <code>/sesiones/activas</code>.</div>
+      }
+
+      <div class="ss-grid">
+        @for (s of activas; track s.id) {
+          <article class="ss-item" [class.is-me]="s.actual">
+            <span class="ss-item__icon"><i-tabler [name]="icono(s.dispositivo)" class="icon-22 d-flex"></i-tabler></span>
+            <div class="ss-item__body">
+              <strong>{{ s.usuario }} @if (s.actual) { <span class="st-chip st-chip--brand">Tú</span> }</strong>
+              <small>{{ s.rol }}</small>
+              <dl>
+                <div><dt>IP</dt><dd>{{ s.ip }}</dd></div>
+                <div><dt>Dispositivo</dt><dd>{{ s.dispositivo }}</dd></div>
+                <div><dt>Inicio</dt><dd>{{ s.inicio }}</dd></div>
+                <div><dt>Última Actividad</dt><dd>{{ s.ultimaActividad }}</dd></div>
+              </dl>
+            </div>
+            @if (!s.actual) {
+              <button type="button" class="ss-kill" title="Cerrar sesión" (click)="cerrar(s)">
+                <i-tabler name="power" class="icon-18 d-flex"></i-tabler>
+              </button>
+            }
+          </article>
+        } @empty {
+          <div class="st-empty">
+            <i-tabler name="plug-off" class="icon-30 d-flex"></i-tabler>
+            {{ cargando ? 'Cargando sesiones…' : 'No hay sesiones activas para mostrar.' }}
+          </div>
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="st-card ss-card">
+      <form class="ss-filters" (ngSubmit)="cargarHistorial()">
+        <div class="ss-f"><span>Desde</span><dx-date-box [(value)]="fechaInicio" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [max]="fechaFin" [showClearButton]="true" stylingMode="outlined"></dx-date-box></div>
+        <div class="ss-f"><span>Hasta</span><dx-date-box [(value)]="fechaFin" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [min]="fechaInicio" [showClearButton]="true" stylingMode="outlined"></dx-date-box></div>
+        <div class="ss-f"><span>Usuario</span><dx-text-box [(value)]="usuario" placeholder="Todos" [showClearButton]="true" stylingMode="outlined"></dx-text-box></div>
+        <button type="submit" class="st-btn st-btn--primary" [disabled]="cargandoHist">
+          <i-tabler name="search" class="icon-16"></i-tabler> Consultar
+        </button>
+      </form>
+
+      @if (errorHist) {
+        <div class="ss-note"><i-tabler name="plug-connected-x" class="icon-18"></i-tabler> No fue posible consultar <code>/sesiones/historial</code>.</div>
+      }
+
+      <dx-data-grid
+        [dataSource]="historial"
+        keyExpr="id"
+        [showBorders]="false"
+        [showRowLines]="true"
+        [showColumnLines]="false"
+        [columnHidingEnabled]="true"
+        [columnAutoWidth]="true"
+        [noDataText]="cargandoHist ? 'Consultando…' : 'Sin registros en el periodo.'"
+      >
+        <dxo-search-panel [visible]="true" [width]="220" placeholder="Buscar…"></dxo-search-panel>
+        <dxo-paging [pageSize]="20"></dxo-paging>
+        <dxo-pager [visible]="true" [showInfo]="true" infoText="Página {0} de {1} ({2} registros)"></dxo-pager>
+        <dxo-load-panel [enabled]="false"></dxo-load-panel>
+        <dxi-column dataField="fecha" caption="Fecha"></dxi-column>
+        <dxi-column dataField="usuario" caption="Usuario"></dxi-column>
+        <dxi-column dataField="evento" caption="Evento" cellTemplate="tpl-ev"></dxi-column>
+        <dxi-column dataField="ip" caption="IP"></dxi-column>
+        <dxi-column dataField="dispositivo" caption="Dispositivo"></dxi-column>
+        <dxi-column dataField="motivo" caption="Motivo"></dxi-column>
+        <div *dxTemplate="let c of 'tpl-ev'">
+          <span class="st-chip st-chip--{{ tonoEvento(c.value) }}">{{ c.value }}</span>
+        </div>
+      </dx-data-grid>
+    </section>
+  }
+</div>

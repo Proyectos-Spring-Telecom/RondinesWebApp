@@ -1,0 +1,240 @@
+<div class="rf">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Operación · Incidencias</span>
+      <h1 class="st-page-head__title">{{ title }}</h1>
+      <p class="st-page-head__sub">Registra qué pasó, qué tan grave es, dónde y cuándo ocurrió, con su evidencia.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="incidenciaForm" class="rf-layout" (ngSubmit)="submit()" novalidate>
+    <div class="rf-steps">
+
+      <!-- 1 · Clasificación -->
+      <section class="rf-step" [class.is-done]="pasos[0].ok && pasos[1].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">1</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>category</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Clasificación <b class="rf-req">*</b></h2>
+              <p>¿Qué tipo de incidente fue y qué tan grave es?</p>
+            </div>
+          </header>
+
+          <span class="rf-sublabel">Tipo De Incidencia</span>
+          <div class="rf-states rf-states--5 rf-states--tipo" role="radiogroup" aria-label="Tipo De Incidencia" [class.is-invalid]="invalido('tipo')">
+            @for (t of tipos; track t.valor) {
+              <button type="button" class="rf-state rf-state--brand" role="radio" [attr.aria-checked]="val('tipo') === t.valor" [class.is-on]="val('tipo') === t.valor" (click)="elegir('tipo', t.valor)">
+                <span class="rf-state__ic"><mat-icon>{{ t.icono }}</mat-icon></span>
+                <span>{{ t.texto }}</span>
+                <mat-icon class="rf-state__check">check_circle</mat-icon>
+              </button>
+            }
+          </div>
+          @if (invalido('tipo')) { <small class="rf-err">Selecciona el tipo de incidencia.</small> }
+
+          <span class="rf-sublabel">Nivel De Riesgo</span>
+          <div class="rf-states rf-states--riesgo" role="radiogroup" aria-label="Nivel De Riesgo" [class.is-invalid]="invalido('nivelRiesgo')">
+            @for (r of riesgos; track r.valor) {
+              <button type="button" class="rf-state rf-state--{{ r.tono }}" role="radio" [attr.aria-checked]="val('nivelRiesgo') === r.valor" [class.is-on]="val('nivelRiesgo') === r.valor" (click)="elegir('nivelRiesgo', r.valor)">
+                <span class="rf-state__ic"><mat-icon>{{ r.icono }}</mat-icon></span>
+                <span>{{ r.texto }}</span>
+                <mat-icon class="rf-state__check">check_circle</mat-icon>
+              </button>
+            }
+          </div>
+          @if (invalido('nivelRiesgo')) { <small class="rf-err">Indica el nivel de riesgo.</small> }
+        </div>
+      </section>
+
+      <!-- 2 · Lugar Y Momento -->
+      <section class="rf-step" [class.is-done]="pasos[2].ok && pasos[3].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">2</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>travel_explore</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Lugar Y Momento</h2>
+              <p>Cuándo ocurrió, quién lo reporta y en qué zona.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid rf-grid--3">
+            <div class="rf-field" [class.is-invalid]="invalido('fecha')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>schedule</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="incFecha">Fecha Y Hora <b>*</b></label>
+                  <dx-date-box formControlName="fecha" id="incFecha" type="datetime" placeholder="dd/mm/aaaa hh:mm" displayFormat="dd/MM/yyyy HH:mm" dateSerializationFormat="yyyy-MM-ddTHH:mm:ss" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('fecha')) { <small class="rf-err">Indica cuándo ocurrió.</small> }
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="invalido('guardia')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="incGuardia">Guardia <b>*</b></label>
+                  <dx-text-box formControlName="guardia" id="incGuardia" placeholder="Quién lo reporta" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('guardia')) { <small class="rf-err">Indica el guardia que reporta.</small> }
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="invalido('zona')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>place</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="incZona">Zona <b>*</b></label>
+                  <dx-text-box formControlName="zona" id="incZona" placeholder="Ej. Acceso principal" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('zona')) { <small class="rf-err">Indica la zona.</small> }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Detalle -->
+      <section class="rf-step rf-step--last" [class.is-done]="pasos[4].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">3</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>description</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Detalle Y Seguimiento</h2>
+              <p>Describe lo ocurrido, adjunta la evidencia e indica cómo va su atención.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid">
+            <div class="rf-field" [class.is-invalid]="invalido('descripcion')">
+              <div class="rf-box rf-box--area">
+                <span class="rf-box__ic"><mat-icon>notes</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="incDescripcion">Descripción <b>*</b></label>
+                  <dx-text-area formControlName="descripcion" id="incDescripcion" placeholder="Qué pasó, qué se hizo y quién estuvo involucrado…" valueChangeEvent="input" [minHeight]="96" [autoResizeEnabled]="true" stylingMode="outlined"></dx-text-area>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('descripcion')) { <small class="rf-err">Describe lo ocurrido.</small> }
+            </div>
+
+            <div class="rf-field">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>photo_camera</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="incEvidencia">Evidencia <span class="rf-opt">Opcional</span></label>
+                  <dx-text-box formControlName="evidencia" id="incEvidencia" placeholder="URL de la foto, video o nota de voz" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+            </div>
+          </div>
+
+          <span class="rf-sublabel">Estado De La Incidencia</span>
+          <div class="rf-states rf-states--3" role="radiogroup" aria-label="Estado De La Incidencia">
+            @for (e of estados; track e.valor) {
+              <button type="button" class="rf-state rf-state--{{ e.tono }}" role="radio" [attr.aria-checked]="val('estado') === e.valor" [class.is-on]="val('estado') === e.valor" (click)="elegir('estado', e.valor)">
+                <span class="rf-state__ic"><mat-icon>{{ e.icono }}</mat-icon></span>
+                <span>{{ e.texto }}</span>
+                <mat-icon class="rf-state__check">check_circle</mat-icon>
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== RESUMEN -->
+    <aside class="rf-summary">
+      <div class="rf-summary__card">
+        <header class="rf-summary__head">
+          <div class="rf-summary__brand">
+            <span class="rf-summary__logo"><mat-icon>{{ tipoActual?.icono || 'report' }}</mat-icon></span>
+            <div class="rf-summary__name">
+              <span class="rf-summary__eyebrow">Resumen De La Incidencia</span>
+              <h3 [class.is-empty]="!tipoActual">{{ tipoActual?.texto || 'Sin Tipo' }}</h3>
+            </div>
+          </div>
+          <div class="rf-summary__status">
+            @if (riesgoActual; as r) {
+              <span class="rf-chip rf-chip--{{ r.tono }}"><mat-icon>{{ r.icono }}</mat-icon>Riesgo {{ r.texto }}</span>
+            } @else {
+              <span class="rf-chip"><mat-icon>help_outline</mat-icon>Sin Riesgo</span>
+            }
+            <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+              <span>{{ avance }}<small>%</small></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="rf-tiles">
+          <div class="rf-tile" [class.is-set]="val('fecha')">
+            <span class="rf-tile__ic"><mat-icon>event</mat-icon></span>
+            <small>Cuándo</small>
+            <strong>{{ val('fecha') ? (val('fecha') | date: 'dd MMM · HH:mm') : 'Sin Fecha' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('zona')">
+            <span class="rf-tile__ic"><mat-icon>place</mat-icon></span>
+            <small>Zona</small>
+            <strong>{{ val('zona') || 'Sin Zona' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('guardia')">
+            <span class="rf-tile__ic"><mat-icon>badge</mat-icon></span>
+            <small>Reporta</small>
+            <strong>{{ val('guardia') || 'Sin Guardia' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('evidencia')">
+            <span class="rf-tile__ic"><mat-icon>photo_camera</mat-icon></span>
+            <small>Evidencia</small>
+            <strong>{{ val('evidencia') ? 'Adjunta' : 'Sin Evidencia' }}</strong>
+          </div>
+        </div>
+
+        <div class="rf-mini">
+          <div class="rf-mini__head">
+            <span>Seguimiento</span>
+            @if (estadoActual; as e) { <b class="rf-mini__tag rf-mini__tag--{{ e.tono }}">{{ e.texto }}</b> }
+          </div>
+          <p class="rf-mini__desc" [class.is-empty]="!val('descripcion')">{{ val('descripcion') || 'Aún sin descripción.' }}</p>
+        </div>
+
+        <div class="rf-progress">
+          <div class="rf-progress__top">
+            <span>Captura</span>
+            <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+          </div>
+          <div class="rf-segs">
+            @for (p of pasos; track p.texto) { <span [class.is-ok]="p.ok" [title]="p.texto"></span> }
+          </div>
+          @if (pasosListos < pasos.length) {
+            <div class="rf-pend">
+              @for (p of pasos; track p.texto) {
+                @if (!p.ok) { <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span> }
+              }
+            </div>
+          } @else {
+            <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+          }
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-btn rf-btn--save" [disabled]="loading">
+            <mat-icon>{{ loading ? 'hourglass_top' : 'check' }}</mat-icon>
+            {{ submitButton }}
+          </button>
+          <button type="button" class="rf-btn rf-btn--cancel" (click)="regresar()">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </form>
+</div>

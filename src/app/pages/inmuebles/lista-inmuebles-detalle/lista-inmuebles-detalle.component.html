@@ -1,5 +1,5 @@
 <div class="inm-detalle" *ngIf="row">
-  <nav class="inm-detalle__tabs" aria-label="Secciones del inmueble">
+  <nav class="inm-detalle__tabs" aria-label="Secciones Del Inmueble">
     <button type="button" class="inm-detalle__tab" [class.inm-detalle__tab--active]="detalleTab === 0"
       [class.inm-detalle__tab--loading]="tabEstaCargando(0)" [disabled]="cargandoTabPanel"
       (click)="cambiarTab(0)">
@@ -41,7 +41,7 @@
     </div>
 
     <div class="inm-zonas-toolbar" *ngIf="zonas.length && totalLocales()">
-      <label class="inm-zonas-toolbar__label" for="inm-filtro-local">Buscar local</label>
+      <label class="inm-zonas-toolbar__label" for="inm-filtro-local">Buscar Local</label>
       <input id="inm-filtro-local" type="search" class="inm-zonas-toolbar__input" [(ngModel)]="filtroLocal"
         placeholder="Local, estatus, renta, mantenimiento o giro…" autocomplete="off" />
       <span class="inm-zonas-toolbar__hint" *ngIf="filtroLocal.trim()">

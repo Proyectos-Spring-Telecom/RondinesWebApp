@@ -19,6 +19,11 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es-MX';
+
+// Datos de idioma español (fechas "lunes 3 de marzo") para pipes con locale 'es'.
+registerLocaleData(localeEs, 'es');
 
 // icons
 import { TablerIconsModule } from 'angular-tabler-icons';

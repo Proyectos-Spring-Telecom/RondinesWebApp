@@ -1,0 +1,87 @@
+<div [@routeAnimation] class="card card--panel perm-wrapper">
+    <header class="perm-head" role="region" aria-label="Sección: Supervisión">
+        <div class="perm-head__icon" aria-hidden="true">
+            <mat-icon>monitor_heart</mat-icon>
+        </div>
+
+        <div class="perm-head__text">
+            <span class="eyebrow">Sección</span>
+            <h2>Supervisión</h2>
+        </div>
+
+        <nav class="perm-head__crumbs" aria-label="Ruta">
+            <span class="crumb">Operación</span>
+            <span class="sep">/</span>
+            <span class="crumb active">Supervisión</span>
+        </nav>
+    </header>
+
+    <div class="surface">
+        <form [formGroup]="filtrosForm" class="hist-renta-filtros-panel w-100 mb-3">
+            <div class="hist-renta-filtros-panel__grid hist-renta-filtros-panel__grid--mes">
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="supGuardia">Guardia</label>
+                    <dx-text-box class="st-dx" id="supGuardia" formControlName="guardia" placeholder="Filtrar por guardia" stylingMode="outlined"></dx-text-box>
+                </div>
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="supZona">Zona</label>
+                    <dx-text-box class="st-dx" id="supZona" formControlName="zona" placeholder="Filtrar por zona" stylingMode="outlined"></dx-text-box>
+                </div>
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="supTurno">Turno</label>
+                    <dx-select-box class="st-dx" id="supTurno" formControlName="turno" [items]="[{ valor: '', texto: 'Todos' }, { valor: 'Matutino', texto: 'Matutino' }, { valor: 'Vespertino', texto: 'Vespertino' }, { valor: 'Nocturno', texto: 'Nocturno' }]" valueExpr="valor" displayExpr="texto" placeholder="Selecciona…" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
+                </div>
+                <div class="hist-renta-filtros-panel__accion">
+                    <button type="button" (click)="aplicarFiltros()" mat-flat-button class="bg-primary">
+                        <i class="fa fa-filter"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="d-flex flex-wrap gap-10 justify-content-end w-100 mb-2">
+            <button type="button" (click)="limpiarCampos()" mat-flat-button class="bg-success">
+                <i class="fa fa-eraser"></i> Limpiar
+            </button>
+            <button type="button" (click)="toggleExpandGroups()" mat-flat-button class="bg-warn">
+                <i [class]="autoExpandAllGroups ? 'fa fa-expand' : 'fa fa-compress'" aria-hidden="true"></i>
+                {{ autoExpandAllGroups ? ' Contraer Grupos' : ' Expandir Grupos' }}
+            </button>
+        </div>
+
+        <div class="mt-3">
+            <dx-data-grid id="gridContainer" class="inm-data-grid" [columnHidingEnabled]="true" [showBorders]="true"
+                [hoverStateEnabled]="false" [showColumnLines]="false" [showRowLines]="true"
+                [rowAlternationEnabled]="true" [dataSource]="listaSupervision" [keyExpr]="'id'"
+                [remoteOperations]="{ paging: true }" [width]="'100%'" [paging]="{ pageSize: pageSize }" [pager]="{ 
+                                showPageSizeSelector: true, 
+                                allowedPageSizes: [50], 
+                                showInfo: true,
+                                infoText: 'Página {0} de {1}', 
+                                visible: true 
+                            }" (onPageIndexChanged)=" onPageIndexChanged($event)"
+                (onOptionChanged)="onGridOptionChanged($event)">
+                <dxo-search-panel [visible]="true" [width]="200" placeholder="Buscar..."></dxo-search-panel>
+                <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[20]" [showInfo]="true"></dxo-pager>
+                <dxo-group-panel [emptyPanelText]="mensajeAgrupar" [visible]="true"></dxo-group-panel>
+                <dxo-filter-row [visible]="showFilterRow"></dxo-filter-row>
+                <dxo-header-filter [visible]="showHeaderFilter"></dxo-header-filter>
+                <dxo-grouping #expand [autoExpandAll]="autoExpandAllGroups"></dxo-grouping>
+                <dxi-column caption="Acciones" cellTemplate="acciones" alignment="center" [width]="140"></dxi-column>
+                <dxi-column dataField="tipo" caption="Tipo" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="descripcion" caption="Descripción" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="estado" caption="Estado" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="guardia" caption="Guardia" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="zona" caption="Zona" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="turno" caption="Turno" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="prioridad" caption="Prioridad" alignment="center" dataType="string"></dxi-column>
+                <div *dxTemplate="let row of 'acciones'" class="d-flex gap-3 justify-content-center">
+                    <button class="btnAcciones" title="Reasignar" (click)="reasignar(row.data)">
+                        <i class="fa fa-user-plus"></i>
+                    </button>
+                </div>
+                <dxo-export [enabled]="false"></dxo-export>
+            </dx-data-grid>
+        </div>
+    </div>
+</div>

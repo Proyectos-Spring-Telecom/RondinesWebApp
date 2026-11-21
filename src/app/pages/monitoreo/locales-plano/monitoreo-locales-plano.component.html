@@ -1,7 +1,7 @@
 <div class="pos-shell pos-principal" *ngIf="context">
   <div class="pos-principal-grid">
     <!-- Card 1: lista locales / “mesas” -->
-    <section class="pos-card pos-card-lista" aria-label="Lista de locales">
+    <section class="pos-card pos-card-lista" aria-label="Lista De Locales">
       <header class="pos-card-head">
         <mat-icon>storefront</mat-icon>
         <span>Locales</span>
@@ -27,7 +27,7 @@
           [class.active]="filtroEstado === f"
           (click)="filtroEstado = $any(f)"
         >
-          {{ f === 'TODOS' ? 'Todos' : f === 'VACIOS' ? 'Vacíos' : f === 'OCUPADOS' ? 'Ocupados' : 'En pago' }}
+          {{ f === 'TODOS' ? 'Todos' : f === 'VACIOS' ? 'Vacíos' : f === 'OCUPADOS' ? 'Ocupados' : 'En Pago' }}
         </button>
       </div>
 
@@ -72,7 +72,7 @@
         <div class="pos-zoom-bar">
           <button type="button" class="btn btn-sm" (click)="zoomOut()">−</button>
           <button type="button" class="btn btn-sm" (click)="zoomIn()">+</button>
-          <button type="button" class="btn btn-sm" (click)="nuevaZona()">Nueva zona</button>
+          <button type="button" class="btn btn-sm" (click)="nuevaZona()">Nueva Zona</button>
         </div>
       </header>
 
@@ -154,7 +154,7 @@
       </div>
 
       <div class="sin-zona-strip" *ngIf="mesasSinZona.length">
-        <div class="sin-zona-titulo">Sin zona</div>
+        <div class="sin-zona-titulo">Sin Zona</div>
         <div class="sin-zona-grid">
           <div
             class="sin-zona-item"
@@ -181,7 +181,7 @@
     </section>
 
     <!-- Card 3: PIN -->
-    <section class="pos-card pos-card-pin" aria-label="PIN y acciones">
+    <section class="pos-card pos-card-pin" aria-label="PIN Y Acciones">
       <div class="pin-brand">
         <img src="assets/images/logos/markerCliente.png" alt="" class="pin-logo" />
         <h3 class="pin-sucursal">{{ nombreSucursal }}</h3>
@@ -201,10 +201,10 @@
           Comanda
         </button>
         <button type="button" class="btn btn-sm w-100 mb-2" [disabled]="bloquearBotonesCambioMeseroYMesa || selectedIds.size === 0">
-          Cambiar mesa
+          Cambiar Mesa
         </button>
         <button type="button" class="btn btn-sm w-100 mb-2" [disabled]="bloquearBotonesCambioMeseroYMesa || selectedIds.size === 0">
-          Cambiar mesero
+          Cambiar Mesero
         </button>
         <button type="button" class="btn btn-sm w-100" (click)="onSalir()">Salir</button>
       </div>
