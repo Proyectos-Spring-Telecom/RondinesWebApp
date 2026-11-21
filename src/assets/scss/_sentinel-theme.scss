@@ -1,0 +1,371 @@
+// =====================================================================
+//  SENTINEL · Sistema de diseño (tokens claro / oscuro)
+//  Se carga al final de styles.scss para tener la última palabra sobre
+//  los tokens heredados de la plantilla.
+// =====================================================================
+
+:root {
+  // Marca
+  // Paleta institucional: vino #681330 + carbón #1c252e / #141a21
+  --st-wine: #681330;
+  --st-wine-2: #8c1c43;
+  --st-wine-3: #b3264f;
+  --st-charcoal: #1c252e;
+  --st-charcoal-2: #141a21;
+  --st-brand: #681330;          // vino (en oscuro se aclara para legibilidad)
+  --st-brand-2: #22d3ee;        // cian de acento
+  --st-brand-grad: linear-gradient(135deg, #4a0d22 0%, #681330 45%, #b3264f 100%);
+  --st-brand-grad-soft: linear-gradient(135deg, rgba(104, 19, 48, .18), rgba(179, 38, 79, .10));
+
+  // Semánticos
+  --st-ok: #10d9a0;
+  --st-warn: #ffb020;
+  --st-danger: #ff5d73;
+  --st-info: #38bdf8;
+  --st-pink: #f472b6;
+
+  // Forma
+  --st-radius-sm: 10px;
+  --st-radius: 16px;
+  --st-radius-lg: 24px;
+  --st-radius-pill: 999px;
+
+  // Layout del shell
+  --st-bar-h: 64px;
+  --st-dock-h: 84px;
+  --st-gap: 16px;
+
+  --st-font: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
+  --st-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+// ---------------------------------------------------------------- OSCURO
+html.dark-theme {
+  --st-brand: #e0587f;          // vino aclarado: texto/iconos sobre carbón
+  --st-brand-grad-soft: linear-gradient(135deg, rgba(104, 19, 48, .45), rgba(179, 38, 79, .14));
+  --st-bg: #141a21;
+  --st-bg-glow-1: rgba(104, 19, 48, .45);
+  --st-bg-glow-2: rgba(34, 211, 238, .08);
+  --st-surface: #1c252e;
+  --st-surface-2: #232e39;
+  --st-surface-3: #2c3946;
+  --st-glass: rgba(28, 37, 46, .8);
+  --st-border: rgba(255, 255, 255, .08);
+  --st-border-strong: rgba(255, 255, 255, .16);
+  --st-text: #eef1f4;
+  --st-text-2: #aab4bf;
+  --st-muted: #7a8794;
+  --st-shadow: 0 18px 50px -12px rgba(0, 0, 0, .65);
+  --st-shadow-sm: 0 6px 20px -8px rgba(0, 0, 0, .6);
+  --st-ring: 0 0 0 3px rgba(224, 88, 127, .35);
+
+  // Puente con Angular Material / plantilla
+  --mat-sys-primary: #e0587f;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-background: var(--st-bg);
+  --mat-sys-surface: var(--st-surface);
+  --mat-sys-surface-container: var(--st-surface);
+  --mat-sys-surface-container-low: var(--st-surface);
+  --mat-sys-surface-container-high: var(--st-surface-2);
+  --mat-sys-on-surface: var(--st-text);
+  --mat-sys-on-background: var(--st-text);
+  --mat-sys-on-surface-variant: var(--st-text-2);
+  --mat-sys-outline: var(--st-border-strong);
+  --mat-sys-outline-variant: var(--st-border);
+}
+
+// ----------------------------------------------------------------- CLARO
+html.light-theme {
+  --st-bg: #f4f5f7;
+  --st-bg-glow-1: rgba(104, 19, 48, .12);
+  --st-bg-glow-2: rgba(34, 211, 238, .10);
+  --st-surface: #ffffff;
+  --st-surface-2: #f1f3f5;
+  --st-surface-3: #e5e9ed;
+  --st-glass: rgba(255, 255, 255, .78);
+  --st-border: rgba(28, 37, 46, .10);
+  --st-border-strong: rgba(28, 37, 46, .2);
+  --st-text: #1c252e;
+  --st-text-2: #4a5662;
+  --st-muted: #7d8893;
+  --st-shadow: 0 18px 50px -16px rgba(20, 26, 33, .28);
+  --st-shadow-sm: 0 6px 18px -8px rgba(20, 26, 33, .22);
+  --st-ring: 0 0 0 3px rgba(104, 19, 48, .22);
+
+  --mat-sys-primary: #681330;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #681330;
+  --mat-sys-background: var(--st-bg);
+  --mat-sys-surface: var(--st-surface);
+  --mat-sys-surface-container: var(--st-surface);
+  --mat-sys-surface-container-low: var(--st-surface);
+  --mat-sys-surface-container-high: var(--st-surface-2);
+  --mat-sys-on-surface: var(--st-text);
+  --mat-sys-on-background: var(--st-text);
+  --mat-sys-on-surface-variant: var(--st-text-2);
+  --mat-sys-outline: var(--st-border-strong);
+  --mat-sys-outline-variant: var(--st-border);
+}
+
+// ---------------------------------------------------------------- BASE
+html.dark-theme body,
+html.light-theme body {
+  background: var(--st-bg);
+  color: var(--st-text);
+  font-family: var(--st-font);
+}
+
+body .mat-typography,
+body.mat-typography {
+  font-family: var(--st-font);
+}
+
+// Tarjetas genéricas de la plantilla y Bootstrap alineadas al tema
+html.dark-theme,
+html.light-theme {
+  .card {
+    --bs-card-bg: var(--st-surface);
+    --bs-card-color: var(--st-text);
+    --bs-card-border-color: var(--st-border);
+    border-radius: var(--st-radius);
+  }
+
+  .mat-mdc-card {
+    border-radius: var(--st-radius) !important;
+    border: 1px solid var(--st-border);
+    background: var(--st-surface);
+  }
+
+  ::selection {
+    background: rgba(179, 38, 79, .35);
+  }
+}
+
+// Scrollbar fino y con acento
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--st-surface-3, #333) transparent;
+}
+
+// ------------------------------------------------------------ UTILIDADES
+.st-card {
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius-lg);
+  box-shadow: var(--st-shadow-sm);
+  color: var(--st-text);
+}
+
+.st-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--st-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  &--ok { background: color-mix(in srgb, var(--st-ok) 16%, transparent); color: var(--st-ok); }
+  &--warn { background: color-mix(in srgb, var(--st-warn) 18%, transparent); color: var(--st-warn); }
+  &--danger { background: color-mix(in srgb, var(--st-danger) 16%, transparent); color: var(--st-danger); }
+  &--info { background: color-mix(in srgb, var(--st-info) 16%, transparent); color: var(--st-info); }
+  &--brand { background: color-mix(in srgb, var(--st-brand) 18%, transparent); color: var(--st-brand); }
+  &--muted { background: var(--st-surface-2); color: var(--st-text-2); }
+}
+
+html.light-theme .st-chip {
+  &--ok { color: #059669; }
+  &--warn { color: #b45309; }
+  &--danger { color: #e11d48; }
+  &--info { color: #0369a1; }
+  &--brand { color: #681330; }
+}
+
+.st-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+
+  &--pulse {
+    box-shadow: 0 0 0 0 currentColor;
+    animation: st-pulse 1.8s infinite;
+  }
+}
+
+@keyframes st-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.st-grad-text {
+  background: var(--st-brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--st-radius-pill);
+  border: 1px solid var(--st-border);
+  background: var(--st-surface-2);
+  color: var(--st-text);
+  font: 600 14px/1 var(--st-font);
+  cursor: pointer;
+  transition: transform .15s var(--st-ease), box-shadow .2s, background .2s;
+  text-decoration: none;
+
+  &:hover { transform: translateY(-1px); background: var(--st-surface-3); }
+  &:focus-visible { outline: none; box-shadow: var(--st-ring); }
+
+  &--primary {
+    border: 0;
+    color: #fff;
+    background: var(--st-brand-grad);
+    box-shadow: 0 10px 24px -10px rgba(104, 19, 48, .8);
+    &:hover { background: var(--st-brand-grad); filter: brightness(1.08); }
+  }
+
+  &--danger {
+    border: 0;
+    color: #fff;
+    background: linear-gradient(135deg, #ff5d73, #ff8a4c);
+  }
+
+  &--ghost { background: transparent; }
+  &--sm { height: 32px; padding: 0 12px; font-size: 13px; }
+}
+
+// Encabezado de página reutilizable
+.st-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  &__eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+
+    color: var(--st-brand);
+  }
+
+  &__title {
+    margin: 4px 0 0;
+    font: 800 clamp(22px, 3vw, 30px)/1.15 var(--st-font);
+    color: var(--st-text);
+  }
+
+  &__sub {
+    margin: 6px 0 0;
+    color: var(--st-text-2);
+    font-size: 14px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+// Rejilla de KPIs
+.st-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--st-gap);
+}
+
+.st-kpi {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: var(--st-radius-lg);
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  color: var(--st-text);
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--kpi-color, var(--st-brand));
+    opacity: .14;
+    filter: blur(6px);
+  }
+
+  &__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--kpi-color, var(--st-brand));
+    background: color-mix(in srgb, var(--kpi-color, var(--st-brand)) 16%, transparent);
+  }
+
+  &__label { margin-top: 14px; font-size: 13px; color: var(--st-text-2); font-weight: 600; }
+  &__value { font: 800 30px/1.1 var(--st-font); margin-top: 4px; }
+  &__foot { margin-top: 8px; font-size: 12px; color: var(--st-muted); }
+}
+
+// Estado vacío
+.st-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 36px 16px;
+  color: var(--st-muted);
+  font-size: 14px;
+}
+
+// Swal adaptado al tema
+html.light-theme .swal2-popup { background: #fff !important; color: var(--st-text) !important; }
+.swal2-popup { border-radius: var(--st-radius-lg) !important; font-family: var(--st-font) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+// Controles segmentados (Activas/Historial, Mapa/Lista, Pendientes…):
+// icono y texto centrados en alto y ancho.
+.ss-seg, .mv-seg, .al-seg, .ro-seg {
+  display: inline-flex;
+  align-items: center;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  i-tabler, svg {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+}
+
+// Botones e iconos de encabezado en general
+.st-btn i-tabler, .st-page-head__actions i-tabler { display: inline-flex; align-items: center; }

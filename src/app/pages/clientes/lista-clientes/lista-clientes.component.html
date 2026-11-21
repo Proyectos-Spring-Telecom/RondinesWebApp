@@ -98,7 +98,7 @@
                 <dxi-column dataField="telefonoEncargado" caption="Teléfono Encargado" alignment="center"></dxi-column>
                 <dxi-column dataField="correoEncargado" caption="Email Encargado" alignment="center"></dxi-column>
                 <dxi-column dataField="direccionCompleta" caption="Dirección"></dxi-column>
-                <dxi-column dataField="etiquetaBusqueda" caption="Texto (búsqueda)" [visible]="false" [allowSorting]="false"></dxi-column>
+                <dxi-column dataField="etiquetaBusqueda" caption="Texto (Búsqueda)" [visible]="false" [allowSorting]="false"></dxi-column>
                 <dxo-export [enabled]="false" [allowExportSelectedData]="true" [texts]="{
                     exportAll: 'Exportar todos los datos a Excel', exportSelectedRows: 'Exportar filas seleccionadas a Excel' }">
                 </dxo-export>
@@ -131,21 +131,21 @@
                         </span>
                     </div>
                 </div>
-                <div *dxTemplate="let row of 'acciones'" class="d-flex gap-3 justify-content-center">
+                <div *dxTemplate="let row of 'acciones'" class="st-acts">
                     <div *appHasPermission="'2'">
-                        <button valueExpr="id" id="actualizarButton" class="btnAcciones"
+                        <button valueExpr="id" id="actualizarButton" type="button" class="btnAcciones st-act st-act--edit" title="Editar" aria-label="Editar"
                             (click)="actualizarCliente(row.data); $event.stopPropagation()">
-                            <i class="fa fa-edit"></i>
+                            <mat-icon class="st-act__ic">edit_square</mat-icon><span class="st-act__lbl">Editar</span>
                         </button>
                     </div>
                     <div *appHasPermission="'4'">
                         @if (row.data.estatus === 0) {
-                        <button id="pinButton" class="btnAcciones" (click)="activar(row.data); $event.stopPropagation()">
-                            <i class="fa fa-arrow-up"></i>
+                        <button id="pinButton" type="button" class="btnAcciones st-act st-act--on" title="Activar" aria-label="Activar" (click)="activar(row.data); $event.stopPropagation()">
+                            <mat-icon class="st-act__ic">toggle_on</mat-icon><span class="st-act__lbl">Activar</span>
                         </button>
                         } @else {
-                        <button id="deleteButton" class="btnAcciones" (click)="desactivar(row.data); $event.stopPropagation()">
-                            <i class="fa fa-arrow-down"></i>
+                        <button id="deleteButton" type="button" class="btnAcciones st-act st-act--off" title="Desactivar" aria-label="Desactivar" (click)="desactivar(row.data); $event.stopPropagation()">
+                            <mat-icon class="st-act__ic">toggle_off</mat-icon><span class="st-act__lbl">Desactivar</span>
                         </button>
                         }
                     </div>

@@ -1,0 +1,33 @@
+// Estilos del formulario: src/assets/scss/_sentinel-opform.scss (compartidos por
+// todos los formularios de Operación).
+
+// SweetAlert (se conserva el ajuste existente de títulos y textos)
+::ng-deep div:where(.swal2-container) h2:where(.swal2-title) {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--swal2-title-padding);
+  font-size: 1.875em;
+  font-weight: 600;
+  text-align: center;
+  text-transform: none;
+  overflow-wrap: break-word;
+  cursor: initial;
+  color: white;
+}
+
+::ng-deep div:where(.swal2-container) div:where(.swal2-html-container) {
+  z-index: 1;
+  justify-content: center;
+  margin: 0;
+  padding: var(--swal2-html-container-padding);
+  overflow: auto;
+  font-size: 1.125em;
+  font-weight: normal;
+  line-height: normal;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  cursor: initial;
+  color: #d9d9d9;
+}

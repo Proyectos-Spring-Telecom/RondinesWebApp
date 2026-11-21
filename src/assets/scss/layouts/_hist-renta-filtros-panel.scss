@@ -1,9 +1,7 @@
-/* Panel de filtros por fechas — histórico de pagos y reportes relacionadossss */
-
+/* Panel de filtros — histórico / reportes / listados */
 .hist-renta-filtro-fechas__label {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
-  /* text-transform: uppercase; */
   color: #94a3b8;
   margin-bottom: 0.25rem;
 }
@@ -29,7 +27,10 @@
 
 .hist-renta-filtros-panel__accion {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   justify-content: stretch;
+  align-items: center;
 }
 
 .hist-renta-filtros-panel__accion .mat-mdc-unelevated-button,
@@ -49,6 +50,21 @@
   color: #f1f5f9;
   color-scheme: dark;
   box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.35);
+}
+
+.hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-control::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-control::-webkit-input-placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-control::-moz-placeholder {
+  color: #94a3b8;
+  opacity: 1;
 }
 
 .hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-control:focus,
@@ -116,6 +132,10 @@ html.dark-theme .hist-renta-filtros-panel .hist-renta-filtro-fechas__input.form-
 
   .hist-renta-filtros-panel__grid--mes {
     grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+
+  .hist-renta-filtros-panel__grid--cinco {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
   }
 
   .hist-renta-filtros-panel__accion {

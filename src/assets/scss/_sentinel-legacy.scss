@@ -1,0 +1,504 @@
+// =====================================================================
+//  SENTINEL · Re-skin de las pantallas heredadas
+//  Las páginas existentes usan .perm-wrapper / .perm-head / .surface,
+//  formularios .perm-ig, botones .button-success/.button-danger y grids
+//  DevExtreme. Aquí se adaptan al sistema de diseño (claro y oscuro) sin
+//  tocar cada plantilla.
+// =====================================================================
+
+.st-shell {
+  // --------------------------------------------------------- Panel base
+  .perm-wrapper.card--panel,
+  .perm-wrapper.card {
+    --panel-bg: var(--st-surface);
+    --fg: var(--st-text);
+    --muted: var(--st-text-2);
+    --bd: var(--st-border);
+    background: var(--st-surface);
+    color: var(--st-text);
+    border: 1px solid var(--st-border);
+    border-radius: var(--st-radius-lg);
+    box-shadow: var(--st-shadow-sm);
+    overflow: visible;
+  }
+
+  // Encabezado de sección: degradado de marca en lugar del bloque vino
+  .perm-head {
+    padding: 22px 24px;
+    border-radius: var(--st-radius-lg) var(--st-radius-lg) 0 0;
+    background:
+      radial-gradient(420px 160px at 100% 0%, rgba(34, 211, 238, .18), transparent 70%),
+      var(--st-brand-grad-soft),
+      var(--st-surface);
+    border-bottom: 1px solid var(--st-border);
+
+    &::after { display: none; }
+  }
+
+  .perm-head__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--st-brand-grad);
+    box-shadow: 0 10px 24px -10px rgba(104, 19, 48, .9);
+    border: 0;
+
+    mat-icon, .mat-icon { color: #fff; }
+  }
+
+  .perm-head .eyebrow,
+  .perm-wrapper .perm-head__text .eyebrow {
+    color: var(--st-brand);
+    font-weight: 800;
+    letter-spacing: .12em;
+    font-size: 11px;
+
+  }
+
+  .perm-head h2,
+  .perm-wrapper .perm-head__text > h2,
+  .perm-wrapper .perm-head__text > h3 {
+    color: var(--st-text);
+    font: 800 clamp(20px, 2.4vw, 26px)/1.15 var(--st-font);
+    letter-spacing: -.01em;
+  }
+
+  .perm-head__crumbs {
+    position: relative;
+    z-index: 1;
+    padding: 6px 12px;
+    border-radius: var(--st-radius-pill);
+    background: var(--st-surface-2);
+    border: 1px solid var(--st-border);
+    color: var(--st-text-2);
+    font-size: 12px;
+    font-weight: 600;
+
+    .crumb { color: var(--st-text-2); background: transparent; }
+    .crumb.active { color: var(--st-brand); font-weight: 800; }
+    .sep { color: var(--st-muted); }
+  }
+
+  .surface {
+    background: transparent;
+    color: var(--st-text);
+    padding: 20px 24px 24px;
+  }
+
+  // ---------------------------------------------------------- Botones
+  .pageWrapper {
+    .mat-mdc-button-base.bg-secondary,
+    .mat-mdc-button-base.bg-success,
+    .mat-mdc-button-base.bg-warn,
+    .mat-mdc-button-base.bg-primary,
+    .mat-mdc-button-base.bg-error,
+    .button-success,
+    .button-danger {
+      height: 42px !important;
+      padding: 0 18px !important;
+      border-radius: var(--st-radius-pill) !important;
+      border: 0 !important;
+      color: #fff !important;
+      font: 700 14px/1 var(--st-font) !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform .15s var(--st-ease), filter .2s, box-shadow .2s;
+
+      &:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+      &:disabled { opacity: .5; cursor: not-allowed; }
+      .mdc-button__label { color: #fff !important; display: inline-flex; gap: 8px; align-items: center; }
+    }
+
+    // Acción principal (Agregar / Guardar)
+    .mat-mdc-button-base.bg-secondary,
+    .mat-mdc-button-base.bg-primary,
+    .button-success {
+      background: var(--st-brand-grad) !important;
+      box-shadow: 0 10px 24px -12px rgba(104, 19, 48, .9);
+    }
+
+    // Secundarias
+    .mat-mdc-button-base.bg-success {
+      background: linear-gradient(135deg, #10d9a0, #0ea5a4) !important;
+    }
+
+    .mat-mdc-button-base.bg-warn {
+      background: linear-gradient(135deg, #ffb020, #ff8a4c) !important;
+    }
+
+    .mat-mdc-button-base.bg-error,
+    .button-danger {
+      background: linear-gradient(135deg, #ff5d73, #ff8a4c) !important;
+    }
+  }
+
+  // Botones de acción en filas
+  .btnAcciones {
+    --size: 34px;
+    border-radius: 11px;
+    border: 1px solid transparent !important;
+    transition: transform .15s, filter .2s;
+  }
+
+  #actualizarButton:not(.st-act) {
+    background: color-mix(in srgb, var(--st-brand) 16%, transparent) !important;
+    color: var(--st-brand) !important;
+  }
+
+  #deleteButton:not(.st-act) {
+    background: color-mix(in srgb, var(--st-danger) 16%, transparent) !important;
+    color: var(--st-danger) !important;
+  }
+
+  #pinButton:not(.st-act) {
+    background: color-mix(in srgb, var(--st-ok) 16%, transparent) !important;
+    color: var(--st-ok) !important;
+  }
+
+  // ----------------------------------------------------- Formularios
+  .perm-form-nc {
+    .perm-label {
+      color: var(--st-text-2);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .perm-ig {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: none;
+
+      .input-group-text {
+        background: var(--st-surface-2) !important;
+        border: 1px solid var(--st-border) !important;
+        border-right: 0 !important;
+        color: var(--st-brand) !important;
+      }
+
+      .form-control,
+      .form-select,
+      .form-floating select.form-control {
+        background: var(--st-surface-2) !important;
+        border: 1px solid var(--st-border) !important;
+        color: var(--st-text) !important;
+        font-family: var(--st-font);
+        box-shadow: none !important;
+
+        &:focus {
+          border-color: var(--st-brand) !important;
+          box-shadow: var(--st-ring) !important;
+        }
+      }
+
+      .form-floating > label { color: var(--st-muted) !important; }
+      .form-floating > label::after { background: transparent !important; }
+    }
+  }
+
+  // --------------------------------------------------- DevExtreme grid
+  .dx-datagrid {
+    background: transparent;
+    color: var(--st-text);
+    font-family: var(--st-font);
+  }
+
+  .dx-datagrid-headers,
+  .inm-data-grid .dx-datagrid-headers {
+    background: var(--st-surface-2) !important;
+    color: var(--st-text-2) !important;
+    border-bottom: 1px solid var(--st-border) !important;
+    border-radius: 14px 14px 0 0;
+
+    .dx-header-row > td {
+      font-size: 12px !important;
+      font-weight: 800;
+      letter-spacing: .04em;
+
+      color: var(--st-text-2);
+    }
+  }
+
+  .dx-datagrid-borders > .dx-datagrid-headers,
+  .dx-datagrid-borders > .dx-datagrid-rowsview,
+  .dx-datagrid-borders > .dx-datagrid-total-footer {
+    border-color: var(--st-border) !important;
+  }
+
+  .dx-datagrid-rowsview {
+    background: var(--st-surface) !important;
+
+    .dx-row { border-color: var(--st-border) !important; }
+    .dx-data-row > td { color: var(--st-text); font-size: 13px !important; }
+    .dx-row-alt > td,
+    .dx-row-alt.dx-row:not(.dx-row-removed) { background-color: color-mix(in srgb, var(--st-surface-2) 60%, transparent) !important; }
+    .dx-data-row:hover > td { background-color: color-mix(in srgb, var(--st-brand) 6%, transparent) !important; }
+    .dx-group-row { background: var(--st-surface-2) !important; color: var(--st-text) !important; }
+  }
+
+  .dx-datagrid-filter-row,
+  .dx-datagrid-filter-row td { background: var(--st-surface) !important; }
+
+  .dx-datagrid-header-panel {
+    background: transparent !important;
+    border-bottom: 0 !important;
+    padding-bottom: 8px;
+  }
+
+  .dx-datagrid-group-panel .dx-group-panel-message { color: var(--st-muted) !important; }
+
+  .dx-texteditor.dx-editor-filled,
+  .dx-texteditor.dx-editor-outlined,
+  .dx-searchbox {
+    background: var(--st-surface-2) !important;
+    border-color: var(--st-border) !important;
+    border-radius: 12px !important;
+
+    .dx-texteditor-input { color: var(--st-text) !important; }
+    .dx-placeholder { color: var(--st-muted) !important; }
+  }
+
+  .dx-datagrid-pager,
+  .dx-pager {
+    border-top: 0 !important;
+    color: var(--st-text-2) !important;
+
+    .dx-page { border-radius: 10px; color: var(--st-text-2); }
+    .dx-page.dx-selection,
+    .dx-page-size.dx-selection {
+      background: var(--st-brand) !important;
+      color: #fff !important;
+    }
+    .dx-info { color: var(--st-muted) !important; }
+  }
+
+  .dx-pager .dx-pages .dx-page.dx-selection,
+  .dx-pager .dx-page-sizes .dx-page-size.dx-selection {
+    background: var(--st-brand) !important;
+    border-color: var(--st-brand) !important;
+    color: #fff !important;
+  }
+
+  .dx-datagrid-nodata { color: var(--st-muted) !important; }
+
+  .dx-header-filter,
+  .dx-datagrid .dx-column-indicators .dx-sort { color: var(--st-muted) !important; }
+}
+
+// Tema claro: el CSS base de DevExtreme es oscuro; reforzar textos y menús
+html.light-theme {
+  .dx-overlay-content,
+  .dx-popup-normal,
+  .dx-dropdowneditor-overlay .dx-overlay-content,
+  .dx-context-menu .dx-submenu {
+    background: #fff !important;
+    color: var(--st-text) !important;
+    border-color: var(--st-border) !important;
+  }
+
+  .dx-list-item,
+  .dx-menu-item,
+  .dx-checkbox-text,
+  .dx-texteditor-input,
+  .dx-treeview-item { color: var(--st-text) !important; }
+
+  .dx-list-item.dx-state-hover,
+  .dx-menu-item.dx-state-hover { background: var(--st-surface-2) !important; }
+
+  .dx-datagrid .dx-link,
+  .dx-datagrid .dx-icon { color: var(--st-text-2); }
+
+  .dx-checkbox-icon { border-color: var(--st-border-strong) !important; }
+
+  .swal2-title,
+  div:where(.swal2-container) h2:where(.swal2-title) { color: var(--st-text) !important; }
+  div:where(.swal2-container) div:where(.swal2-html-container) { color: var(--st-text-2) !important; }
+}
+
+// Responsive del encabezado heredado
+@media (max-width: 720px) {
+  .st-shell {
+    .perm-head {
+      padding: 16px;
+      grid-template-columns: auto 1fr;
+    }
+    .perm-head__crumbs { display: none; }
+    .surface { padding: 14px; }
+    .pageWrapper .button-success,
+    .pageWrapper .button-danger { width: 100%; justify-content: center; }
+  }
+}
+
+// Tema claro: los estilos de cada componente ponen el título del
+// encabezado en blanco y desaparece sobre fondo claro. Solo se corrige el
+// color en claro; el diseño del encabezado no se toca.
+html.light-theme .st-shell .perm-wrapper .perm-head .perm-head__text {
+  h2, h3 { color: var(--st-text) !important; -webkit-text-fill-color: currentColor !important; }
+}
+
+// =====================================================================
+// Encabezado de las pantallas heredadas con el mismo estilo que las
+// pantallas nuevas (.st-page-head): sin bloque de color ni icono; la
+// sección (primer elemento de la ruta) arriba en vino y el título grande
+// debajo. El contenido (.surface) pasa a ser la tarjeta.
+// =====================================================================
+html.dark-theme,
+html.light-theme {
+  .st-shell .perm-wrapper.card--panel,
+  .st-shell .perm-wrapper.card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .st-shell .perm-wrapper > .perm-head {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "eb"
+      "title";
+    row-gap: 4px;
+    padding: 0 0 20px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    &::before, &::after { display: none !important; }
+
+    > .perm-head__icon { display: none !important; }
+
+    > .perm-head__text {
+      grid-area: title;
+      display: block;
+
+      .eyebrow { display: none !important; }
+
+      h2, h3 {
+        margin: 0 !important;
+        font: 800 clamp(22px, 3vw, 30px)/1.15 var(--st-font) !important;
+        color: var(--st-text) !important;
+        -webkit-text-fill-color: currentColor !important;
+        letter-spacing: -.01em;
+      }
+    }
+
+    // La ruta se convierte en el "eyebrow": solo la sección, en vino
+    > .perm-head__crumbs {
+      grid-area: eb;
+      display: block !important;
+      justify-self: start;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+
+      .crumb {
+        display: none;
+        padding: 0 !important;
+        background: none !important;
+        border: 0 !important;
+      }
+
+      .crumb:first-child {
+        display: inline !important;
+        font: 700 12px/1.2 var(--st-font) !important;
+        letter-spacing: .12em;
+
+        color: var(--st-brand) !important;
+      }
+
+      .sep { display: none !important; }
+    }
+  }
+
+  // El contenido queda como tarjeta, igual que en las pantallas nuevas
+  .st-shell .perm-wrapper > .surface {
+    background: var(--st-surface) !important;
+    border: 1px solid var(--st-border);
+    border-radius: var(--st-radius-lg);
+    box-shadow: var(--st-shadow-sm);
+  }
+}
+
+// Relleno interno más compacto y parejo en la tarjeta de contenido
+html.dark-theme,
+html.light-theme {
+  .st-shell .perm-wrapper > .surface { padding: 28px !important; }
+  .st-shell .perm-wrapper > .surface > .perm-form-nc {
+    padding: 0 !important;
+    > form { padding: 0 !important; }
+  }
+}
+
+@media (max-width: 720px) {
+  html.dark-theme,
+  html.light-theme {
+    .st-shell .perm-wrapper > .surface { padding: 12px !important; }
+  }
+}
+
+// =====================================================================
+// Botones Guardar / Cancelar de todos los formularios: más grandes,
+// esquinas menos redondeadas, Guardar en verde y Cancelar en rojo.
+// (.button-success / .button-danger en formularios heredados y el pie
+// del panel de catálogos).
+// =====================================================================
+html.dark-theme,
+html.light-theme {
+  .st-shell .pageWrapper .button-success,
+  .st-shell .pageWrapper .button-danger,
+  .stc-form__foot .st-btn {
+    height: 48px !important;
+    min-width: 140px;
+    padding: 0 26px !important;
+    border-radius: 12px !important;
+    border: 0 !important;
+    font: 800 15px/1 var(--st-font) !important;
+    color: #fff !important;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .st-shell .pageWrapper .button-success,
+  .stc-form__foot .st-btn--primary {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    box-shadow: 0 12px 26px -14px rgba(5, 150, 105, .95) !important;
+  }
+
+  .st-shell .pageWrapper .button-danger,
+  .stc-form__foot .st-btn:not(.st-btn--primary) {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    box-shadow: 0 12px 26px -14px rgba(220, 38, 38, .95) !important;
+  }
+
+  .st-shell .pageWrapper .button-success:hover:not(:disabled),
+  .st-shell .pageWrapper .button-danger:hover:not(:disabled),
+  .stc-form__foot .st-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+}
+
+@media (max-width: 720px) {
+  html.dark-theme,
+  html.light-theme {
+    .st-shell .pageWrapper .button-success,
+    .st-shell .pageWrapper .button-danger,
+    .stc-form__foot .st-btn { height: 50px !important; min-width: 0; flex: 1; }
+  }
+}
+
+// Iconos tabler dentro de Guardar / Cancelar alineados al texto
+.st-shell .pageWrapper .button-success i-tabler,
+.st-shell .pageWrapper .button-danger i-tabler {
+  display: inline-flex;
+  align-items: center;
+}

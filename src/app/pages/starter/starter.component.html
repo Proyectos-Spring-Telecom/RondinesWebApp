@@ -1,138 +1,191 @@
-<!-- ============================================================== -->
-<!-- Simple four boxes Row -->
-<!-- ============================================================== -->
-<mat-card class="cardWithShadow">
-  <mat-card-content>
-    <mat-card-title>Sample Page</mat-card-title>
-    <mat-card-subtitle class=" m-b-10">This is test page</mat-card-subtitle>
-
-    <div class="d-flex flex-wrap gap-10">
-      <button mat-flat-button>Primary</button>
-      <button mat-flat-button class="bg-success">Successdawda</button>
-      <button mat-flat-button class="bg-secondary">Secondary</button>
-      <button mat-flat-button class="bg-warning">Warning</button>
-      <button mat-flat-button class="bg-error">Error</button>
-      <button mat-flat-button class="bg-light-primary text-primary">
-        Light Primary
-      </button>
-      <button mat-flat-button class="bg-light-success text-success">
-        Light Success
-      </button>
-      <button mat-flat-button class="bg-light-secondary text-secondary">
-        Light Secondary
-      </button>
-      <button mat-flat-button class="bg-light-warning text-warning">
-        Light Warning
-      </button>
-      <button mat-flat-button class="bg-light-error text-error">
-        Light Error
-      </button>
-    </div>
-
-    <div class="d-flex flex-wrap gap-10 m-t-12">
-      <button mat-raised-button>Basic</button>
-      <button mat-stroked-button>Basic</button>
-      <button mat-button>Basic</button>
-      <button mat-icon-button aria-label="Example icon button with a vertical three dot icon">
-        <mat-icon>more_vert</mat-icon>
-      </button>
-      <button mat-fab aria-label="Example icon button with a delete icon">
-        <mat-icon>delete</mat-icon>
-      </button>
-      <button mat-mini-fab aria-label="Example icon button with a menu icon">
-        <mat-icon>menu</mat-icon>
-      </button>
-      <button mat-fab extended>
-        <mat-icon>favorite</mat-icon>
-        Basic
-      </button>
-    </div>
-  </mat-card-content>
-</mat-card>
-
-<mat-card class="cardWithShadow">
-  <mat-card-header>
-    <mat-card-title class="m-b-0">Ordrinary Form</mat-card-title>
-  </mat-card-header>
-  <mat-card-content class="b-t-1">
-    <form>
-      <!-- input -->
-      <mat-label class=" f-w-500 m-b-8 d-block">Email</mat-label>
-      <mat-form-field appearance="outline" class="w-100" color="primary">
-        <input matInput />
-        <mat-hint> We'll never share your email with anyone else.</mat-hint>
-      </mat-form-field>
-      <!-- input -->
-      <mat-label class=" f-w-500 m-b-8 d-block m-t-12">Password</mat-label>
-      <mat-form-field appearance="outline" class="w-100" color="primary">
-        <input matInput type="password" />
-      </mat-form-field>
-      <!-- input -->
-      <mat-checkbox color="primary">Check Me Out!</mat-checkbox>
-      <div class="m-t-12">
-        <button mat-flat-button color="primary">Submit</button>
+<div class="cm">
+  <!-- HERO -->
+  <section class="cm-hero">
+    <div class="cm-hero__text">
+      <span class="st-chip st-chip--ok"><span class="st-dot st-dot--pulse"></span> Operación en vivo · {{ turno }}</span>
+      <h1>{{ saludo }}{{ nombre ? ', ' + nombre : '' }}.</h1>
+      <p>
+        Este es el pulso de tu operación hoy. Revisa rondines, incidencias y accesos
+        sin esperar al reporte de fin de turno.
+      </p>
+      <div class="cm-hero__meta">
+        <span><i-tabler name="calendar" class="icon-16"></i-tabler> {{ ahora | date: "EEEE d 'de' MMMM" : '' : 'es' }}</span>
+        @if (ultimaActualizacion) {
+          <span><i-tabler name="refresh" class="icon-16"></i-tabler> Actualizado {{ ultimaActualizacion | date: 'HH:mm:ss' }}</span>
+        }
+        <button type="button" class="st-btn st-btn--sm" (click)="cargar()" [disabled]="cargando">
+          <i-tabler name="refresh" class="icon-16" [class.cm-spin]="cargando"></i-tabler> Actualizar
+        </button>
       </div>
-    </form>
-  </mat-card-content>
-</mat-card>
+    </div>
 
-<mat-card class="cardWithShadow">
-  <mat-card-content>
-    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-      <!--- Note that these columns can be defined in any order.
-          The actual rendered columns are set as a property on the row definition" -->
+    <div class="cm-ring" [style.background]="anilloEstilo">
+      <div class="cm-ring__inner">
+        <strong>{{ cumplimiento }}<small>%</small></strong>
+        <span>Cumplimiento de rondines</span>
+      </div>
+    </div>
+  </section>
 
-      <!-- Position Column -->
-      <ng-container matColumnDef="position">
-        <th mat-header-cell *matHeaderCellDef>No.</th>
-        <td mat-cell *matCellDef="let element">{{ element.position }}</td>
-      </ng-container>
+  <!-- KPIs -->
+  <section class="st-kpis cm-section">
+    @for (k of kpis; track k.etiqueta; let i = $index) {
+      <a class="st-kpi cm-kpi" [routerLink]="k.ruta" [style.--kpi-color]="k.color" [style.animation-delay.ms]="i * 60">
+        <div class="st-kpi__icon"><i-tabler [name]="k.icono" class="icon-22 d-flex"></i-tabler></div>
+        <div class="st-kpi__label">{{ k.etiqueta }}</div>
+        <div class="st-kpi__value">{{ cargando ? '–' : k.valor }}</div>
+        <div class="st-kpi__foot">{{ k.pie }}</div>
+        <i-tabler name="arrow-up-right" class="icon-18 cm-kpi__go"></i-tabler>
+      </a>
+    } @empty {
+      @for (s of [1, 2, 3, 4]; track s) {
+        <div class="st-kpi cm-skeleton"></div>
+      }
+    }
+  </section>
 
-      <!-- Name Column -->
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>Name</th>
-        <td mat-cell *matCellDef="let element">{{ element.name }}</td>
-      </ng-container>
+  <div class="cm-grid cm-section">
+    <!-- Alertas -->
+    <section class="st-card cm-panel cm-panel--alerts">
+      <header class="cm-panel__head">
+        <div>
+          <h2><i-tabler name="bell-ringing" class="icon-20"></i-tabler> Alertas</h2>
+          <p>Incumplimientos de rondín e incidencias críticas</p>
+        </div>
+        <span class="st-chip" [class.st-chip--danger]="alertas.length" [class.st-chip--ok]="!alertas.length">
+          {{ alertas.length }} Activas
+        </span>
+      </header>
+      <ul class="cm-alerts">
+        @for (a of alertas; track $index) {
+          <li>
+            <a [routerLink]="a.ruta" class="cm-alert" [attr.data-nivel]="a.nivel">
+              <span class="cm-alert__icon"><i-tabler [name]="a.icono" class="icon-18 d-flex"></i-tabler></span>
+              <span class="cm-alert__body">
+                <strong>{{ a.titulo }}</strong>
+                <small>{{ a.detalle }}</small>
+              </span>
+              <time>{{ a.hora }}</time>
+            </a>
+          </li>
+        } @empty {
+          <li class="st-empty">
+            <i-tabler name="shield-check" class="icon-30 d-flex cm-ok"></i-tabler>
+            Todo en orden. No hay alertas en este momento.
+          </li>
+        }
+      </ul>
+    </section>
 
-      <!-- Weight Column -->
-      <ng-container matColumnDef="weight">
-        <th mat-header-cell *matHeaderCellDef>Weight</th>
-        <td mat-cell *matCellDef="let element">{{ element.weight }}</td>
-      </ng-container>
+    <!-- Acciones rápidas -->
+    <section class="st-card cm-panel">
+      <header class="cm-panel__head">
+        <div>
+          <h2><i-tabler name="bolt" class="icon-20"></i-tabler> Acciones Rápidas</h2>
+          <p>Lo que más se hace en un turno</p>
+        </div>
+      </header>
+      <div class="cm-actions">
+        @for (a of accionesRapidas; track a.ruta) {
+          <a class="cm-action" [routerLink]="a.ruta" [style.--c]="a.color">
+            <span><i-tabler [name]="a.icono" class="icon-22 d-flex"></i-tabler></span>
+            {{ a.titulo }}
+          </a>
+        }
+      </div>
+    </section>
+  </div>
 
-      <!-- Symbol Column -->
-      <ng-container matColumnDef="symbol">
-        <th mat-header-cell *matHeaderCellDef>Symbol</th>
-        <td mat-cell *matCellDef="let element">{{ element.symbol }}</td>
-      </ng-container>
+  <div class="cm-grid cm-grid--charts cm-section">
+    <section class="st-card cm-panel">
+      <header class="cm-panel__head">
+        <div>
+          <h2><i-tabler name="map-pins" class="icon-20"></i-tabler> Rondines Por Zona</h2>
+          <p>Completados contra pendientes</p>
+        </div>
+        <a routerLink="/rondines" class="st-btn st-btn--sm st-btn--ghost">Ver Todos</a>
+      </header>
+      @if (barras) {
+        <apx-chart
+          [series]="barras.series"
+          [chart]="barras.chart"
+          [colors]="barras.colors"
+          [plotOptions]="barras.plotOptions"
+          [xaxis]="barras.xaxis"
+          [yaxis]="barras.yaxis"
+          [grid]="barras.grid"
+          [legend]="barras.legend"
+          [dataLabels]="barras.dataLabels"
+          [tooltip]="barras.tooltip"
+          [theme]="barras.theme"
+        ></apx-chart>
+      } @else {
+        <div class="st-empty cm-chart-empty">
+          <i-tabler name="chart-bar-off" class="icon-30 d-flex"></i-tabler>
+          {{ cargando ? 'Cargando…' : 'Aún no hay rondines registrados.' }}
+        </div>
+      }
+    </section>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-    </table>
-  </mat-card-content>
-</mat-card>
+    <section class="st-card cm-panel">
+      <header class="cm-panel__head">
+        <div>
+          <h2><i-tabler name="chart-donut-3" class="icon-20"></i-tabler> Incidencias Por Tipo</h2>
+          <p>Frecuencia de anomalías reportadas</p>
+        </div>
+      </header>
+      @if (donut) {
+        <apx-chart
+          [series]="donut.series"
+          [labels]="donut.labels"
+          [chart]="donut.chart"
+          [colors]="donut.colors"
+          [stroke]="donut.stroke"
+          [plotOptions]="donut.plotOptions"
+          [legend]="donut.legend"
+          [dataLabels]="donut.dataLabels"
+          [tooltip]="donut.tooltip"
+          [theme]="donut.theme"
+        ></apx-chart>
+      } @else {
+        <div class="st-empty cm-chart-empty">
+          <i-tabler name="chart-donut-off" class="icon-30 d-flex"></i-tabler>
+          {{ cargando ? 'Cargando…' : 'Sin incidencias registradas.' }}
+        </div>
+      }
+    </section>
+  </div>
 
-<mat-card class="cardWithShadow">
-  <mat-card-header>
-    <mat-card-title class="m-b-0">Chip</mat-card-title>
-  </mat-card-header>
-  <mat-card-content class="b-t-1">
-    <mat-chip-set aria-label="Dog selection">
-      <mat-chip>
-        <img matChipAvatar src="https://material.angular.io/assets/img/examples/shiba1.jpg"
-          alt="Photo of a Shiba Inu" />
-        Dog one
-      </mat-chip>
-      <mat-chip>
-        <img matChipAvatar src="https://material.angular.io/assets/img/examples/shiba1.jpg"
-          alt="Photo of a Shiba Inu" />
-        Dog two
-      </mat-chip>
-      <mat-chip>
-        <img matChipAvatar src="https://material.angular.io/assets/img/examples/shiba1.jpg"
-          alt="Photo of a Shiba Inu" />
-        Dog three
-      </mat-chip>
-    </mat-chip-set>
-  </mat-card-content>
-</mat-card>
+  <!-- Últimas incidencias -->
+  <section class="st-card cm-panel cm-section">
+    <header class="cm-panel__head">
+      <div>
+        <h2><i-tabler name="activity" class="icon-20"></i-tabler> Actividad Reciente</h2>
+        <p>Últimas incidencias registradas por los guardias</p>
+      </div>
+      <a routerLink="/incidencias" class="st-btn st-btn--sm st-btn--ghost">Ver Bitácora Completa</a>
+    </header>
+    <div class="cm-feed">
+      @for (i of ultimasIncidencias; track i.id) {
+        <div class="cm-feed__row">
+          <span class="cm-feed__dot" [attr.data-nivel]="nivelClase(i.nivelRiesgo)"></span>
+          <div class="cm-feed__main">
+            <strong>{{ i.tipo }}</strong>
+            <small>{{ i.descripcion }}</small>
+          </div>
+          <div class="cm-feed__meta">
+            <span><i-tabler name="map-pin" class="icon-14"></i-tabler> {{ i.zona }}</span>
+            <span><i-tabler name="user" class="icon-14"></i-tabler> {{ i.guardia }}</span>
+          </div>
+          <span class="st-chip st-chip--{{ nivelClase(i.nivelRiesgo) }}">{{ i.nivelRiesgo }}</span>
+          <time>{{ i.fecha }}</time>
+        </div>
+      } @empty {
+        <div class="st-empty">
+          <i-tabler name="inbox" class="icon-30 d-flex"></i-tabler>
+          {{ cargando ? 'Cargando actividad…' : 'Sin actividad reciente.' }}
+        </div>
+      }
+    </div>
+  </section>
+</div>

@@ -1,0 +1,444 @@
+// =====================================================================
+//  SENTINEL · Formularios en "fichas" + filtros de grid + acciones
+//  Cada campo es una ficha: etiqueta pequeña arriba, chip de icono a la
+//  derecha y el editor DevExtreme debajo, sin caja, con una línea que se
+//  ilumina en vino al enfocarse. Aplica a los formularios heredados
+//  (.perm-form-nc) y al panel de los catálogos (.stc-form).
+// =====================================================================
+
+@mixin st-ficha {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "lbl ic"
+    "field field"
+    "msg msg";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 14px 16px 12px;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--st-surface-2) 70%, transparent), var(--st-surface-2));
+  border: 1px solid var(--st-border);
+  transition: border-color .2s, box-shadow .25s, transform .2s var(--st-ease);
+
+  // línea inferior animada
+  &::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, #681330, #b3264f, #e0587f);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--st-ease);
+  }
+
+  &:hover { border-color: var(--st-border-strong); }
+
+  &:focus-within {
+    border-color: color-mix(in srgb, var(--st-brand) 55%, transparent);
+    box-shadow: 0 14px 30px -18px rgba(104, 19, 48, .8);
+    &::after { transform: scaleX(1); }
+  }
+
+  &:has(.ng-invalid.ng-touched) {
+    border-color: color-mix(in srgb, var(--st-danger) 60%, transparent);
+    &::after { transform: scaleX(1); background: var(--st-danger); }
+  }
+}
+
+@mixin st-ficha-label {
+  grid-area: lbl;
+  margin: 0 !important;
+  font: 800 11px/1.2 var(--st-font) !important;
+  letter-spacing: .08em;
+
+  color: var(--st-text-2) !important;
+}
+
+@mixin st-ficha-icono {
+  grid-area: ic;
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  display: grid !important;
+  place-items: center;
+  color: var(--st-brand) !important;
+  background: color-mix(in srgb, var(--st-brand) 13%, transparent) !important;
+  transition: background .25s, color .25s;
+
+  mat-icon, .mat-icon, i-tabler, svg {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 18px !important;
+    line-height: 18px !important;
+    margin: 0 !important;
+    color: inherit !important;
+  }
+}
+
+@mixin st-ficha-editor {
+  .dx-texteditor,
+  .dx-texteditor.dx-editor-outlined,
+  .dx-texteditor.dx-editor-outlined.dx-state-hover,
+  .dx-texteditor.dx-editor-outlined.dx-state-focused {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  // La etiqueta flotante sobra: la ficha ya tiene su etiqueta
+  .dx-texteditor-label { display: none !important; }
+
+  .dx-texteditor .dx-texteditor-input {
+    min-height: 38px;
+    padding: 2px 0 6px !important;
+    font: 600 15px var(--st-font) !important;
+    color: var(--st-text) !important;
+  }
+
+  .dx-texteditor .dx-placeholder::before { padding: 2px 0 6px !important; }
+  .dx-texteditor-buttons-container { margin-right: -6px; }
+}
+
+html.dark-theme,
+html.light-theme {
+  // ---------------------------------------- Formularios heredados
+  .perm-form-nc {
+    .row > [class*="col"]:has(> .perm-ig) {
+      @include st-ficha;
+
+      > .perm-label { @include st-ficha-label; }
+
+      > .perm-ig {
+        display: contents !important;
+
+        > .input-group-text { @include st-ficha-icono; }
+
+        > .st-dx-field {
+          grid-area: field;
+          min-width: 0;
+          display: block;
+        }
+
+        // botones extra dentro del grupo (ver contraseña, etc.)
+        > :not(.input-group-text):not(.st-dx-field) { grid-area: msg; }
+      }
+
+      > :not(.perm-label):not(.perm-ig) { grid-area: msg; }
+
+      &:focus-within > .perm-ig > .input-group-text {
+        color: #fff !important;
+        background: var(--st-brand-grad) !important;
+      }
+
+      @include st-ficha-editor;
+    }
+
+    // Bootstrap mete gutter en padding; en fichas se usa margen interno
+    .row.g-4 { --bs-gutter-x: 1rem; --bs-gutter-y: 1rem; }
+    .row > [class*="col"]:has(> .perm-ig) { margin-top: 0; }
+  }
+
+  // Campos con botón de ver contraseña posicionado dentro del campo
+  .perm-form-nc .st-dx-field.position-relative > button,
+  .perm-form-nc .st-dx-field.position-relative > .btn {
+    top: 50% !important;
+    transform: translateY(-50%);
+  }
+
+  // ------------------------------------------- Panel de catálogos
+  .stc-form .stc-f:has(> .stc-input) {
+    @include st-ficha;
+
+    > .stc-label { @include st-ficha-label; b { color: var(--st-danger); } }
+
+    > .stc-input {
+      display: contents !important;
+
+      > i-tabler {
+        @include st-ficha-icono;
+        display: flex !important;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px;
+        align-items: center;
+        justify-content: center;
+        svg { display: block; }
+      }
+      > .dx-texteditor { grid-area: field; }
+    }
+
+    > .stc-err, > .stc-help { grid-area: msg; }
+
+    &:focus-within > .stc-input > i-tabler {
+      color: #fff !important;
+      background: var(--st-brand-grad) !important;
+    }
+
+    @include st-ficha-editor;
+  }
+
+  // Ficha de coordenadas (dos editores)
+  .stc-form .stc-f--full:has(.stc-coords-row) {
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: var(--st-surface-2);
+    border: 1px solid var(--st-border);
+  }
+}
+
+// Fichas sin icono (el catálogo admite campos sin icono)
+.stc-form .stc-f:has(> .stc-input):not(:has(> .stc-input > i-tabler)) {
+  grid-template-areas: "lbl lbl" "field field" "msg msg";
+}
+
+@media (max-width: 720px) {
+  html.dark-theme,
+  html.light-theme {
+    .perm-form-nc .row > [class*="col"]:has(> .perm-ig),
+    .stc-form .stc-f:has(> .stc-input) {
+      padding: 12px 14px 10px;
+      border-radius: 16px;
+    }
+  }
+}
+
+// =====================================================================
+//  Grids: fila de filtros sin "tarjetas"
+// =====================================================================
+html.dark-theme,
+html.light-theme {
+  .dx-datagrid .dx-datagrid-filter-row,
+  .dx-datagrid .dx-datagrid-filter-row td {
+    background: transparent !important;
+  }
+
+  .dx-datagrid .dx-datagrid-filter-row td { padding: 4px 6px !important; }
+
+  .dx-datagrid .dx-datagrid-filter-row .dx-texteditor,
+  .dx-datagrid .dx-datagrid-filter-row .dx-texteditor.dx-editor-outlined,
+  .dx-datagrid .dx-datagrid-filter-row .dx-texteditor.dx-editor-filled,
+  .dx-datagrid .dx-datagrid-filter-row .dx-texteditor.dx-state-hover,
+  .dx-datagrid .dx-datagrid-filter-row .dx-texteditor.dx-state-focused {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .dx-datagrid .dx-datagrid-filter-row .dx-texteditor.dx-state-focused {
+    box-shadow: inset 0 -2px 0 var(--st-brand) !important;
+  }
+
+  .dx-datagrid .dx-datagrid-filter-row .dx-texteditor-input {
+    min-height: 32px;
+    font-size: 13px !important;
+  }
+
+  .dx-datagrid .dx-datagrid-filter-row .dx-menu,
+  .dx-datagrid .dx-datagrid-filter-row .dx-menu-item,
+  .dx-datagrid .dx-datagrid-filter-row .dx-editor-with-menu .dx-menu {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .dx-datagrid .dx-datagrid-filter-row .dx-icon-search,
+  .dx-datagrid .dx-datagrid-filter-row .dx-menu .dx-icon { color: var(--st-muted) !important; }
+}
+
+// =====================================================================
+//  Acciones por fila: bandeja con botones de icono
+// =====================================================================
+.st-acts {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--st-surface-2);
+  border: 1px solid var(--st-border);
+  margin: 0 auto;
+
+  // los envoltorios de permisos (*appHasPermission) no deben romper la fila
+  > div { display: contents; }
+}
+
+.st-shell .st-act,
+.st-act {
+  --c: var(--st-brand);
+  position: relative;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  display: grid !important;
+  place-items: center;
+  cursor: pointer;
+  color: var(--c) !important;
+  background: transparent !important;
+  transition: background .2s, color .2s, transform .15s var(--st-ease);
+
+  .st-act__ic {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 20px;
+  }
+
+  // texto solo para lectores de pantalla (el title muestra el tooltip)
+  .st-act__lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  &:hover {
+    color: #fff !important;
+    background: var(--c) !important;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); }
+
+  &--edit { --c: var(--st-brand); }
+  &--off { --c: var(--st-danger); }
+  &--on { --c: var(--st-ok); }
+}
+
+// Separador fino entre botones
+.st-acts .st-act + .st-act,
+.st-acts > div + div .st-act {
+  box-shadow: -3px 0 0 -2px var(--st-border);
+}
+
+// Botón de acción heredado sin la clase nueva (Inmuebles, etc.)
+.st-shell .btnAcciones:not(.st-act) {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px !important;
+  display: inline-grid;
+  place-items: center;
+}
+
+@media (pointer: coarse) {
+  .st-act { width: 40px !important; height: 40px !important; }
+}
+
+// Los estilos heredados usan #id con !important; aquí se ganan por especificidad.
+html.dark-theme,
+html.light-theme {
+  .st-acts {
+    #actualizarButton.st-act,
+    #deleteButton.st-act,
+    #pinButton.st-act {
+      background: transparent !important;
+      border: 0 !important;
+      color: var(--c) !important;
+      filter: none !important;
+
+      &:hover {
+        background: var(--c) !important;
+        color: #fff !important;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
+// Distribución de las fichas: rejilla con separación real (el gutter de
+// Bootstrap es padding y la ficha lo ocupa) y responsive automático.
+// ---------------------------------------------------------------------
+html.dark-theme,
+html.light-theme {
+  .perm-form-nc .row:has(> [class*="col"] > .perm-ig) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 14px !important;
+    margin: 0 !important;
+
+    > [class*="col"] {
+      width: auto !important;
+      max-width: none !important;
+      flex: none !important;
+      margin: 0 !important;
+    }
+
+    // Lo que no es campo (listas, casillas, botones) ocupa toda la fila
+    > [class*="col"]:not(:has(> .perm-ig)),
+    > :not([class*="col"]) { grid-column: 1 / -1; padding: 0; }
+
+    // Campos de texto largo a todo lo ancho
+    > [class*="col"]:has(dx-text-area) { grid-column: 1 / -1; }
+  }
+
+  // La etiqueta interna funciona como placeholder solo mientras está vacío
+  .perm-form-nc .row > [class*="col"]:has(> .perm-ig),
+  .stc-form .stc-f:has(> .stc-input) {
+    .dx-texteditor.dx-texteditor-empty:not(.dx-state-focused) .dx-texteditor-label {
+      display: flex !important;
+      top: 0 !important;
+      left: 0 !important;
+      height: 100%;
+      padding: 0 !important;
+      align-items: center;
+
+      .dx-label-before, .dx-label-after { display: none !important; }
+      .dx-label {
+        border: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        span {
+          position: static !important;
+          transform: none !important;
+          font: 500 14px var(--st-font) !important;
+          color: var(--st-muted) !important;
+        }
+      }
+    }
+  }
+}
+
+// Catálogos (Puntos de control, Personal, Turnos): misma bandeja de acciones
+.stc-actions {
+  display: inline-flex !important;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--st-surface-2);
+  border: 1px solid var(--st-border);
+}
+
+.stc-act {
+  --c: var(--st-brand);
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  color: var(--c) !important;
+  background: transparent !important;
+  transition: background .2s, color .2s, transform .15s var(--st-ease);
+
+  &--off { --c: var(--st-danger); }
+  &--on { --c: var(--st-ok); }
+  &:hover { background: var(--c) !important; color: #fff !important; }
+  & + & { box-shadow: -3px 0 0 -2px var(--st-border); }
+}
+
+@media (pointer: coarse) {
+  .stc-act { width: 40px !important; height: 40px !important; }
+}

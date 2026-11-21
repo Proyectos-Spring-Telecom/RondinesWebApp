@@ -1,0 +1,319 @@
+<div class="rf">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Operación · Rondines</span>
+      <h1 class="st-page-head__title">{{ title }}</h1>
+      <p class="st-page-head__sub">Asigna el guardia, define el horario y arma la ruta con sus puntos de control.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="rondinForm" class="rf-layout" (ngSubmit)="submit()" novalidate>
+    <!-- ======================================================= PASOS -->
+    <div class="rf-steps">
+
+      <!-- 1 · Asignación -->
+      <section class="rf-step" [class.is-done]="pasos[0].ok && pasos[1].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">1</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>assignment_ind</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Asignación</h2>
+              <p>¿Quién hace el recorrido y dónde?</p>
+            </div>
+          </header>
+
+          <div class="rf-grid rf-grid--3">
+            <div class="rf-field" [class.is-invalid]="invalido('guardia')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="rondinGuardia">Guardia <b>*</b></label>
+                  <dx-text-box formControlName="guardia" id="rondinGuardia" placeholder="Nombre del guardia" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('guardia')) { <small class="rf-err">Indica el guardia responsable.</small> }
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="invalido('ruta')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>alt_route</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="rondinRuta">Ruta <b>*</b></label>
+                  <dx-text-box formControlName="ruta" id="rondinRuta" placeholder="Ej. Perímetro norte" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('ruta')) { <small class="rf-err">Ponle nombre a la ruta.</small> }
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="invalido('zona')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>place</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="rondinZona">Zona <b>*</b></label>
+                  <dx-text-box formControlName="zona" id="rondinZona" placeholder="Ej. Estacionamiento" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('zona')) { <small class="rf-err">Indica la zona de patrullaje.</small> }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · Horario -->
+      <section class="rf-step" [class.is-done]="pasos[2].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">2</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>schedule</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Horario</h2>
+              <p>Cuándo empieza y cuándo debe terminar el recorrido.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid rf-grid--time">
+            <div class="rf-field" [class.is-invalid]="invalido('fechaInicio')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>play_circle</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="rondinInicio">Inicio <b>*</b></label>
+                  <dx-date-box formControlName="fechaInicio" id="rondinInicio" type="datetime" placeholder="dd/mm/aaaa hh:mm" displayFormat="dd/MM/yyyy HH:mm" dateSerializationFormat="yyyy-MM-ddTHH:mm:ss" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('fechaInicio')) { <small class="rf-err">Elige fecha y hora de inicio.</small> }
+            </div>
+
+            <div class="rf-duration" [class.is-bad]="finAntesDeInicio" aria-hidden="true">
+              <span class="rf-duration__line"></span>
+              <span class="rf-duration__pill">
+                <mat-icon>timelapse</mat-icon>
+                {{ finAntesDeInicio ? 'Fin inválido' : (duracion ?? 'Duración') }}
+              </span>
+              <span class="rf-duration__line"></span>
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="finAntesDeInicio">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>stop_circle</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="rondinFin">Fin <span class="rf-opt">Opcional</span></label>
+                  <dx-date-box formControlName="fechaFin" id="rondinFin" type="datetime" placeholder="dd/mm/aaaa hh:mm" displayFormat="dd/MM/yyyy HH:mm" dateSerializationFormat="yyyy-MM-ddTHH:mm:ss" [min]="val('fechaInicio')" [useMaskBehavior]="true" [showClearButton]="true" stylingMode="outlined"></dx-date-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (finAntesDeInicio) { <small class="rf-err">El fin debe ser posterior al inicio.</small> }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Estado -->
+      <section class="rf-step" [class.is-done]="pasos[3].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">3</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>flag</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Estado <b class="rf-req">*</b></h2>
+              <p>Situación actual del rondín.</p>
+            </div>
+          </header>
+
+          <div class="rf-states" role="radiogroup" aria-label="Estado Del Rondín" [class.is-invalid]="invalido('estado')">
+            @for (e of estados; track e.valor) {
+              <button
+                type="button"
+                class="rf-state rf-state--{{ e.tono }}"
+                role="radio"
+                [attr.aria-checked]="val('estado') === e.valor"
+                [class.is-on]="val('estado') === e.valor"
+                (click)="rondinForm.get('estado')?.setValue(e.valor); rondinForm.get('estado')?.markAsTouched()"
+              >
+                <span class="rf-state__ic"><mat-icon>{{ e.icono }}</mat-icon></span>
+                <span>{{ e.texto }}</span>
+                <mat-icon class="rf-state__check">check_circle</mat-icon>
+              </button>
+            }
+          </div>
+          @if (invalido('estado')) { <small class="rf-err">Selecciona un estado.</small> }
+        </div>
+      </section>
+
+      <!-- 4 · Puntos de control -->
+      <section class="rf-step rf-step--last" [class.is-done]="pasos[4].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">4</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>route</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Puntos De Control <span class="rf-count">{{ puntosControl.length }}</span></h2>
+              <p>El guardia los recorre en este orden. Usa las flechas para reordenar.</p>
+            </div>
+          </header>
+
+          <ol class="rf-route" formArrayName="puntosControl">
+            @for (punto of puntosControl.controls; track punto; let i = $index; let first = $first; let last = $last) {
+              <li class="rf-point" [formGroupName]="i" [class.is-invalid]="invalido('nombre', punto)">
+                <span class="rf-point__badge">{{ i + 1 }}</span>
+
+                <div class="rf-point__body">
+                  <div class="rf-box rf-box--compact">
+                    <span class="rf-box__ic"><mat-icon>pin_drop</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label [for]="'puntoNombre' + i">Nombre Del Punto</label>
+                      <dx-text-box formControlName="nombre" [id]="'puntoNombre' + i" placeholder="Ej. Caseta Principal" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  <div class="rf-point__meta">
+                    @if (coordsPunto(i); as co) {
+                      <span class="rf-coords">
+                        <mat-icon>location_on</mat-icon>{{ co }}
+                        <button type="button" (click)="quitarUbicacion(i)" aria-label="Quitar Ubicación" title="Quitar Ubicación"><mat-icon>close</mat-icon></button>
+                      </span>
+                    }
+                    @if (invalido('nombre', punto)) { <small class="rf-err">Nombre requerido</small> }
+                  </div>
+                </div>
+
+                <div class="rf-point__tools">
+                  <button type="button" (click)="moverPunto(i, -1)" [disabled]="first" aria-label="Subir"><mat-icon>keyboard_arrow_up</mat-icon></button>
+                  <button type="button" (click)="moverPunto(i, 1)" [disabled]="last" aria-label="Bajar"><mat-icon>keyboard_arrow_down</mat-icon></button>
+                  <button type="button" class="is-danger" (click)="eliminarPuntoControl(i)" [disabled]="puntosControl.length === 1" aria-label="Quitar Punto"><mat-icon>delete_outline</mat-icon></button>
+                  <button type="button" class="rf-mapbtn" [class.is-set]="coordsPunto(i)" (click)="abrirMapa(i)" [title]="coordsPunto(i) ? 'Cambiar Ubicación' : 'Ubicar En Mapa'">
+                    <mat-icon>{{ coordsPunto(i) ? 'where_to_vote' : 'map' }}</mat-icon>
+                    <span>{{ coordsPunto(i) ? 'Ubicado' : 'Ubicar En Mapa' }}</span>
+                  </button>
+                </div>
+              </li>
+            }
+          </ol>
+
+          <button type="button" class="rf-add" (click)="agregarPuntoControl()">
+            <mat-icon>add</mat-icon>
+            Agregar Punto De Control
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== RESUMEN -->
+    <aside class="rf-summary">
+      <div class="rf-summary__card">
+        <!-- Encabezado: identidad del rondín + anillo de captura -->
+        <header class="rf-summary__head">
+          <div class="rf-summary__brand">
+            <span class="rf-summary__logo"><mat-icon>route</mat-icon></span>
+            <div class="rf-summary__name">
+              <span class="rf-summary__eyebrow">Resumen Del Rondín</span>
+              <h3 [class.is-empty]="!val('ruta')">{{ val('ruta') || 'Ruta Sin Nombre' }}</h3>
+            </div>
+          </div>
+          <div class="rf-summary__status">
+            @if (estadoActual; as e) {
+              <span class="rf-chip rf-chip--{{ e.tono }}"><mat-icon>{{ e.icono }}</mat-icon>{{ e.texto }}</span>
+            } @else {
+              <span class="rf-chip"><mat-icon>help_outline</mat-icon>Sin Estado</span>
+            }
+            <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+              <span>{{ avance }}<small>%</small></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Datos clave en mosaicos -->
+        <div class="rf-tiles">
+          <div class="rf-tile" [class.is-set]="val('guardia')">
+            <span class="rf-tile__ic"><mat-icon>badge</mat-icon></span>
+            <small>Guardia</small>
+            <strong>{{ val('guardia') || 'Sin Asignar' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('zona')">
+            <span class="rf-tile__ic"><mat-icon>place</mat-icon></span>
+            <small>Zona</small>
+            <strong>{{ val('zona') || 'Sin Zona' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('fechaInicio')">
+            <span class="rf-tile__ic"><mat-icon>event</mat-icon></span>
+            <small>Inicio</small>
+            <strong>{{ val('fechaInicio') ? (val('fechaInicio') | date: 'dd MMM · HH:mm') : 'Sin Fecha' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="duracion">
+            <span class="rf-tile__ic"><mat-icon>timelapse</mat-icon></span>
+            <small>Duración</small>
+            <strong>{{ duracion ?? 'Sin Fin' }}</strong>
+          </div>
+        </div>
+
+        <!-- Ruta en línea de tiempo -->
+        <div class="rf-mini">
+          <div class="rf-mini__head">
+            <span>Ruta</span>
+            <b>{{ puntosControl.length }} {{ puntosControl.length === 1 ? 'Punto' : 'Puntos' }}</b>
+          </div>
+          <ol>
+            @for (punto of puntosControl.controls; track punto; let i = $index) {
+              <li [class.is-empty]="!nombrePunto(i)">
+                <span class="rf-mini__dot">{{ i + 1 }}</span>
+                <span class="rf-mini__name">{{ nombrePunto(i) || 'Sin Nombre' }}</span>
+                @if (coordsPunto(i)) {
+                  <mat-icon class="rf-mini__gps" title="Con Ubicación">where_to_vote</mat-icon>
+                }
+              </li>
+            }
+          </ol>
+        </div>
+
+        <!-- Captura en segmentos -->
+        <div class="rf-progress">
+          <div class="rf-progress__top">
+            <span>Captura</span>
+            <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+          </div>
+          <div class="rf-segs">
+            @for (p of pasos; track p.texto) {
+              <span [class.is-ok]="p.ok" [title]="p.texto"></span>
+            }
+          </div>
+          @if (pasosListos < pasos.length) {
+            <div class="rf-pend">
+              @for (p of pasos; track p.texto) {
+                @if (!p.ok) {
+                  <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span>
+                }
+              }
+            </div>
+          } @else {
+            <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+          }
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-btn rf-btn--save" [disabled]="loading">
+            <mat-icon>{{ loading ? 'hourglass_top' : 'check' }}</mat-icon>
+            {{ submitButton }}
+          </button>
+          <button type="button" class="rf-btn rf-btn--cancel" (click)="regresar()">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </form>
+
+  <st-map-picker
+    [abierto]="puntoEnMapa !== null"
+    [titulo]="'Ubicar Punto ' + ((puntoEnMapa ?? 0) + 1)"
+    [subtitulo]="puntoEnMapa !== null && nombrePunto(puntoEnMapa) ? nombrePunto(puntoEnMapa) + ' · Toca el mapa para colocar el pin y arrástralo para afinar.' : ''"
+    [lat]="puntoEnMapa !== null ? puntosControl.at(puntoEnMapa).get('latitud')?.value : null"
+    [lng]="puntoEnMapa !== null ? puntosControl.at(puntoEnMapa).get('longitud')?.value : null"
+    (confirmar)="confirmarUbicacion($event)"
+    (cerrar)="puntoEnMapa = null"
+  ></st-map-picker>
+</div>

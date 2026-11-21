@@ -1,0 +1,260 @@
+@if (!modoFormulario) {
+<div class="stc" [class.rl-cat]="config.hub === 'Operación'" [style.--hub]="config.color">
+  <!-- Encabezado -->
+  <header class="st-page-head stc-head">
+    <div class="stc-head__main">
+      <span class="stc-head__icon"><i-tabler [name]="config.icono" class="icon-26 d-flex"></i-tabler></span>
+      <div>
+        <span class="st-page-head__eyebrow">{{ config.hub }}</span>
+        <h1 class="st-page-head__title">{{ config.titulo }}</h1>
+        <p class="st-page-head__sub">{{ config.descripcion }}</p>
+      </div>
+    </div>
+    <div class="st-page-head__actions">
+      <button type="button" class="st-btn" (click)="cargar()" [disabled]="cargando" title="Actualizar">
+        <i-tabler name="refresh" class="icon-18" [class.stc-spin]="cargando"></i-tabler>
+      </button>
+      <button type="button" class="st-btn" (click)="exportar('excel')">
+        <i-tabler name="file-spreadsheet" class="icon-18"></i-tabler> Excel
+      </button>
+      <button type="button" class="st-btn" (click)="exportar('pdf')">
+        <i-tabler name="file-type-pdf" class="icon-18"></i-tabler> PDF
+      </button>
+      <button type="button" class="st-btn st-btn--primary" (click)="nuevo()">
+        <i-tabler name="plus" class="icon-18"></i-tabler> Nuevo {{ config.singular.toLowerCase() }}
+      </button>
+    </div>
+  </header>
+
+  <!-- KPIs -->
+  @if (kpis.length) {
+    <section class="st-kpis stc-kpis">
+      @for (k of kpis; track k.etiqueta) {
+        <div class="st-kpi" [style.--kpi-color]="k.color">
+          <div class="st-kpi__icon"><i-tabler [name]="k.icono" class="icon-20 d-flex"></i-tabler></div>
+          <div class="st-kpi__label">{{ k.etiqueta }}</div>
+          <div class="st-kpi__value">{{ cargando ? '–' : k.valor }}</div>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Grid -->
+  <section class="st-card stc-card">
+    @if (error) {
+      <div class="stc-error">
+        <i-tabler name="plug-connected-x" class="icon-20 d-flex"></i-tabler>
+        <span>{{ error }}</span>
+        <button type="button" class="st-btn st-btn--sm" (click)="cargar()">Reintentar</button>
+      </div>
+    }
+
+    <dx-data-grid
+      class="stc-grid"
+      [dataSource]="filas"
+      keyExpr="id"
+      [showBorders]="false"
+      [showColumnLines]="false"
+      [showRowLines]="true"
+      [rowAlternationEnabled]="false"
+      [columnHidingEnabled]="true"
+      [columnAutoWidth]="true"
+      [wordWrapEnabled]="true"
+      [noDataText]="cargando ? 'Cargando…' : 'Sin registros todavía. Crea el primero con «Nuevo».'"
+    >
+      <dxo-search-panel [visible]="true" [width]="260" placeholder="Buscar…"></dxo-search-panel>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+      <dxo-paging [pageSize]="15"></dxo-paging>
+      <dxo-pager [visible]="true" [showInfo]="true" infoText="Página {0} de {1} ({2} registros)"></dxo-pager>
+      <dxo-load-panel [enabled]="false"></dxo-load-panel>
+
+      @for (c of config.columnas; track c.campo) {
+        <dxi-column
+          [dataField]="c.campo"
+          [caption]="c.titulo"
+          [width]="c.ancho"
+          [hidingPriority]="c.ocultarEnMovil ? 0 : undefined"
+          [cellTemplate]="c.tipo && c.tipo !== 'texto' && c.tipo !== 'numero' ? 'tpl-' + c.tipo : undefined"
+          [alignment]="c.tipo === 'numero' ? 'right' : 'left'"
+          [allowHeaderFiltering]="c.tipo === 'chip' || c.tipo === 'estatus'"
+        ></dxi-column>
+      }
+      <dxi-column caption="" cellTemplate="tpl-acciones" [width]="104" alignment="right" [allowSorting]="false" [fixed]="true" fixedPosition="right"></dxi-column>
+
+      <div *dxTemplate="let cell of 'tpl-chip'">
+        <span class="st-chip st-chip--{{ tono(cell.column.dataField, cell.value, cell.data) }}">{{ cell.value || '—' }}</span>
+      </div>
+      <div *dxTemplate="let cell of 'tpl-estatus'">
+        <span class="st-chip" [class.st-chip--ok]="cell.value === 1" [class.st-chip--muted]="cell.value !== 1">
+          <span class="st-dot"></span>{{ cell.value === 1 ? 'Activo' : 'Inactivo' }}
+        </span>
+      </div>
+      <div *dxTemplate="let cell of 'tpl-coords'">
+        @if (cell.data.latitud != null && cell.data.longitud != null) {
+          <a class="stc-coords" [href]="'https://www.google.com/maps?q=' + cell.data.latitud + ',' + cell.data.longitud" target="_blank" rel="noopener">
+            <i-tabler name="map-pin" class="icon-14"></i-tabler>
+            {{ cell.data.latitud | number: '1.4-4' }}, {{ cell.data.longitud | number: '1.4-4' }}
+          </a>
+        } @else {
+          <span class="stc-muted">Sin ubicación</span>
+        }
+      </div>
+      <div *dxTemplate="let cell of 'tpl-avatar'">
+        <span class="stc-person">
+          <span class="stc-person__av">{{ iniciales(cell.value) }}</span>
+          <strong>{{ cell.value }}</strong>
+        </span>
+      </div>
+      <div *dxTemplate="let cell of 'tpl-acciones'" class="stc-actions">
+        <button type="button" class="stc-act" title="Editar" (click)="editar(cell.data)">
+          <i-tabler name="pencil" class="icon-16 d-flex"></i-tabler>
+        </button>
+        <button
+          type="button"
+          class="stc-act"
+          [class.stc-act--off]="cell.data.estatus === 1"
+          [class.stc-act--on]="cell.data.estatus !== 1"
+          [title]="cell.data.estatus === 1 ? 'Desactivar' : 'Activar'"
+          (click)="alternarEstatus(cell.data)"
+        >
+          <i-tabler [name]="cell.data.estatus === 1 ? 'player-pause' : 'player-play'" class="icon-16 d-flex"></i-tabler>
+        </button>
+      </div>
+    </dx-data-grid>
+  </section>
+</div>
+} @else {
+  <!-- Formulario en vista propia (mismo diseño que el resto de formularios) -->
+  <div class="card card--panel perm-wrapper stc-formview" [style.--hub]="config.color">
+    <header class="perm-head perm-head--left" role="region" [attr.aria-label]="'Sección: ' + config.titulo">
+      <div class="perm-head__icon" aria-hidden="true">
+        <i-tabler [name]="config.icono" class="icon-24 d-flex"></i-tabler>
+      </div>
+      <div class="perm-head__text">
+        <span class="eyebrow">Sección</span>
+        <h2>{{ editandoId != null ? 'Editar' : 'Agregar' }} {{ config.singular }}</h2>
+      </div>
+      <nav class="perm-head__crumbs" aria-label="Ruta">
+        <span class="crumb">{{ config.hub }}</span>
+        <span class="sep">/</span>
+        <span class="crumb active">{{ config.titulo }}</span>
+      </nav>
+    </header>
+
+    <div class="surface">
+      <section class="perm-form-nc container-fluid py-4">
+        @if (cargandoDetalle) {
+          <div class="stc-error stc-error--info">
+            <i-tabler name="loader-2" class="icon-20 d-flex stc-spin"></i-tabler>
+            <span>Cargando información…</span>
+          </div>
+        }
+
+        <form [formGroup]="form" class="perm-form-body" (ngSubmit)="guardar()" novalidate>
+          <div class="row g-4">
+            @for (c of config.campos; track c.campo) {
+              @if (c.tipo === 'coords') {
+                <div class="col-12 col-md-6">
+                  <label class="form-label perm-label">Latitud @if (c.requerido) {<b class="stc-req">*</b>}</label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold"><i-tabler name="world-latitude" class="icon-18 d-flex"></i-tabler></span>
+                    <div class="st-dx-field flex-grow-1">
+                      <dx-number-box formControlName="latitud" label="Ej. 18.921800" labelMode="floating" format="#0.######" [min]="-90" [max]="90" stylingMode="outlined"></dx-number-box>
+                    </div>
+                  </div>
+                  @if (invalido('latitud')) { <small class="stc-err">{{ mensajeError(c, 'latitud') }}</small> }
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label perm-label">Longitud @if (c.requerido) {<b class="stc-req">*</b>}</label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold"><i-tabler name="world-longitude" class="icon-18 d-flex"></i-tabler></span>
+                    <div class="st-dx-field flex-grow-1">
+                      <dx-number-box formControlName="longitud" label="Ej. -99.234100" labelMode="floating" format="#0.######" [min]="-180" [max]="180" stylingMode="outlined"></dx-number-box>
+                    </div>
+                  </div>
+                  @if (invalido('longitud')) { <small class="stc-err">{{ mensajeError(c, 'longitud') }}</small> }
+                </div>
+                <div class="col-12 stc-coords-actions">
+                  <button type="button" class="st-btn st-btn--sm" (click)="usarMiUbicacion()" [disabled]="ubicando">
+                    <i-tabler name="current-location" class="icon-16"></i-tabler>
+                    {{ ubicando ? 'Obteniendo…' : 'Usar Mi Ubicación' }}
+                  </button>
+                  @if (urlMapa) {
+                    <a class="st-btn st-btn--sm st-btn--ghost" [href]="urlMapa" target="_blank" rel="noopener">
+                      <i-tabler name="map-2" class="icon-16"></i-tabler> Ver en mapa
+                    </a>
+                  }
+                  @if (c.ayuda) { <small class="stc-help">{{ c.ayuda }}</small> }
+                </div>
+              } @else {
+                <div [class]="colClase(c)">
+                  <label class="form-label perm-label" [for]="'f-' + c.campo">{{ c.etiqueta }} @if (c.requerido) {<b class="stc-req">*</b>}</label>
+                  <div class="input-group input-group-lg perm-ig">
+                    <span class="input-group-text fw-bold"><i-tabler [name]="c.icono || 'forms'" class="icon-18 d-flex"></i-tabler></span>
+                    <div class="st-dx-field flex-grow-1">
+                      @switch (c.tipo) {
+                        @case ('select') {
+                          <dx-select-box
+                            [id]="'f-' + c.campo"
+                            [formControlName]="c.campo"
+                            [dataSource]="opciones[c.campo] ?? []"
+                            valueExpr="valor"
+                            displayExpr="texto"
+                            [searchEnabled]="(opciones[c.campo]?.length ?? 0) > 6"
+                            [showClearButton]="!c.requerido"
+                            [label]="c.placeholder || 'Selecciona…'"
+                            labelMode="floating"
+                            noDataText="Sin opciones"
+                            stylingMode="outlined"
+                          ></dx-select-box>
+                        }
+                        @case ('textarea') {
+                          <dx-text-area [id]="'f-' + c.campo" [formControlName]="c.campo" [label]="c.placeholder || c.etiqueta" labelMode="floating" [minHeight]="96" [autoResizeEnabled]="true" stylingMode="outlined"></dx-text-area>
+                        }
+                        @case ('number') {
+                          <dx-number-box [id]="'f-' + c.campo" [formControlName]="c.campo" [label]="c.placeholder || c.etiqueta" labelMode="floating" [min]="c.min" [max]="c.max" [showSpinButtons]="true" stylingMode="outlined"></dx-number-box>
+                        }
+                        @case ('time') {
+                          <dx-date-box [id]="'f-' + c.campo" [formControlName]="c.campo" type="time" displayFormat="HH:mm" [interval]="15" [label]="c.placeholder || 'HH:mm'" labelMode="floating" pickerType="list" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                        }
+                        @default {
+                          <dx-text-box
+                            [id]="'f-' + c.campo"
+                            [formControlName]="c.campo"
+                            [mode]="c.tipo === 'email' ? 'email' : c.tipo === 'tel' ? 'tel' : 'text'"
+                            [label]="c.placeholder || c.etiqueta"
+                            labelMode="floating"
+                            valueChangeEvent="input"
+                            [inputAttr]="c.mayusculas ? { style: 'text-transform: uppercase' } : {}"
+                            (onValueChanged)="aMayusculas(c)"
+                            stylingMode="outlined"
+                          ></dx-text-box>
+                        }
+                      }
+                    </div>
+                  </div>
+                  @if (invalido(c.campo)) {
+                    <small class="stc-err">{{ mensajeError(c) }}</small>
+                  } @else if (c.ayuda) {
+                    <small class="stc-help">{{ c.ayuda }}</small>
+                  }
+                </div>
+              }
+            }
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 justify-content-start mt-4">
+            <button type="submit" class="button-success" [disabled]="guardando || cargandoDetalle">
+              <i-tabler [name]="guardando ? 'loader-2' : 'check'" class="icon-18" [class.stc-spin]="guardando"></i-tabler>
+              {{ guardando ? 'Guardando…' : 'Guardar' }}
+            </button>
+            <button type="button" class="button-danger" (click)="cancelar()">
+              <i-tabler name="x" class="icon-18"></i-tabler>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+}

@@ -385,11 +385,17 @@ const permisosAsignadosIds: number[] = Array.from(
   }
 
   allowOnlyNumbers(event: KeyboardEvent): void {
-    const charCode = event.keyCode ? event.keyCode : event.which;
-    if (charCode < 48 || charCode > 57) {
+    // Permite teclas de control (borrar, flechas, tab, atajos) y solo dígitos
+    if (!event || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key && event.key.length > 1) return;
+    if (!/^\d$/.test(event.key)) {
       event.preventDefault();
     }
   }
+
+  /** Texto mostrado en el selector de cliente (nombre completo). */
+  nombreCliente = (c: any): string =>
+    c ? [c.nombre, c.apellidoPaterno, c.apellidoMaterno].filter(Boolean).join(' ') : '';
 
   myFunctionPasswordCurrent() {
     this.type = this.type === 'password' ? 'text' : 'password';
@@ -599,14 +605,14 @@ const permisosAsignadosIds: number[] = Array.from(
     });
 
     const etiquetas: Record<string, string> = {
-      userName: 'Correo electrónico',
+      userName: 'Correo Electrónico',
       passwordHash: 'Contraseña',
-      confirmPassword: 'Confirmar contraseña',
+      confirmPassword: 'Confirmar Contraseña',
       telefono: 'Teléfono',
       nombre: 'Nombre',
       apellidoPaterno: 'Apellido Paterno',
       apellidoMaterno: 'Apellido Materno',
-      fotoPerfil: 'Foto de perfil',
+      fotoPerfil: 'Foto De Perfil',
       idRol: 'Rol',
       estatus: 'Estatus',
       idCliente: 'Cliente',
@@ -647,7 +653,7 @@ const permisosAsignadosIds: number[] = Array.from(
       Swal.fire({
         color: '#ffffff',
           background: '#141a21',
-        title: '¡Faltan campos obligatorios!',
+        title: '¡Faltan Campos Obligatorios!',
         html: `
         <p style="text-align:center;font-size:15px;margin-bottom:16px;color:white">
           Los siguientes <strong>campos</strong> requieren atención:
@@ -715,9 +721,9 @@ const permisosAsignadosIds: number[] = Array.from(
     });
 
     const etiquetas: Record<string, string> = {
-      userName: 'Correo electrónico',
+      userName: 'Correo Electrónico',
       passwordHash: 'Contraseña',
-      confirmPassword: 'Confirmar contraseña',
+      confirmPassword: 'Confirmar Contraseña',
       telefono: 'Teléfono',
       nombre: 'Nombre',
       apellidoPaterno: 'Apellido Paterno',
@@ -756,7 +762,7 @@ const permisosAsignadosIds: number[] = Array.from(
       Swal.fire({
         color: '#ffffff',
           background: '#141a21',
-        title: '¡Faltan campos obligatorios!',
+        title: '¡Faltan Campos Obligatorios!',
         html: `
         <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
           Los siguientes <strong>campos</strong> requieren atención:

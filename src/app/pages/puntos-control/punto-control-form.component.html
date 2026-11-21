@@ -1,0 +1,285 @@
+<div class="rf">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Operación · Puntos De Control</span>
+      <h1 class="st-page-head__title">{{ title }}</h1>
+      <p class="st-page-head__sub">Identifica el punto con su etiqueta NFC, ubícalo en el mapa y define cada cuánto debe registrarse.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="form" class="rf-layout" (ngSubmit)="guardar()" novalidate>
+    <div class="rf-steps">
+
+      <!-- 1 · Identificación -->
+      <section class="rf-step" [class.is-done]="pasos[0].ok && pasos[1].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">1</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>nfc</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Identificación</h2>
+              <p>Cómo se llama el punto, en qué zona está y qué etiqueta tiene instalada.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid rf-grid--2">
+            <div class="rf-field" [class.is-invalid]="invalido('nombre')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>pin_drop</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="pcNombre">Nombre Del Punto <b>*</b></label>
+                  <dx-text-box formControlName="nombre" id="pcNombre" placeholder="Ej. Caseta Norte" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('nombre')) { <small class="rf-err">Ponle nombre al punto.</small> }
+            </div>
+
+            <div class="rf-field" [class.is-invalid]="invalido('zona')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>map</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="pcZona">Zona <b>*</b></label>
+                  <dx-text-box formControlName="zona" id="pcZona" placeholder="Ej. Perímetro Sur" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('zona')) { <small class="rf-err">Indica la zona del punto.</small> }
+            </div>
+
+            <div class="rf-field rf-field--wide" [class.is-invalid]="invalido('codigoNfc')">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>contactless</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="pcNfc">UID Etiqueta NFC / RFID <b>*</b></label>
+                  <dx-text-box formControlName="codigoNfc" id="pcNfc" placeholder="Ej. 04:A2:1B:7C" valueChangeEvent="input" (onValueChanged)="aMayusculas()" [inputAttr]="{ style: 'text-transform: uppercase; letter-spacing: .08em' }" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (invalido('codigoNfc')) {
+                <small class="rf-err">{{ val('codigoNfc') ? 'Usa el UID hexadecimal de la etiqueta, por ejemplo 04:A2:1B:7C.' : 'Captura el UID de la etiqueta instalada.' }}</small>
+              } @else {
+                <small class="rf-help">Lo encuentras leyendo la etiqueta con el lector o con la app del guardia.</small>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · Ubicación -->
+      <section class="rf-step" [class.is-done]="pasos[2].ok && pasos[3].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">2</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>location_on</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Ubicación <b class="rf-req">*</b></h2>
+              <p>Marca el punto en el mapa y define qué tan lejos puede estar el guardia al registrarlo.</p>
+            </div>
+          </header>
+
+          <div class="rf-locbox" [class.is-set]="coords" [class.is-invalid]="invalido('latitud')">
+            <span class="rf-locbox__ic"><mat-icon>{{ coords ? 'where_to_vote' : 'add_location_alt' }}</mat-icon></span>
+            <div class="rf-locbox__txt">
+              @if (coords) {
+                <small>Coordenadas Del Punto</small>
+                <strong>{{ coords }}</strong>
+              } @else {
+                <strong>Sin Ubicación</strong>
+                <small>Abre el mapa y toca el lugar exacto del punto.</small>
+              }
+            </div>
+            <div class="rf-locbox__acts">
+              @if (urlMapa) {
+                <a class="rf-locbox__link" [href]="urlMapa" target="_blank" rel="noopener" title="Abrir En Google Maps"><mat-icon>open_in_new</mat-icon></a>
+                <button type="button" class="rf-locbox__x" (click)="quitarUbicacion()" title="Quitar Ubicación"><mat-icon>close</mat-icon></button>
+              }
+              <button type="button" class="rf-locbox__btn" (click)="mapaAbierto = true">
+                <mat-icon>map</mat-icon>{{ coords ? 'Cambiar' : 'Ubicar En Mapa' }}
+              </button>
+            </div>
+          </div>
+          @if (invalido('latitud')) { <small class="rf-err">Ubica el punto en el mapa.</small> }
+
+          <span class="rf-sublabel">Radio De Tolerancia</span>
+          <div class="rf-radio">
+            <div class="rf-states rf-states--4" role="radiogroup" aria-label="Radio De Tolerancia">
+              @for (r of radios; track r) {
+                <button type="button" class="rf-state rf-state--info" role="radio" [attr.aria-checked]="val('radioMetros') === r" [class.is-on]="val('radioMetros') === r" (click)="elegir('radioMetros', r)">
+                  <span class="rf-state__ic"><mat-icon>radar</mat-icon></span>
+                  <span>{{ r }} M</span>
+                  <mat-icon class="rf-state__check">check_circle</mat-icon>
+                </button>
+              }
+            </div>
+            <div class="rf-field" [class.is-invalid]="invalido('radioMetros')">
+              <div class="rf-box rf-box--compact">
+                <span class="rf-box__ic"><mat-icon>tune</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="pcRadio">Otro Valor (Metros)</label>
+                  <dx-number-box formControlName="radioMetros" id="pcRadio" [min]="5" [max]="500" [showSpinButtons]="true" stylingMode="outlined"></dx-number-box>
+                </div>
+              </div>
+            </div>
+          </div>
+          @if (invalido('radioMetros')) { <small class="rf-err">El radio debe estar entre 5 y 500 metros.</small> }
+        </div>
+      </section>
+
+      <!-- 3 · Tiempos -->
+      <section class="rf-step" [class.is-done]="pasos[4].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">3</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>timer</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Tiempos De Registro</h2>
+              <p>Si el guardia no registra el punto dentro del tiempo máximo, se genera una alerta.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid rf-grid--2">
+            <div class="rf-field" [class.is-invalid]="invalido('frecuenciaMin') || tiemposInvalidos">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>alarm</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="pcFrecuencia">Tiempo Máximo Sin Registro (Min) <b>*</b></label>
+                  <dx-number-box formControlName="frecuenciaMin" id="pcFrecuencia" [min]="5" [max]="1440" [showSpinButtons]="true" stylingMode="outlined"></dx-number-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              @if (tiemposInvalidos) {
+                <small class="rf-err">Debe ser mayor que el tiempo mínimo.</small>
+              } @else if (invalido('frecuenciaMin')) {
+                <small class="rf-err">Usa un valor entre 5 y 1440 minutos.</small>
+              }
+            </div>
+
+            <div class="rf-field">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>hourglass_top</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="pcMinimo">Tiempo Mínimo Entre Registros (Min) <span class="rf-opt">Opcional</span></label>
+                  <dx-number-box formControlName="tiempoMinimoMin" id="pcMinimo" [min]="0" [max]="1440" placeholder="Sin mínimo" [showSpinButtons]="true" [showClearButton]="true" stylingMode="outlined"></dx-number-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+              <small class="rf-help">Evita registros repetidos demasiado seguidos.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Instrucciones -->
+      <section class="rf-step rf-step--last">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">4</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>checklist</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Instrucciones Para El Guardia</h2>
+              <p>Qué debe revisar al llegar a este punto.</p>
+            </div>
+          </header>
+
+          <div class="rf-grid">
+            <div class="rf-field">
+              <div class="rf-box rf-box--area">
+                <span class="rf-box__ic"><mat-icon>notes</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="pcDescripcion">Instrucciones <span class="rf-opt">Opcional</span></label>
+                  <dx-text-area formControlName="descripcion" id="pcDescripcion" placeholder="Ej. Verificar que la puerta trasera esté cerrada y las luces apagadas." valueChangeEvent="input" [minHeight]="96" [autoResizeEnabled]="true" stylingMode="outlined"></dx-text-area>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== RESUMEN -->
+    <aside class="rf-summary">
+      <div class="rf-summary__card">
+        <header class="rf-summary__head">
+          <div class="rf-summary__brand">
+            <span class="rf-summary__logo"><mat-icon>pin_drop</mat-icon></span>
+            <div class="rf-summary__name">
+              <span class="rf-summary__eyebrow">Resumen Del Punto</span>
+              <h3 [class.is-empty]="!val('nombre')">{{ val('nombre') || 'Punto Sin Nombre' }}</h3>
+            </div>
+          </div>
+          <div class="rf-summary__status">
+            <span class="rf-chip" [class.rf-chip--ok]="coords"><mat-icon>{{ coords ? 'where_to_vote' : 'location_off' }}</mat-icon>{{ coords ? 'Con Ubicación' : 'Sin Ubicación' }}</span>
+            <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+              <span>{{ avance }}<small>%</small></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="rf-tiles">
+          <div class="rf-tile" [class.is-set]="val('zona')">
+            <span class="rf-tile__ic"><mat-icon>map</mat-icon></span>
+            <small>Zona</small>
+            <strong>{{ val('zona') || 'Sin Zona' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('codigoNfc')">
+            <span class="rf-tile__ic"><mat-icon>contactless</mat-icon></span>
+            <small>Etiqueta NFC</small>
+            <strong>{{ val('codigoNfc') ? (val('codigoNfc') | uppercase) : 'Sin Etiqueta' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('radioMetros')">
+            <span class="rf-tile__ic"><mat-icon>radar</mat-icon></span>
+            <small>Radio</small>
+            <strong>{{ val('radioMetros') ? val('radioMetros') + ' M' : 'Sin Radio' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('frecuenciaMin')">
+            <span class="rf-tile__ic"><mat-icon>alarm</mat-icon></span>
+            <small>Tiempo Máximo</small>
+            <strong>{{ val('frecuenciaMin') ? val('frecuenciaMin') + ' Min' : 'Sin Tiempo' }}</strong>
+          </div>
+        </div>
+
+        <div class="rf-progress">
+          <div class="rf-progress__top">
+            <span>Captura</span>
+            <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+          </div>
+          <div class="rf-segs">
+            @for (p of pasos; track p.texto) { <span [class.is-ok]="p.ok" [title]="p.texto"></span> }
+          </div>
+          @if (pasosListos < pasos.length) {
+            <div class="rf-pend">
+              @for (p of pasos; track p.texto) {
+                @if (!p.ok) { <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span> }
+              }
+            </div>
+          } @else {
+            <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+          }
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-btn rf-btn--save" [disabled]="guardando || cargando">
+            <mat-icon>{{ guardando ? 'hourglass_top' : 'check' }}</mat-icon>
+            {{ guardando ? 'Guardando…' : 'Guardar' }}
+          </button>
+          <button type="button" class="rf-btn rf-btn--cancel" (click)="regresar()">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </form>
+
+  <st-map-picker
+    [abierto]="mapaAbierto"
+    titulo="Ubicar Punto De Control"
+    [subtitulo]="val('nombre') ? val('nombre') + ' · Toca el mapa para colocar el pin y arrástralo para afinar.' : ''"
+    [lat]="val('latitud')"
+    [lng]="val('longitud')"
+    (confirmar)="confirmarUbicacion($event)"
+    (cerrar)="mapaAbierto = false"
+  ></st-map-picker>
+</div>

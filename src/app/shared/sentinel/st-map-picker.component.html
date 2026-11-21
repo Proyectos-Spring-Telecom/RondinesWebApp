@@ -1,0 +1,73 @@
+@if (abierto) {
+  <div class="mp-scrim" (click)="cancelar()"></div>
+  <section class="mp" role="dialog" aria-modal="true" [attr.aria-label]="titulo">
+    <header class="mp__head">
+      <span class="mp__ic"><mat-icon>map</mat-icon></span>
+      <div class="mp__titles">
+        <h2>{{ titulo }}</h2>
+        <p>{{ subtitulo || 'Toca el mapa para colocar el pin. Puedes arrastrarlo para afinar la posición.' }}</p>
+      </div>
+      <button type="button" class="mp__close" (click)="cancelar()" aria-label="Cerrar">
+        <mat-icon>close</mat-icon>
+      </button>
+    </header>
+
+    <div class="mp__tools">
+      <form class="mp__search" (ngSubmit)="buscar()">
+        <mat-icon>search</mat-icon>
+        <input
+          type="text"
+          name="busqueda"
+          [(ngModel)]="busqueda"
+          placeholder="Busca una dirección o escribe coordenadas (18.9218, -99.2341)"
+          autocomplete="off"
+        />
+        <button type="submit" [disabled]="buscando || !busqueda.trim()">
+          {{ buscando ? 'Buscando…' : 'Buscar' }}
+        </button>
+      </form>
+      <button type="button" class="mp__me" (click)="usarMiUbicacion()" [disabled]="ubicando">
+        <mat-icon>{{ ubicando ? 'hourglass_top' : 'my_location' }}</mat-icon>
+        {{ ubicando ? 'Ubicando…' : 'Usar Mi Ubicación' }}
+      </button>
+    </div>
+
+    @if (mensajeBusqueda) {
+      <p class="mp__msg"><mat-icon>info</mat-icon>{{ mensajeBusqueda }}</p>
+    }
+
+    <div class="mp__stage">
+      <div #mapa class="mp__map"></div>
+      @if (cargandoMapa) {
+        <div class="mp__overlay"><mat-icon class="mp__spin">progress_activity</mat-icon>Cargando Mapa…</div>
+      }
+      @if (errorMapa) {
+        <div class="mp__overlay mp__overlay--error"><mat-icon>map</mat-icon>{{ errorMapa }}</div>
+      }
+      @if (!cargandoMapa && !errorMapa && !seleccion) {
+        <div class="mp__hint"><mat-icon>touch_app</mat-icon>Toca El Mapa Para Colocar El Pin</div>
+      }
+    </div>
+
+    <footer class="mp__foot">
+      <div class="mp__coords" [class.is-set]="seleccion">
+        <span class="mp__coord">
+          <small>Latitud</small>
+          <strong>{{ seleccion ? (seleccion.lat | number: '1.6-6') : '—' }}</strong>
+        </span>
+        <span class="mp__coord">
+          <small>Longitud</small>
+          <strong>{{ seleccion ? (seleccion.lng | number: '1.6-6') : '—' }}</strong>
+        </span>
+      </div>
+      <div class="mp__actions">
+        <button type="button" class="mp__btn mp__btn--cancel" (click)="cancelar()">
+          <mat-icon>close</mat-icon>Cancelar
+        </button>
+        <button type="button" class="mp__btn mp__btn--ok" (click)="aceptar()" [disabled]="!seleccion">
+          <mat-icon>check</mat-icon>Confirmar Ubicación
+        </button>
+      </div>
+    </footer>
+  </section>
+}

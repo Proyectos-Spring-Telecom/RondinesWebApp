@@ -1,0 +1,326 @@
+// =====================================================================
+//  Selector de ubicación en mapa (modal)
+// =====================================================================
+
+.mp-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(5, 8, 14, .6);
+  backdrop-filter: blur(4px);
+  animation: mp-fade .2s ease both;
+}
+
+.mp {
+  position: fixed;
+  z-index: 10001;
+  left: 50%;
+  top: 50%;
+  width: min(940px, calc(100vw - 32px));
+  height: min(760px, calc(100dvh - 48px));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8);
+  animation: mp-in .28s cubic-bezier(.2, .8, .2, 1) both;
+
+  .mat-icon,
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 20px;
+    flex-shrink: 0;
+  }
+
+  &__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--st-border);
+    background: linear-gradient(90deg, color-mix(in srgb, #b3264f 16%, transparent), transparent 75%);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, #e0587f, #681330);
+    }
+  }
+
+  &__ic {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, #681330, #b3264f);
+    box-shadow: 0 10px 22px -10px rgba(104, 19, 48, 1);
+
+    mat-icon { width: 24px; height: 24px; font-size: 24px; line-height: 24px; }
+  }
+
+  &__titles {
+    flex: 1;
+    min-width: 0;
+
+    h2 { margin: 0; font: 800 20px/1.2 var(--st-font); color: var(--st-text); }
+    p { margin: 4px 0 0; font-size: 13px; color: var(--st-text-2); }
+  }
+
+  &__close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--st-text-2);
+    background: var(--st-surface-2);
+    transition: background .2s, color .2s;
+
+    &:hover { color: #fff; background: #ef4444; }
+  }
+
+  // ---------------------------------------------------------- Herramientas
+  &__tools {
+    display: flex;
+    gap: 10px;
+    padding: 14px 20px 0;
+  }
+
+  &__search {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 6px 0 14px;
+    border-radius: 14px;
+    background: var(--st-surface-2);
+    box-shadow: inset 0 0 0 1px var(--st-border);
+    color: var(--st-muted);
+    transition: box-shadow .2s, background .2s;
+
+    &:focus-within {
+      background: var(--st-surface);
+      box-shadow: inset 0 0 0 1.5px #b3264f, 0 0 0 4px color-mix(in srgb, #b3264f 16%, transparent);
+      color: var(--st-brand);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--st-text);
+      font: 500 14px var(--st-font);
+
+      &::placeholder { color: var(--st-muted); }
+    }
+
+    button {
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      font: 800 13px var(--st-font);
+      color: #fff;
+      background: linear-gradient(135deg, #681330, #b3264f);
+      cursor: pointer;
+
+      &:disabled { opacity: .45; cursor: not-allowed; }
+    }
+  }
+
+  &__me {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid color-mix(in srgb, var(--st-ok) 45%, transparent);
+    border-radius: 14px;
+    font: 800 13px var(--st-font);
+    white-space: nowrap;
+    color: var(--st-ok);
+    background: color-mix(in srgb, var(--st-ok) 10%, transparent);
+    cursor: pointer;
+    transition: background .2s, color .2s;
+
+    &:hover:not(:disabled) { color: #fff; background: var(--st-ok); }
+    &:disabled { opacity: .6; cursor: progress; }
+  }
+
+  &__msg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 20px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--st-warn);
+    background: color-mix(in srgb, var(--st-warn) 12%, transparent);
+  }
+
+  // ----------------------------------------------------------------- Mapa
+  &__stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 14px 20px 0;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--st-border);
+    background: var(--st-surface-2);
+  }
+
+  &__map { position: absolute; inset: 0; }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+    font: 700 14px var(--st-font);
+    color: var(--st-text-2);
+    background: var(--st-surface-2);
+
+    &--error { color: var(--st-danger); }
+  }
+
+  &__spin { animation: mp-spin 1s linear infinite; }
+
+  &__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 99px;
+    font: 700 13px var(--st-font);
+    color: #fff;
+    background: rgba(20, 26, 33, .85);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  // ---------------------------------------------------------------- Pie
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 20px 18px;
+  }
+
+  &__coords {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__coord {
+    display: flex;
+    flex-direction: column;
+    min-width: 130px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--st-surface-2);
+    border: 1px solid var(--st-border);
+
+    small { font: 700 11px var(--st-font); color: var(--st-muted); }
+    strong { font: 800 15px var(--st-font); color: var(--st-text); font-variant-numeric: tabular-nums; }
+  }
+
+  &__coords.is-set &__coord {
+    border-color: color-mix(in srgb, var(--st-ok) 45%, transparent);
+    strong { color: var(--st-ok); }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 12px;
+    font: 800 14px var(--st-font);
+    color: #fff;
+    cursor: pointer;
+    transition: transform .15s, filter .2s;
+
+    &:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+    &:disabled { opacity: .45; cursor: not-allowed; }
+
+    &--ok {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 12px 26px -14px rgba(5, 150, 105, .95);
+    }
+
+    &--cancel {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 12px 26px -14px rgba(220, 38, 38, .95);
+    }
+  }
+}
+
+@keyframes mp-fade { from { opacity: 0; } }
+@keyframes mp-in { from { opacity: 0; transform: translate(-50%, -46%) scale(.98); } }
+@keyframes mp-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 720px) {
+  .mp {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 92dvh;
+    transform: none;
+    border-radius: 24px 24px 0 0;
+    animation-name: mp-up;
+
+    &__tools { flex-direction: column; }
+    &__me { justify-content: center; }
+    &__foot { flex-direction: column; align-items: stretch; }
+    &__coords { width: 100%; }
+    &__coord { flex: 1; min-width: 0; }
+    &__actions { width: 100%; }
+    &__btn { flex: 1; padding: 0 12px; }
+    &__hint { white-space: normal; text-align: center; width: max-content; max-width: 85%; }
+  }
+
+  @keyframes mp-up { from { transform: translateY(40px); opacity: 0; } }
+}

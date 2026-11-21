@@ -1,0 +1,98 @@
+<header class="st-bar" role="banner">
+  <!-- Marca -->
+  <a class="st-bar__brand" routerLink="/starter" aria-label="Ir Al Centro De Mando">
+    <span class="st-bar__mark">
+      <i-tabler name="shield-check" class="icon-20 d-flex"></i-tabler>
+    </span>
+    <span class="st-bar__brand-text">
+      <strong>Sentinel</strong>
+      <small>Gestión de seguridad</small>
+    </span>
+  </a>
+
+  <!-- Contexto de la página -->
+  <div class="st-bar__context">
+    @if (nav.destinoActivo(); as d) {
+      <span class="st-bar__hub" [style.--hub]="d.hub.color">
+        <i-tabler [name]="d.hub.icono" class="icon-14 d-flex"></i-tabler>
+        {{ d.hub.titulo }}
+      </span>
+      <i-tabler name="chevron-right" class="icon-14 d-flex st-bar__sep"></i-tabler>
+      <span class="st-bar__page">{{ d.titulo }}</span>
+    } @else {
+      <span class="st-bar__page">{{ saludo }}, {{ nombre }}</span>
+    }
+  </div>
+
+  <div class="st-bar__right">
+    <!-- En vivo -->
+    <div class="st-bar__live" title="Hora local">
+      <span class="st-dot st-dot--pulse"></span>
+      <span class="st-bar__live-label">En vivo</span>
+      <span class="st-bar__clock">{{ ahora | date: 'HH:mm:ss' }}</span>
+    </div>
+
+    <!-- Tema -->
+    <button
+      type="button"
+      class="st-theme-switch"
+      [class.is-dark]="esOscuro"
+      (click)="alternarTema()"
+      [attr.aria-label]="esOscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+      [title]="esOscuro ? 'Tema claro' : 'Tema oscuro'"
+    >
+      <span class="st-theme-switch__knob">
+        <i-tabler [name]="esOscuro ? 'moon-stars' : 'sun'" class="icon-14 d-flex"></i-tabler>
+      </span>
+    </button>
+
+    <!-- Mi cuenta: avatar que abre una tarjeta -->
+    <div class="st-me" [class.is-open]="perfilAbierto">
+      <button
+        type="button"
+        class="st-me__btn"
+        (click)="perfilAbierto = !perfilAbierto"
+        [attr.aria-expanded]="perfilAbierto"
+        aria-haspopup="dialog"
+        [title]="nombreCompleto || nombre"
+      >
+        <span class="st-me__av">{{ iniciales }}</span>
+        <span class="st-me__status" aria-hidden="true"></span>
+      </button>
+
+      @if (perfilAbierto) {
+        <section class="st-me__card" role="dialog" aria-label="Mi Cuenta">
+          <header class="st-me__hero">
+            <span class="st-me__av st-me__av--xl">{{ iniciales }}</span>
+            <div class="st-me__id">
+              <strong>{{ nombreCompleto || nombre }}</strong>
+              @if (correo) { <small>{{ correo }}</small> }
+              <span class="st-me__tags">
+                @if (rol) {
+                  <span class="st-me__tag"><i-tabler name="shield-half" class="icon-14 d-flex"></i-tabler>{{ rol }}</span>
+                }
+                <span class="st-me__tag st-me__tag--ok"><span class="st-dot"></span>Desde {{ conectadoDesde | date: 'HH:mm' }}</span>
+              </span>
+            </div>
+          </header>
+
+          <div class="st-me__actions">
+            <a class="st-me__tile" routerLink="/usuarios/perfil-usuario" (click)="perfilAbierto = false">
+              <span class="st-me__tile-ic"><i-tabler name="user-circle" class="icon-20 d-flex"></i-tabler></span>
+              <span class="st-me__tile-txt"><strong>Mi perfil</strong><small>Datos y contraseña</small></span>
+            </a>
+            <button type="button" class="st-me__tile" (click)="alternarTema()">
+              <span class="st-me__tile-ic"><i-tabler [name]="esOscuro ? 'sun' : 'moon-stars'" class="icon-20 d-flex"></i-tabler></span>
+              <span class="st-me__tile-txt"><strong>{{ esOscuro ? 'Tema Claro' : 'Tema Oscuro' }}</strong><small>Apariencia</small></span>
+            </button>
+          </div>
+
+          <button type="button" class="st-me__logout" (click)="cerrarSesion()">
+            <i-tabler name="logout" class="icon-18 d-flex"></i-tabler>
+            Cerrar Sesión
+          </button>
+        </section>
+      }
+    </div>
+  </div>
+</header>

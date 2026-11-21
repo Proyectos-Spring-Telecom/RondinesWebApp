@@ -1,0 +1,69 @@
+@if (hubLanzador(); as hub) {
+  <div class="st-launcher-scrim" (click)="nav.cerrarHub()"></div>
+  <section
+    class="st-launcher"
+    [style.--hub]="hub.color"
+    role="dialog"
+    [attr.aria-label]="'Accesos de ' + hub.titulo"
+  >
+    <header class="st-launcher__head">
+      <span class="st-launcher__icon">
+        <i-tabler [name]="hub.icono" class="icon-24 d-flex"></i-tabler>
+      </span>
+      <div>
+        <h2>{{ hub.titulo }}</h2>
+        <p>{{ hub.destinos.length }} accesos disponibles</p>
+      </div>
+      <button type="button" class="st-launcher__close" (click)="nav.cerrarHub()" aria-label="Cerrar">
+        <i-tabler name="x" class="icon-18 d-flex"></i-tabler>
+      </button>
+    </header>
+
+    <div class="st-launcher__grid">
+      @for (d of hub.destinos; track d.ruta; let i = $index) {
+        <a
+          class="st-tile"
+          [routerLink]="d.ruta"
+          [class.is-active]="esDestinoActivo(d.ruta)"
+          [style.animation-delay.ms]="i * 35"
+        >
+          <span class="st-tile__icon">
+            <i-tabler [name]="d.icono" class="icon-20 d-flex"></i-tabler>
+          </span>
+          <span class="st-tile__body">
+            <strong>{{ d.titulo }}</strong>
+            <small>{{ d.descripcion }}</small>
+          </span>
+          <i-tabler name="arrow-up-right" class="icon-16 d-flex st-tile__go"></i-tabler>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<nav class="st-dock" aria-label="Navegación Principal">
+  @for (hub of nav.hubs; track hub.id) {
+    <button
+      type="button"
+      class="st-dock__btn"
+      [style.--hub]="hub.color"
+      [class.is-active]="esActivo(hub)"
+      [class.is-open]="nav.hubAbierto() === hub.id"
+      (click)="pulsarHub(hub)"
+      [attr.aria-expanded]="hub.ruta && hub.destinos.length <= 1 ? null : nav.hubAbierto() === hub.id"
+    >
+      <span class="st-dock__icon">
+        <i-tabler [name]="hub.icono" class="icon-24 d-flex"></i-tabler>
+      </span>
+      <span class="st-dock__label">{{ hub.titulo }}</span>
+    </button>
+  }
+  <span class="st-dock__divider" aria-hidden="true"></span>
+  <button type="button" class="st-dock__btn st-dock__btn--logout" (click)="cerrarSesion()" style="--hub: #ef4444" title="Cerrar sesión">
+    <span class="st-dock__icon">
+      <i-tabler name="logout" class="icon-24 d-flex"></i-tabler>
+    </span>
+    <span class="st-dock__label st-dock__label--full">Cerrar Sesión</span>
+    <span class="st-dock__label st-dock__label--short">Salir</span>
+  </button>
+</nav>

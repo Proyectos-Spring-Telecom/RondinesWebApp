@@ -127,7 +127,7 @@ export class AgregarInmuebleComponent implements OnInit, OnDestroy {
     toast: true,
     position: 'top-end',
     icon: 'success',
-    title: 'Información aplicada en formulario.',
+    title: 'Información Aplicada En Formulario.',
     showConfirmButton: false,
     timer: 4200,
     timerProgressBar: true,
@@ -301,7 +301,7 @@ export class AgregarInmuebleComponent implements OnInit, OnDestroy {
           const err = (detalle as { __error?: unknown } | null)?.__error;
           if (err) {
             void Swal.fire({
-              title: 'No se pudo cargar el inmueble',
+              title: 'No Se Pudo Cargar El Inmueble',
               text: 'No fue posible obtener la información. Intente de nuevo.',
               icon: 'error',
               confirmButtonColor: '#3085d6',
@@ -1085,7 +1085,7 @@ export class AgregarInmuebleComponent implements OnInit, OnDestroy {
         this.inmuebleForm.get(controlName)?.setValue(null);
         this.constanciaFiscalNombre = null;
         void Swal.fire({
-          title: 'Solo se acepta PDF',
+          title: 'Solo Se Acepta PDF',
           text: 'Para completar el formulario automáticamente debes subir la Constancia de Situación Fiscal en formato PDF.',
           icon: 'warning',
           confirmButtonColor: '#3085d6',
@@ -1202,7 +1202,7 @@ export class AgregarInmuebleComponent implements OnInit, OnDestroy {
   private mostrarAlertaOcrFallido(detalleError: string): void {
     const detalle = detalleError.trim() || 'No se obtuvo un detalle del error.';
     void Swal.fire({
-      title: 'No pudimos leer la constancia automáticamente',
+      title: 'No Pudimos Leer La Constancia Automáticamente',
       html: `
         <p style="margin:0 0 0.75rem;text-align:left;"><strong>Qué ocurrió:</strong> ${this.escapeHtmlSwal(detalle)}</p>
         <p style="margin:0;text-align:left;">
@@ -1211,7 +1211,7 @@ export class AgregarInmuebleComponent implements OnInit, OnDestroy {
         </p>
       `,
       icon: 'info',
-      confirmButtonText: 'Entendido, continuaré manualmente',
+      confirmButtonText: 'Entendido, Continuaré Manualmente',
       confirmButtonColor: '#3085d6',
       background: '#141a21',
       color: '#ffffff',
@@ -1776,7 +1776,7 @@ export class AgregarInmuebleComponent implements OnInit, OnDestroy {
       .join('');
 
     void Swal.fire({
-      title: '¡Revise el formulario!',
+      title: '¡Revise El Formulario!',
       html: `
         <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
           Faltan los siguientes campos obligatorios.
@@ -1857,7 +1857,7 @@ export class AgregarInmuebleComponent implements OnInit, OnDestroy {
   private mostrarSwalGuardandoInmueble(): void {
     this.swalGuardadoInmuebleActivo = true;
     void Swal.fire({
-      title: 'Guardando inmueble…',
+      title: 'Guardando Inmueble…',
       text: 'Registrando la ubicación y los datos, por favor espera.',
       allowOutsideClick: false,
       allowEscapeKey: false,

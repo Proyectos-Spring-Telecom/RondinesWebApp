@@ -67,20 +67,20 @@
             }
           </div>
         </dxi-column>
-        <div *dxTemplate="let row of 'acciones'" class="d-flex gap-3 justify-content-center">
+        <div *dxTemplate="let row of 'acciones'" class="st-acts">
           <div *appHasPermission="'14'">
-            <button valueExpr="id" id="actualizarButton" class="btnAcciones" (click)="actualizarPermiso(row.data.id)">
-              <i class="fa fa-edit"></i>
+            <button valueExpr="id" id="actualizarButton" type="button" class="btnAcciones st-act st-act--edit" title="Editar" aria-label="Editar" (click)="actualizarPermiso(row.data.id)">
+              <mat-icon class="st-act__ic">edit_square</mat-icon><span class="st-act__lbl">Editar</span>
             </button>
           </div>
           <div *appHasPermission="'16'">
             @if (row.data.estatus === 0) {
-            <button id="pinButton" class="btnAcciones" (click)="activar(row.data)">
-              <i class="fa fa-arrow-up"></i>
+            <button id="pinButton" type="button" class="btnAcciones st-act st-act--on" title="Activar" aria-label="Activar" (click)="activar(row.data)">
+              <mat-icon class="st-act__ic">toggle_on</mat-icon><span class="st-act__lbl">Activar</span>
             </button>
             } @else {
-            <button id="deleteButton" class="btnAcciones" (click)="desactivar(row.data)">
-              <i class="fa fa-arrow-down"></i>
+            <button id="deleteButton" type="button" class="btnAcciones st-act st-act--off" title="Desactivar" aria-label="Desactivar" (click)="desactivar(row.data)">
+              <mat-icon class="st-act__ic">toggle_off</mat-icon><span class="st-act__lbl">Desactivar</span>
             </button>
             }
           </div>

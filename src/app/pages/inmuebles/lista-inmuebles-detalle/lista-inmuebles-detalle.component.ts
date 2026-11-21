@@ -545,7 +545,7 @@ export class ListaInmueblesDetalleComponent implements OnInit, OnChanges, OnDest
         },
         error: () => {
           void this.swalToastDescargaError.fire({
-            title: 'No se pudo descargar',
+            title: 'No Se Pudo Descargar',
             text: 'No se obtuvo el archivo. Verifica la URL o el acceso al almacenamiento.',
           });
         },

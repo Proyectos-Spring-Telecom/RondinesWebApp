@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { ClientesRoutingModule } from './clientes-routing.module';
 import { MatIconModule } from '@angular/material/icon';
-import { DxButtonModule, DxDataGridModule } from 'devextreme-angular';
+import { DxButtonModule, DxDataGridModule, DxTextBoxModule, DxSelectBoxModule, DxDateBoxModule, DxNumberBoxModule, DxTextAreaModule } from 'devextreme-angular';
 import { DxAccordionModule } from 'devextreme-angular/ui/accordion';
 import { ListaClientesComponent } from './lista-clientes/lista-clientes.component';
 import { MaterialModule } from 'src/app/material.module';
@@ -16,6 +16,7 @@ import { ListaClientesDetalleComponent } from './lista-clientes-detalle/lista-cl
 @NgModule({
   declarations: [ListaClientesComponent, AgregarClienteComponent, ListaClientesDetalleComponent],
   imports: [
+    DxTextBoxModule, DxSelectBoxModule, DxDateBoxModule, DxNumberBoxModule, DxTextAreaModule,
     CommonModule,
     ClientesRoutingModule,
     MatIconModule,

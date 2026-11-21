@@ -23,7 +23,7 @@
                 class="input-group-text fw-bold"><mat-icon>apartment</mat-icon></span>
               <div class="form-floating flex-grow-1"><input id="nombreInmueble" type="text" class="form-control"
                   formControlName="nombreInmueble" placeholder="Nombre del inmueble" /><label
-                  for="nombreInmueble">Nombre del inmueble</label></div>
+                  for="nombreInmueble">Nombre Del Inmueble</label></div>
             </div>
           </div>
           <div class="col-12 col-md-4">
@@ -32,7 +32,7 @@
                 class="input-group-text fw-bold"><mat-icon>person_outline</mat-icon></span>
               <div class="form-floating flex-grow-1 perm-select-floating">
                 <select id="idArrendador" class="form-select" formControlName="idArrendador"
-                  aria-label="Arrendador (cliente)">
+                  aria-label="Arrendador (Cliente)">
                   <option [ngValue]="null" disabled>Selecciona arrendador</option>
                   <option *ngFor="let cliente of listaClientes" [ngValue]="cliente.id">
                     {{ cliente.nombre }}
@@ -45,41 +45,41 @@
             </div>
           </div>
           <div class="col-12 col-md-4"><label for="direccionInmueble" class="form-label perm-label">Dirección
-              fiscal</label>
+              Fiscal</label>
             <div class="input-group input-group-lg perm-ig"><span
                 class="input-group-text fw-bold"><mat-icon>location_on</mat-icon></span>
               <div class="form-floating flex-grow-1"><input id="direccionInmueble" type="text" class="form-control"
                   formControlName="direccionInmueble" placeholder="Dirección fiscal" /><label
-                  for="direccionInmueble">Dirección fiscal</label></div>
+                  for="direccionInmueble">Dirección Fiscal</label></div>
             </div>
           </div>
-          <div class="col-12 col-md-4"><label for="estatusInmueble" class="form-label perm-label">Estatus del
-              inmueble</label>
+          <div class="col-12 col-md-4"><label for="estatusInmueble" class="form-label perm-label">Estatus Del
+              Inmueble</label>
             <div class="input-group input-group-lg perm-ig"><span
                 class="input-group-text fw-bold"><mat-icon>flag</mat-icon></span>
               <div class="form-floating flex-grow-1">
                 <select id="estatusInmueble" class="form-select" formControlName="estatusInmueble"
-                  aria-label="Estatus del inmueble">
+                  aria-label="Estatus Del Inmueble">
                   <option [ngValue]="null" disabled></option>
                   <option value="RENTADO">Rentado</option>
                   <option value="PROPIO">Propio</option>
                 </select>
-                <label for="estatusInmueble">Estatus del inmueble</label>
+                <label for="estatusInmueble">Estatus Del Inmueble</label>
               </div>
             </div>
           </div>
-          <div class="col-12 col-md-4"><label for="fechaInicio" class="form-label perm-label">Inicio de vigencia</label>
+          <div class="col-12 col-md-4"><label for="fechaInicio" class="form-label perm-label">Inicio De Vigencia</label>
             <div class="input-group input-group-lg perm-ig"><span
                 class="input-group-text fw-bold"><mat-icon>event</mat-icon></span>
               <div class="form-floating flex-grow-1"><input id="fechaInicio" type="date" class="form-control"
-                  formControlName="fechaInicio" /><label for="fechaInicio">Inicio de vigencia</label></div>
+                  formControlName="fechaInicio" /><label for="fechaInicio">Inicio De Vigencia</label></div>
             </div>
           </div>
-          <div class="col-12 col-md-4"><label for="fechaFin" class="form-label perm-label">Fin de vigencia</label>
+          <div class="col-12 col-md-4"><label for="fechaFin" class="form-label perm-label">Fin De Vigencia</label>
             <div class="input-group input-group-lg perm-ig"><span
                 class="input-group-text fw-bold"><mat-icon>event_available</mat-icon></span>
               <div class="form-floating flex-grow-1"><input id="fechaFin" type="date" class="form-control"
-                  formControlName="fechaFin" /><label for="fechaFin">Fin de vigencia</label></div>
+                  formControlName="fechaFin" /><label for="fechaFin">Fin De Vigencia</label></div>
             </div>
           </div>
           <div class="col-12 col-md-4"><label for="nombreRepresentanteLegal"
@@ -128,7 +128,7 @@
                   formControlName="rentaMxn"
                   placeholder="Monto de renta"
                 />
-                <label for="rentaMxn">Monto de renta</label>
+                <label for="rentaMxn">Monto De Renta</label>
               </div>
             </div>
           </div>
@@ -137,7 +137,7 @@
             *ngIf="mostrarCamposRenta"
             @camposRentaReveal
           >
-            <label for="tiempoRentaAnios" class="form-label perm-label">Tiempo de renta (años)</label>
+            <label for="tiempoRentaAnios" class="form-label perm-label">Tiempo De Renta (Años)</label>
             <div class="input-group input-group-lg perm-ig">
               <span class="input-group-text fw-bold"><mat-icon>hourglass_bottom</mat-icon></span>
               <div class="form-floating flex-grow-1">
@@ -148,15 +148,15 @@
                   formControlName="tiempoRentaAnios"
                   placeholder="Tiempo de renta"
                 />
-                <label for="tiempoRentaAnios">Tiempo de renta</label>
+                <label for="tiempoRentaAnios">Tiempo De Renta</label>
               </div>
             </div>
           </div>
 
-          <!-- <div class="col-12 col-md-3 col-xl-3" style="display:grid;"><label class="form-label perm-label">Ubicación del
-              inmueble</label><button type="button" class="inmueble-geo-trigger"
+          <!-- <div class="col-12 col-md-3 col-xl-3" style="display:grid;"><label class="form-label perm-label">Ubicación Del
+              Inmueble</label><button type="button" class="inmueble-geo-trigger"
               title="Seleccionar ubicación del inmueble" (click)="abrirModalMapa()"><i class="fa fa-map-marker"></i>
-              Seleccionar ubicación</button></div> -->
+              Seleccionar Ubicación</button></div> -->
 
           <ng-container *ngIf="!cargandoDetalle; else cargandoDetalleInmuebleTpl">
 
@@ -186,53 +186,53 @@
                   <div class="arrend-accordion-inner pt-3 pb-2" [formGroupName]="i">
                     <div class="row g-3">
                       <div class="col-12 col-md-4">
-                        <label class="form-label perm-label">Tipo de servicio</label>
+                        <label class="form-label perm-label">Tipo De Servicio</label>
                         <div class="input-group input-group-lg perm-ig"><span
                             class="input-group-text fw-bold"><mat-icon>fact_check</mat-icon></span>
                           <div class="form-floating flex-grow-1 perm-select-floating">
                             <select class="form-select" formControlName="idTipoServicio"
-                              aria-label="Tipo de servicio">
+                              aria-label="Tipo De Servicio">
                               <option [ngValue]="null"></option>
                               <option *ngFor="let srv of listaCatServicios" [ngValue]="srv.id">
                                 {{ etiquetaCatServicio(srv) }}
                               </option>
                             </select>
-                            <label>Tipo de servicio</label>
+                            <label>Tipo De Servicio</label>
                           </div>
                         </div>
                       </div>
                       <div class="col-12 col-md-4">
-                        <label class="form-label perm-label">Número de contrato</label>
+                        <label class="form-label perm-label">Número De Contrato</label>
                         <div class="input-group input-group-lg perm-ig"><span
                             class="input-group-text fw-bold"><mat-icon>bolt</mat-icon></span>
                           <div class="form-floating flex-grow-1"><input type="text" class="form-control"
                               formControlName="servicioNumeroContrato" placeholder="Número de contrato" /><label>Número
-                              de
-                              contrato</label></div>
+                              De
+                              Contrato</label></div>
                         </div>
                       </div>
                       <div class="col-12 col-md-4">
-                        <label class="form-label perm-label">Fecha de pago</label>
+                        <label class="form-label perm-label">Fecha De Pago</label>
                         <div class="input-group input-group-lg perm-ig"><span
                             class="input-group-text fw-bold"><mat-icon>event</mat-icon></span>
                           <div class="form-floating flex-grow-1">
                             <input type="date" class="form-control" formControlName="servicioFechaPago" />
-                            <label>Fecha de pago</label>
+                            <label>Fecha De Pago</label>
                           </div>
                         </div>
                       </div>
                       <div class="col-12 col-md-4">
-                        <label class="form-label perm-label">Último día de pago</label>
+                        <label class="form-label perm-label">Último Día De Pago</label>
                         <div class="input-group input-group-lg perm-ig">
                           <span class="input-group-text fw-bold"><mat-icon>event_available</mat-icon></span>
                           <div class="form-floating flex-grow-1">
                             <input type="date" class="form-control" formControlName="servicioUltimoDiaPago" />
-                            <label>Último día de pago</label>
+                            <label>Último Día De Pago</label>
                           </div>
                         </div>
                       </div>
                       <div class="col-12 col-md-4">
-                        <label class="form-label perm-label d-block mb-2">Comprobante de pago</label>
+                        <label class="form-label perm-label d-block mb-2">Comprobante De Pago</label>
                         <div class="uploader-hero srv-pago-uploader">
                           <div class="uploader srv-pago-uploader__card">
                             <div class="uploader__glow"></div>
@@ -306,29 +306,29 @@
                   [title]="claveEstableZonaAccordion(i)">
                   <div class="arrend-accordion-item-body arrend-accordion-inner pt-3 pb-2" [formGroupName]="i">
                     <div class="row g-4 arrend-contrato-fila-campos">
-                      <div class="col-12 col-md-4"><label class="form-label perm-label">Zona principal</label>
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Zona Principal</label>
                         <div class="input-group input-group-lg perm-ig"><span
                             class="input-group-text fw-bold"><mat-icon>layers</mat-icon></span>
                           <div class="form-floating flex-grow-1"><input type="text" class="form-control"
                               formControlName="zonaPrincipal" placeholder="Ej.: Planta baja corporativo" /><label>Ej.:
-                              Planta baja corporativo</label></div>
+                              Planta Baja Corporativo</label></div>
                         </div>
                       </div>
-                      <div class="col-12 col-md-4"><label class="form-label perm-label">Superficie de zona (m²)</label>
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Superficie De Zona (M²)</label>
                         <div class="input-group input-group-lg perm-ig"><span
                             class="input-group-text fw-bold"><mat-icon>square_foot</mat-icon></span>
                           <div class="form-floating flex-grow-1"><input type="number" class="form-control"
-                              formControlName="zonaSuperficieM2" placeholder="m² de la zona" /><label>m² de la
-                              zona</label></div>
+                              formControlName="zonaSuperficieM2" placeholder="m² de la zona" /><label>M² De La
+                              Zona</label></div>
                         </div>
                       </div>
-                      <div class="col-12 col-md-4"><label class="form-label perm-label">Superficie disponible predio
-                          (m²)</label>
+                      <div class="col-12 col-md-4"><label class="form-label perm-label">Superficie Disponible Predio
+                          (M²)</label>
                         <div class="input-group input-group-lg perm-ig"><span
                             class="input-group-text fw-bold"><mat-icon>crop_square</mat-icon></span>
                           <div class="form-floating flex-grow-1"><input type="number" class="form-control"
-                              formControlName="superficieDisponiblePredioM2" placeholder="m² disponibles" /><label>m²
-                              disponibles</label></div>
+                              formControlName="superficieDisponiblePredioM2" placeholder="m² disponibles" /><label>M²
+                              Disponibles</label></div>
                         </div>
                       </div>
                     </div>
@@ -337,7 +337,7 @@
                         class="locales-builder__head d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
                         <div class="locales-builder__title">
                           <span class="locales-builder__eyebrow">Pertenece a zona {{ i + 1 }}</span>
-                          <h6 class="m-0 locales-builder__heading">Locales de la zona</h6>
+                          <h6 class="m-0 locales-builder__heading">Locales De La Zona</h6>
                         </div>
                         <button type="button" class="arrend-fa-add-btn ms-md-auto" mat-flat-button color="primary"
                           (click)="agregarLocalZona(i)"><mat-icon>add</mat-icon> Agregar Local</button>
@@ -356,7 +356,7 @@
                             [title]="claveEstableLocalAccordion(i, j)">
                             <div class="arrend-accordion-inner pt-3 pb-2" [formGroupName]="j">
                               <div class="row g-3 locales-local-campos">
-                                <div class="col-12 col-md-4"><label class="form-label perm-label">Nombre del local</label>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Nombre Del Local</label>
                                   <div class="input-group input-group-lg perm-ig"><span
                                       class="input-group-text fw-bold"><mat-icon>storefront</mat-icon></span>
                                     <div class="form-floating flex-grow-1"><input type="text" class="form-control"
@@ -364,16 +364,16 @@
                                         A-01</label></div>
                                   </div>
                                 </div>
-                                <div class="col-12 col-md-4"><label class="form-label perm-label">Área (m²)</label>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Área (M²)</label>
                                   <div class="input-group input-group-lg perm-ig"><span
                                       class="input-group-text fw-bold"><mat-icon>square_foot</mat-icon></span>
                                     <div class="form-floating flex-grow-1"><input type="number" class="form-control"
-                                        formControlName="areaM2" placeholder="m² del local" /><label>m² del
-                                        local</label></div>
+                                        formControlName="areaM2" placeholder="m² del local" /><label>M² Del
+                                        Local</label></div>
                                   </div>
                                 </div>
-                                <div class="col-12 col-md-4"><label class="form-label perm-label">Estatus del
-                                    local</label>
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Estatus Del
+                                    Local</label>
                                   <div class="input-group input-group-lg perm-ig"><span
                                       class="input-group-text fw-bold"><mat-icon>flag</mat-icon></span>
                                     <div class="form-floating flex-grow-1 perm-select-floating">
@@ -385,27 +385,27 @@
                                         <option [ngValue]="2">Ocupado</option>
                                         <option [ngValue]="3">Apartado</option>
                                       </select>
-                                      <label>Estatus del local</label>
+                                      <label>Estatus Del Local</label>
                                     </div>
                                   </div>
                                 </div>
-                                <div class="col-12 col-md-4"><label class="form-label perm-label">Renta sin
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Renta Sin
                                     IVA</label>
                                   <div class="input-group input-group-lg perm-ig"><span
                                       class="input-group-text fw-bold"><mat-icon>payments</mat-icon></span>
                                     <div class="form-floating flex-grow-1"><input type="number" class="form-control"
                                         formControlName="mensualidad" placeholder="Renta sin IVA" min="0" step="0.01"
-                                        (input)="onLocalMontosSinIvaInput(i, j)" /><label>Renta sin IVA</label></div>
+                                        (input)="onLocalMontosSinIvaInput(i, j)" /><label>Renta Sin IVA</label></div>
                                   </div>
                                 </div>
-                                <div class="col-12 col-md-4"><label class="form-label perm-label">Mantenimiento sin
+                                <div class="col-12 col-md-4"><label class="form-label perm-label">Mantenimiento Sin
                                     IVA</label>
                                   <div class="input-group input-group-lg perm-ig"><span
                                       class="input-group-text fw-bold"><mat-icon>build</mat-icon></span>
                                     <div class="form-floating flex-grow-1"><input type="number" class="form-control"
                                         formControlName="mantenimientoSinIva" placeholder="Mantenimiento sin IVA"
                                         min="0" step="0.01"
-                                        (input)="onLocalMontosSinIvaInput(i, j)" /><label>Mantenimiento sin IVA</label>
+                                        (input)="onLocalMontosSinIvaInput(i, j)" /><label>Mantenimiento Sin IVA</label>
                                     </div>
                                   </div>
                                 </div>
@@ -433,21 +433,21 @@
                                   </div>
                                 </div>
                                 <div class="col-12 col-md-4" *ngIf="localAplicaIva(i, j)" @camposRentaReveal>
-                                  <label class="form-label perm-label">Renta con IVA</label>
+                                  <label class="form-label perm-label">Renta Con IVA</label>
                                   <div class="input-group input-group-lg perm-ig"><span
                                       class="input-group-text fw-bold"><mat-icon>calculate</mat-icon></span>
                                     <div class="form-floating flex-grow-1"><input type="number" class="form-control"
                                         formControlName="rentaConIva" placeholder="Renta con IVA" min="0"
-                                        step="0.01" /><label>Renta con IVA</label></div>
+                                        step="0.01" /><label>Renta Con IVA</label></div>
                                   </div>
                                 </div>
                                 <div class="col-12 col-md-4" *ngIf="localAplicaIva(i, j)" @camposRentaReveal>
-                                  <label class="form-label perm-label">Mantenimiento con IVA</label>
+                                  <label class="form-label perm-label">Mantenimiento Con IVA</label>
                                   <div class="input-group input-group-lg perm-ig"><span
                                       class="input-group-text fw-bold"><mat-icon>functions</mat-icon></span>
                                     <div class="form-floating flex-grow-1"><input type="number" class="form-control"
                                         formControlName="mantenimientoConIva" placeholder="Mantenimiento con IVA"
-                                        min="0" step="0.01" /><label>Mantenimiento con IVA</label></div>
+                                        min="0" step="0.01" /><label>Mantenimiento Con IVA</label></div>
                                   </div>
                                 </div>
                                 <div class="col-12 col-md-4"><label class="form-label perm-label">Giro</label>
@@ -459,7 +459,7 @@
                                   </div>
                                 </div>
                                 <div class="col-12 col-md-4">
-                                  <label class="form-label perm-label d-block mb-2">Fachada del Local</label>
+                                  <label class="form-label perm-label d-block mb-2">Fachada Del Local</label>
                                   <div class="uploader-hero srv-pago-uploader">
                                     <div class="uploader srv-pago-uploader__card">
                                       <div class="uploader__glow"></div>
@@ -555,7 +555,7 @@
               <div class="arrend-fa-hero__body">
                 <div class="arrend-fa-head d-flex align-items-center justify-content-between flex-wrap gap-3">
                   <div class="d-flex align-items-center flex-wrap gap-2 arrend-fa-title-wrap">
-                    <h6 class="arrend-fa-section-title m-0">Documentos e Imágenes</h6>
+                    <h6 class="arrend-fa-section-title m-0">Documentos E Imágenes</h6>
                   </div>
                 </div>
               </div>
@@ -616,13 +616,13 @@
             </ng-template>
             <div class="row g-3 g-lg-4 mt-0 uploader-wrap docs-uploader-docs-row align-items-stretch">
               <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                <label class="form-label perm-label docs-uploader-label">Licencia de funcionamiento</label>
+                <label class="form-label perm-label docs-uploader-label">Licencia De Funcionamiento</label>
                 <div class="uploader-hero flex-grow-1">
                   <div class="uploader">
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>image</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: imagenLicenciaFuncionamientoUrl,
@@ -640,13 +640,13 @@
               </div>
 
               <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                <label class="form-label perm-label docs-uploader-label">Uso de suelo</label>
+                <label class="form-label perm-label docs-uploader-label">Uso De Suelo</label>
                 <div class="uploader-hero flex-grow-1">
                   <div class="uploader">
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>image</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: imagenUsoSueloUrl,
@@ -670,7 +670,7 @@
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>home</mat-icon></div>
-                      <h6 class="uploader__title">Sube imagen</h6>
+                      <h6 class="uploader__title">Sube Imagen</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: imagenFachadaUrl,
@@ -694,7 +694,7 @@
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>map</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: imagenPlanoUrl,
@@ -714,13 +714,13 @@
               <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card"
                 #autocargaCsfCardInmueble
                 [class.autocarga-contrato-highlight]="resaltarAutocargaContrato">
-                <label class="form-label perm-label docs-uploader-label">Constancia de Situación Fiscal</label>
+                <label class="form-label perm-label docs-uploader-label">Constancia De Situación Fiscal</label>
                 <div class="uploader-hero flex-grow-1">
                   <div class="uploader">
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <p class="autocarga-contrato-hint" *ngIf="resaltarAutocargaContrato">
                         Sube Aquí El PDF De La Constancia Para Intentar Completar El Formulario.
@@ -743,13 +743,13 @@
               </div>
 
               <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                <label class="form-label perm-label docs-uploader-label">Comprobante de Domicilio</label>
+                <label class="form-label perm-label docs-uploader-label">Comprobante De Domicilio</label>
                 <div class="uploader-hero flex-grow-1">
                   <div class="uploader">
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: comprobanteDomicilioUrl,
@@ -786,7 +786,7 @@
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>image</mat-icon></div>
-                      <h6 class="uploader__title">Sube imagen</h6>
+                      <h6 class="uploader__title">Sube Imagen</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCtaGaleria; context: {
                         url: galCtrl.get('url')?.value,
@@ -804,14 +804,14 @@
               </ng-container>
 
               <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                <label class="form-label perm-label docs-uploader-label" id="label-csf-rep-legal">Constancia de Situación
-                  Fiscal del Representante Legal</label>
+                <label class="form-label perm-label docs-uploader-label" id="label-csf-rep-legal">Constancia De Situación
+                  Fiscal Del Representante Legal</label>
                 <div class="uploader-hero flex-grow-1">
                   <div class="uploader">
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: constanciaRepLegalUrl,
@@ -838,7 +838,7 @@
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>badge</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: ineRepresentanteUrl,
@@ -863,7 +863,7 @@
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: archivoEscrituraUrl,
@@ -886,7 +886,7 @@
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>receipt_long</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: boletaPredialUrl,
@@ -908,13 +908,13 @@
                 *ngIf="mostrarCamposRenta"
                 @camposRentaReveal
               >
-                <label class="form-label perm-label docs-uploader-label">Contrato de renta</label>
+                <label class="form-label perm-label docs-uploader-label">Contrato De Renta</label>
                 <div class="uploader-hero flex-grow-1">
                   <div class="uploader">
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>description</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <ng-container *ngTemplateOutlet="docsUploaderCta; context: {
                         url: contratoRentaUrl,
@@ -937,7 +937,7 @@
                     <div class="uploader__glow"></div>
                     <div class="uploader__body">
                       <div class="uploader__icon"><mat-icon>water_drop</mat-icon></div>
-                      <h6 class="uploader__title">Sube archivo</h6>
+                      <h6 class="uploader__title">Sube Archivo</h6>
                       <p class="uploader__subtitle">Arrastra y suelta o</p>
                       <div class="uploader__cta">
                         <button mat-flat-button color="primary" type="button"
@@ -990,17 +990,17 @@
                               <span class="input-group-text socios-input-group-icon"><mat-icon aria-hidden="true">person</mat-icon></span>
                               <div class="form-floating flex-grow-1">
                                 <input type="text" class="form-control" formControlName="nombreSocio" placeholder="Nombre del socio" />
-                                <label>Nombre del socio</label>
+                                <label>Nombre Del Socio</label>
                               </div>
                             </div>
                           </div>
                           <div class="col-12 col-md-6">
-                            <label class="form-label perm-label">RFC (opcional)</label>
+                            <label class="form-label perm-label">RFC (Opcional)</label>
                             <div class="input-group input-group-lg perm-ig">
                               <span class="input-group-text socios-input-group-icon"><mat-icon aria-hidden="true">badge</mat-icon></span>
                               <div class="form-floating flex-grow-1">
                                 <input type="text" class="form-control" formControlName="rfcSocio" placeholder="RFC del socio" />
-                                <label>RFC del socio</label>
+                                <label>RFC Del Socio</label>
                               </div>
                             </div>
                           </div>
@@ -1008,13 +1008,13 @@
                         <p class="socios-subhead socios-subhead--docs"><mat-icon class="socios-subhead__icon" aria-hidden="true">folder_special</mat-icon> Documentación</p>
                         <div class="row g-3 socios-docs">
                           <div class="col-12 col-md-4">
-                            <label class="form-label perm-label d-block mb-2">Constancia de Situación Fiscal</label>
+                            <label class="form-label perm-label d-block mb-2">Constancia De Situación Fiscal</label>
                             <div class="uploader-hero">
                               <div class="uploader">
                                 <div class="uploader__glow"></div>
                                 <div class="uploader__body">
                                   <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                                  <h6 class="uploader__title">Sube archivo</h6>
+                                  <h6 class="uploader__title">Sube Archivo</h6>
                                   <p class="uploader__subtitle">Arrastra y suelta o</p>
                                   <div class="uploader__cta">
                                     <button mat-flat-button color="primary" type="button" (click)="openSocioFilePicker(socioCsfInput)">Seleccionar</button>
@@ -1029,13 +1029,13 @@
                             </div>
                           </div>
                           <div class="col-12 col-md-4">
-                            <label class="form-label perm-label d-block mb-2">Comprobante de Domicilio</label>
+                            <label class="form-label perm-label d-block mb-2">Comprobante De Domicilio</label>
                             <div class="uploader-hero">
                               <div class="uploader">
                                 <div class="uploader__glow"></div>
                                 <div class="uploader__body">
                                   <div class="uploader__icon"><mat-icon>picture_as_pdf</mat-icon></div>
-                                  <h6 class="uploader__title">Sube archivo</h6>
+                                  <h6 class="uploader__title">Sube Archivo</h6>
                                   <p class="uploader__subtitle">Arrastra y suelta o</p>
                                   <div class="uploader__cta">
                                     <button mat-flat-button color="primary" type="button" (click)="openSocioFilePicker(socioCompInput)">Seleccionar</button>
@@ -1086,7 +1086,7 @@
     <div class="row docs-modal__header">
       <div class="col-12">
         <span class="docs-modal__eyebrow docs-modal__eyebrow--destacado">Ubicación obligatoria</span>
-        <h3 class="docs-modal__title">Inmueble: {{ inmuebleForm.get('nombreInmueble')?.value || 'Seleccionar ubicación' }}</h3>
+        <h3 class="docs-modal__title">Inmueble: {{ inmuebleForm.get('NombreInmueble')?.value || 'Seleccionar Ubicación' }}</h3>
         <p class="docs-modal__subtitle docs-modal__subtitle--destacado">
           Toca el mapa en la ubicación exacta de tu inmueble. Es obligatorio y debe ser correcta.
         </p>
@@ -1107,7 +1107,7 @@
         </button>
         <button type="button" class="docs-modal__btn" (click)="confirmarUbicacionMapa()"
           [disabled]="loadingSubmit">
-          {{ mapaModalInicial ? 'Confirmar ubicación' : 'Guardar' }}
+          {{ mapaModalInicial ? 'Confirmar Ubicación' : 'Guardar' }}
         </button>
       </div>
     </div>

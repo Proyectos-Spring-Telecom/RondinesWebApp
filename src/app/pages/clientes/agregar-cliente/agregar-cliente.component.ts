@@ -41,7 +41,7 @@ export class AgregarClienteComponent implements OnInit {
     toast: true,
     position: 'top-end',
     icon: 'success',
-    title: 'Información aplicada en formulario.',
+    title: 'Información Aplicada En Formulario.',
     showConfirmButton: false,
     timer: 4200,
     timerProgressBar: true,
@@ -140,7 +140,7 @@ export class AgregarClienteComponent implements OnInit {
           const d = extraerClienteDetalleApi(resp);
           if (!d || Object.keys(d).length === 0) {
             void Swal.fire({
-              title: 'Sin datos',
+              title: 'Sin Datos',
               text: 'No se encontró información del cliente.',
               icon: 'warning',
               confirmButtonColor: '#3085d6',
@@ -159,7 +159,7 @@ export class AgregarClienteComponent implements OnInit {
             e?.message ??
             'No se pudo cargar el cliente. Intenta de nuevo.';
           void Swal.fire({
-            title: 'Error al cargar',
+            title: 'Error Al Cargar',
             text: String(text),
             icon: 'error',
             confirmButtonColor: '#3085d6',
@@ -543,6 +543,9 @@ export class AgregarClienteComponent implements OnInit {
     n.updateValueAndValidity({ emitEvent: false });
   }
 
+  /** Texto del selector de cliente vinculado (dx-select-box). */
+  etiquetaPadre = (c: any): string => (c ? this.etiquetaArrendadorOpcion(c) : "");
+
   sanitizeInput(event: any): void {
     const inputElement = event.target as HTMLInputElement;
     const sanitizedValue = inputElement.value.replace(/[^A-Za-z0-9]/g, '');
@@ -563,8 +566,8 @@ export class AgregarClienteComponent implements OnInit {
   }
 
   allowOnlyNumbers(event: KeyboardEvent): void {
-    const charCode = event.keyCode ? event.keyCode : event.which;
-    if (charCode < 48 || charCode > 57) {
+    if (!event || event.ctrlKey || event.metaKey || event.altKey || (event.key && event.key.length > 1)) return;
+    if (!/^\d$/.test(event.key)) {
       event.preventDefault();
     }
   }
@@ -1052,7 +1055,7 @@ export class AgregarClienteComponent implements OnInit {
     Swal.fire({
       color: '#ffffff',
       background: '#141a21',
-      title: '¡Faltan campos obligatorios!',
+      title: '¡Faltan Campos Obligatorios!',
       html: `
         <p style="text-align:center;font-size:15px;margin-bottom:16px;color:white">
           Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>
@@ -1341,7 +1344,7 @@ export class AgregarClienteComponent implements OnInit {
           color: '#ffffff',
           background: '#141a21',
           icon: 'warning',
-          title: 'Formato no permitido',
+          title: 'Formato No Permitido',
           text: 'El logotipo acepta PNG, JPG, JPEG o PDF (máx. 10 MB).',
         });
       }
@@ -1523,7 +1526,7 @@ export class AgregarClienteComponent implements OnInit {
   private mostrarAlertaOcrFallido(detalleError: string): void {
     const detalle = detalleError.trim() || 'No se obtuvo un detalle del error.';
     void Swal.fire({
-      title: 'No pudimos leer la constancia automáticamente',
+      title: 'No Pudimos Leer La Constancia Automáticamente',
       html: `
         <p style="margin:0 0 0.75rem;text-align:left;"><strong>Qué ocurrió:</strong> ${this.escapeHtmlSwal(detalle)}</p>
         <p style="margin:0;text-align:left;">
@@ -1532,7 +1535,7 @@ export class AgregarClienteComponent implements OnInit {
         </p>
       `,
       icon: 'info',
-      confirmButtonText: 'Entendido, continuaré manualmente',
+      confirmButtonText: 'Entendido, Continuaré Manualmente',
       confirmButtonColor: '#3085d6',
       background: '#141a21',
       color: '#ffffff',
@@ -1555,7 +1558,7 @@ export class AgregarClienteComponent implements OnInit {
     this.procesandoConstanciaOcr = true;
 
     void Swal.fire({
-      title: 'Leyendo constancia fiscal…',
+      title: 'Leyendo Constancia Fiscal…',
       text: 'Extrayendo datos del PDF, por favor espera.',
       allowOutsideClick: false,
       allowEscapeKey: false,
@@ -1635,7 +1638,7 @@ export class AgregarClienteComponent implements OnInit {
       this.clienteForm.get('constanciaSituacionFiscal')?.setValue(null);
       this.csfFileName = null;
       void Swal.fire({
-        title: 'Solo se acepta PDF',
+        title: 'Solo Se Acepta PDF',
         text: 'Para completar el formulario automáticamente debes subir la Constancia de Situación Fiscal en formato PDF.',
         icon: 'warning',
         confirmButtonColor: '#3085d6',

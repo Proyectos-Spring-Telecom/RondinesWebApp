@@ -1,0 +1,90 @@
+<div [@routeAnimation] class="card card--panel perm-wrapper">
+    <header class="perm-head" role="region" aria-label="Sección: Reportes">
+        <div class="perm-head__icon" aria-hidden="true">
+            <mat-icon>assessment</mat-icon>
+        </div>
+
+        <div class="perm-head__text">
+            <span class="eyebrow">Sección</span>
+            <h2>Reportes</h2>
+        </div>
+
+        <nav class="perm-head__crumbs" aria-label="Ruta">
+            <span class="crumb">Operación</span>
+            <span class="sep">/</span>
+            <span class="crumb active">Reportes</span>
+        </nav>
+    </header>
+
+    <div class="surface">
+        <form [formGroup]="filtrosForm" class="hist-renta-filtros-panel w-100 mb-3">
+            <div class="hist-renta-filtros-panel__grid hist-renta-filtros-panel__grid--cinco">
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="repFechaInicio">Fecha Inicio</label>
+                    <dx-date-box class="st-dx" id="repFechaInicio" formControlName="fechaInicio" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                </div>
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="repFechaFin">Fecha Fin</label>
+                    <dx-date-box class="st-dx" id="repFechaFin" formControlName="fechaFin" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                </div>
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="repGuardia">Guardia</label>
+                    <dx-text-box class="st-dx" id="repGuardia" formControlName="guardia" placeholder="Guardia" stylingMode="outlined"></dx-text-box>
+                </div>
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="repZona">Zona</label>
+                    <dx-text-box class="st-dx" id="repZona" formControlName="zona" placeholder="Zona" stylingMode="outlined"></dx-text-box>
+                </div>
+                <div>
+                    <label class="form-label mb-1 hist-renta-filtro-fechas__label" for="repTipo">Tipo De Reporte</label>
+                    <dx-select-box class="st-dx" id="repTipo" formControlName="tipo" [items]="[{ valor: '', texto: 'Todos' }, { valor: 'Rondines', texto: 'Rondines' }, { valor: 'Incidencias', texto: 'Incidencias' }, { valor: 'Accesos', texto: 'Accesos' }, { valor: 'Supervisión', texto: 'Supervisión' }]" valueExpr="valor" displayExpr="texto" placeholder="Selecciona…" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
+                </div>
+                <div class="hist-renta-filtros-panel__accion">
+                    <button type="button" (click)="aplicarFiltros()" mat-flat-button class="bg-primary">
+                        <i class="fa fa-filter"></i> Filtrar
+                    </button>
+                    <button type="button" (click)="limpiarCampos()" mat-flat-button class="bg-success">
+                        <i class="fa fa-eraser"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="mt-3">
+            <dx-data-grid id="gridContainer" class="inm-data-grid" [columnHidingEnabled]="true" [showBorders]="true"
+                [hoverStateEnabled]="false" [showColumnLines]="false" [showRowLines]="true"
+                [rowAlternationEnabled]="true" [dataSource]="listaReportes" [keyExpr]="'id'"
+                [remoteOperations]="{ paging: true }" [width]="'100%'" [paging]="{ pageSize: pageSize }" [pager]="{ 
+                                showPageSizeSelector: true, 
+                                allowedPageSizes: [50], 
+                                showInfo: true,
+                                infoText: 'Página {0} de {1}', 
+                                visible: true 
+                            }" (onPageIndexChanged)=" onPageIndexChanged($event)"
+                (onOptionChanged)="onGridOptionChanged($event)">
+                <dxo-search-panel [visible]="true" [width]="200" placeholder="Buscar..."></dxo-search-panel>
+                <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[20]" [showInfo]="true"></dxo-pager>
+                <dxo-group-panel [emptyPanelText]="mensajeAgrupar" [visible]="true"></dxo-group-panel>
+                <dxo-filter-row [visible]="showFilterRow"></dxo-filter-row>
+                <dxo-header-filter [visible]="showHeaderFilter"></dxo-header-filter>
+                <dxo-grouping #expand [autoExpandAll]="autoExpandAllGroups"></dxo-grouping>
+                <dxi-column caption="Exportar" cellTemplate="acciones" alignment="center" [width]="160"></dxi-column>
+                <dxi-column dataField="nombre" caption="Reporte" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="tipo" caption="Tipo" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="guardia" caption="Guardia" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="zona" caption="Zona" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="fecha" caption="Fecha" alignment="center" dataType="string"></dxi-column>
+                <dxi-column dataField="generadoPor" caption="Generado Por" alignment="center" dataType="string"></dxi-column>
+                <div *dxTemplate="let row of 'acciones'" class="d-flex gap-3 justify-content-center">
+                    <button class="btnAcciones" title="Exportar PDF" (click)="exportarPdf(row.data)">
+                        <i class="fa fa-file-pdf-o"></i>
+                    </button>
+                    <button class="btnAcciones" title="Exportar Excel" (click)="exportarExcel(row.data)">
+                        <i class="fa fa-file-excel-o"></i>
+                    </button>
+                </div>
+                <dxo-export [enabled]="false"></dxo-export>
+            </dx-data-grid>
+        </div>
+    </div>
+</div>

@@ -32,6 +32,7 @@ export const navItems: NavItem[] = [
       Permiso.AGREGAR_PERMISO,
       Permiso.ACTUALIZAR_PERMISO,
       Permiso.ELIMINAR_PERMISO,
+      Permiso.CONSULTAR_BITACORA,
     ],
     children: [
       {
@@ -53,6 +54,10 @@ export const navItems: NavItem[] = [
           Permiso.ACTUALIZAR_PERMISO,
           Permiso.ELIMINAR_PERMISO,
         ],
+      },
+      {
+        displayName: 'Bitácora',
+        route: '/bitacora',
       },
     ],
   },
@@ -100,27 +105,82 @@ export const navItems: NavItem[] = [
     displayName: 'Roles',
     iconName: 'user-cog',
     route: '/menu-level',
-    permission: [
+    /* permission: [
       Permiso.CONSULTAR_ROLES,
       Permiso.AGREGAR_ROL,
       Permiso.ACTUALIZAR_ROL,
       Permiso.ELIMINAR_ROL,
-    ],
+    ], */
     children: [
       {
         displayName: 'Agregar Rol',
         route: '/roles/agregar-rol',
-        permission: Permiso.AGREGAR_ROL,
+        /* permission: Permiso.AGREGAR_ROL, */
       },
       {
         displayName: 'Lista Roles',
         route: '/roles',
-        permission: Permiso.CONSULTAR_ROLES,
+        /* permission: Permiso.CONSULTAR_ROLES, */
       },
     ],
   },
   {
     navCap: 'Operación',
+  },
+  {
+    displayName: 'Rondines',
+    iconName: 'route',
+    route: '/menu-level',
+    children: [
+      {
+        displayName: 'Agregar Rondín',
+        route: '/rondines/agregar-rondin',
+      },
+      {
+        displayName: 'Lista Rondines',
+        route: '/rondines',
+      },
+    ],
+  },
+  {
+    displayName: 'Incidencias',
+    iconName: 'alert-triangle',
+    route: '/menu-level',
+    children: [
+      {
+        displayName: 'Agregar Incidencia',
+        route: '/incidencias/agregar-incidencia',
+      },
+      {
+        displayName: 'Lista Incidencias',
+        route: '/incidencias',
+      },
+    ],
+  },
+  {
+    displayName: 'Control de accesos',
+    iconName: 'door-enter',
+    route: '/menu-level',
+    children: [
+      {
+        displayName: 'Agregar Acceso',
+        route: '/accesos/agregar-acceso',
+      },
+      {
+        displayName: 'Lista Accesos',
+        route: '/accesos',
+      },
+    ],
+  },
+  {
+    displayName: 'Supervisión',
+    iconName: 'device-desktop-analytics',
+    route: '/supervision',
+  },
+  {
+    displayName: 'Reportes',
+    iconName: 'report-analytics',
+    route: '/reportes',
   },
   {
     displayName: 'Propiedades',

@@ -1,0 +1,100 @@
+<div class="al">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Monitoreo</span>
+      <h1 class="st-page-head__title">Centro De Alertas</h1>
+      <p class="st-page-head__sub">Puntos omitidos, rondines fuera de tiempo, salidas de geocerca y botón de pánico.</p>
+    </div>
+    <div class="st-page-head__actions">
+      <button type="button" class="st-btn" (click)="cargar()" [disabled]="cargando">
+        <i-tabler name="refresh" class="icon-18"></i-tabler> Actualizar
+      </button>
+    </div>
+  </header>
+
+  <section class="st-kpis">
+    @for (k of kpis; track k.etiqueta) {
+      <div class="st-kpi" [style.--kpi-color]="k.color">
+        <div class="st-kpi__icon"><i-tabler [name]="k.icono" class="icon-20 d-flex"></i-tabler></div>
+        <div class="st-kpi__label">{{ k.etiqueta }}</div>
+        <div class="st-kpi__value">{{ cargando ? '–' : k.valor }}</div>
+      </div>
+    }
+  </section>
+
+  <!-- Tipos como filtros rápidos -->
+  <section class="al-types">
+    <button type="button" class="al-type" [class.is-on]="!fTipo" (click)="fTipo = ''" style="--c: var(--st-brand)">
+      <i-tabler name="stack-2" class="icon-18"></i-tabler> Todas
+    </button>
+    @for (t of tipos; track t.clave) {
+      <button type="button" class="al-type" [class.is-on]="fTipo === t.clave" (click)="fTipo = fTipo === t.clave ? '' : t.clave" [style.--c]="t.color">
+        <i-tabler [name]="t.icono" class="icon-18"></i-tabler> {{ t.titulo }}
+        @if (conteoTipo(t.clave)) { <b>{{ conteoTipo(t.clave) }}</b> }
+      </button>
+    }
+  </section>
+
+  <section class="st-card al-card">
+    <div class="al-toolbar">
+      <div class="al-input">
+        <i-tabler name="search" class="icon-16"></i-tabler>
+        <dx-text-box placeholder="Buscar por guardia, zona o descripción…" [(value)]="fTexto" valueChangeEvent="input" [showClearButton]="true" stylingMode="outlined"></dx-text-box>
+      </div>
+      <div class="al-seg">
+        <button type="button" [class.is-on]="fEstado === 'pendientes'" (click)="fEstado = 'pendientes'">Pendientes</button>
+        <button type="button" [class.is-on]="fEstado === 'atendidas'" (click)="fEstado = 'atendidas'">Atendidas</button>
+        <button type="button" [class.is-on]="fEstado === 'todas'" (click)="fEstado = 'todas'">Todas</button>
+      </div>
+      <div class="al-input al-input--sel">
+        <i-tabler name="flame" class="icon-16"></i-tabler>
+        <dx-select-box [items]="prioridades" valueExpr="valor" displayExpr="texto" [(value)]="fPrioridad" stylingMode="outlined"></dx-select-box>
+      </div>
+    </div>
+
+    @if (error) {
+      <div class="al-note">
+        <i-tabler name="plug-connected-x" class="icon-18"></i-tabler>
+        No fue posible consultar <code>/alertas</code>. Se reintentará en unos segundos.
+      </div>
+    }
+
+    <ol class="al-list">
+      @for (a of filtradas; track a.id) {
+        @let t = info(a.tipo);
+        <li class="al-item" [style.--c]="t.color" [class.is-done]="!esPendiente(a)">
+          <span class="al-item__icon"><i-tabler [name]="t.icono" class="icon-22 d-flex"></i-tabler></span>
+          <div class="al-item__body">
+            <div class="al-item__top">
+              <strong>{{ a.titulo || t.titulo }}</strong>
+              <span class="st-chip" [class.st-chip--danger]="a.prioridad === 'Alta'" [class.st-chip--warn]="a.prioridad === 'Media'" [class.st-chip--info]="a.prioridad === 'Baja'">{{ a.prioridad }}</span>
+              <span class="st-chip" [class.st-chip--ok]="!esPendiente(a)" [class.st-chip--brand]="esPendiente(a)">{{ a.estado }}</span>
+            </div>
+            <p>{{ a.descripcion }}</p>
+            <div class="al-item__meta">
+              <span><i-tabler name="user" class="icon-14"></i-tabler> {{ a.guardia }}</span>
+              <span><i-tabler name="map-2" class="icon-14"></i-tabler> {{ a.zona }}</span>
+              <span><i-tabler name="clock" class="icon-14"></i-tabler> {{ a.fecha }}</span>
+              @if (mapa(a); as url) {
+                <a [href]="url" target="_blank" rel="noopener"><i-tabler name="map-pin" class="icon-14"></i-tabler> Ver ubicación</a>
+              }
+            </div>
+          </div>
+          @if (esPendiente(a)) {
+            <div class="al-item__actions">
+              @if (a.estado !== 'En atención') {
+                <button type="button" class="st-btn st-btn--sm" (click)="tomar(a)">Tomar</button>
+              }
+              <button type="button" class="st-btn st-btn--sm st-btn--primary" (click)="cerrar(a)">Atender</button>
+            </div>
+          }
+        </li>
+      } @empty {
+        <li class="st-empty">
+          <i-tabler name="shield-check" class="icon-30 d-flex"></i-tabler>
+          {{ cargando ? 'Cargando alertas…' : 'No hay alertas con estos filtros.' }}
+        </li>
+      }
+    </ol>
+  </section>
+</div>

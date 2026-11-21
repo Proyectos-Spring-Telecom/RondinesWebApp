@@ -58,13 +58,13 @@
         <dxi-column dataField="numArchivos" caption="Documentos" [visible]="false"></dxi-column>
         <dxi-column dataField="inmueble" caption="Inmueble" cellTemplate="inmuebleTpl" alignment="left" cssClass="inm-col-nombre" [width]="250" [allowFiltering]="true"></dxi-column>
         <dxi-column dataField="arrendadorNombre" caption="Arrendador" [width]="250" alignment="center" cssClass="inm-col-arrendador"></dxi-column>
-        <dxi-column dataField="direccionFiscal" caption="Dirección fiscal" [width]="250" alignment="center"></dxi-column>
+        <dxi-column dataField="direccionFiscal" caption="Dirección Fiscal" [width]="250" alignment="center"></dxi-column>
         <dxi-column dataField="vigenciaTexto" caption="Vigencia" cellTemplate="vigenciaTpl" [width]="200" alignment="center"></dxi-column>
         <dxi-column caption="Representante Legal" cellTemplate="representanteTpl" [width]="200" alignment="center" [allowSorting]="false" [allowFiltering]="false"></dxi-column>
         <dxi-column dataField="estatusLabel" caption="Estatus" cellTemplate="estatusTpl" [width]="150" alignment="center"></dxi-column>
         <dxi-column dataField="representanteNombre" caption="Representante" [visible]="false" alignment="center"></dxi-column>
-        <dxi-column dataField="correoRepresentante" caption="Correo representante" [visible]="false" alignment="center"></dxi-column>
-        <dxi-column dataField="telefonoRepresentante" caption="Teléfono representante" [visible]="false" alignment="center"></dxi-column>
+        <dxi-column dataField="correoRepresentante" caption="Correo Representante" [visible]="false" alignment="center"></dxi-column>
+        <dxi-column dataField="telefonoRepresentante" caption="Teléfono Representante" [visible]="false" alignment="center"></dxi-column>
         <div *dxTemplate="let cell of 'inmuebleTpl'">
           <div class="inm-row-card inm-row-card--nombre">
             <div class="inm-row-card__icon" aria-hidden="true">
@@ -174,7 +174,7 @@
           <div class="col-12">
             <div class="docs-modal__viewer docs-modal__viewer--map" *ngIf="mostrarModalMapa">
               <div id="mapListaInmueble" class="lista-inmuebles-map-host" role="region"
-                aria-label="Mapa de ubicación del inmueble"></div>
+                aria-label="Mapa De Ubicación Del Inmueble"></div>
             </div>
           </div>
         </div>
@@ -461,7 +461,7 @@
                 </div>
 
                 <div class="col-12" [ngClass]="dashboardArrendador ? 'col-lg-4' : 'col-lg-6'">
-                  <section class="dash-panel" aria-label="Ocupación de locales">
+                  <section class="dash-panel" aria-label="Ocupación De Locales">
                     <div class="dash-panel__head">
                       <span class="dash-panel__title">Ocupación de locales</span>
                       <span class="dash-panel__meta" *ngIf="dashboardResumen">
@@ -508,7 +508,7 @@
                 </div>
 
                 <div class="col-12" [ngClass]="dashboardArrendador ? 'col-lg-4' : 'col-lg-6'">
-                  <section class="dash-panel" aria-label="Mensualidad base por local">
+                  <section class="dash-panel" aria-label="Mensualidad Base Por Local">
                     <span class="dash-panel__title">Mensualidad base por local</span>
                     <div class="dash-chart-wrap" *ngIf="dashboardMensualidadData.length">
                       <dx-chart
@@ -537,7 +537,7 @@
 
               <div class="row g-2">
                 <div class="col-12 col-lg-5">
-                  <section class="dash-panel" aria-label="Renta del mes por arrendatario">
+                  <section class="dash-panel" aria-label="Renta Del Mes Por Arrendatario">
                     <span class="dash-panel__title">Renta del mes</span>
                     <div class="dash-panel-scroll dash-panel-scroll--renta">
                       <div class="dash-chart-wrap" *ngIf="dashboardRentaData.length">
@@ -566,7 +566,7 @@
                 </div>
 
                 <div class="col-12 col-lg-7">
-                  <section class="dash-panel" aria-label="Zonas y locales">
+                  <section class="dash-panel" aria-label="Zonas Y Locales">
                     <span class="dash-panel__title">Zonas y locales</span>
                     <div class="dash-panel-scroll dash-panel-scroll--zonas" *ngIf="dashboardZonas.length; else sinZonasDash">
                       <div class="dash-zonas">
@@ -671,7 +671,7 @@
                     </div>
 
                     <div class="dash-arr__pagos" *ngIf="arr.pagosRecientes.length">
-                      <span class="dash-arr__pagos-title">Pagos recientes</span>
+                      <span class="dash-arr__pagos-title">Pagos Recientes</span>
                       <div class="dash-pago-line" *ngFor="let pago of arr.pagosRecientes">
                         <div class="row g-2 align-items-center">
                           <div class="col-6 col-md-3">
@@ -707,7 +707,7 @@
                 </div>
               </section>
 
-              <section class="dash-panel" aria-label="Pagos del inmueble" *ngIf="dashboardPagosInmueble.length">
+              <section class="dash-panel" aria-label="Pagos Del Inmueble" *ngIf="dashboardPagosInmueble.length">
                 <span class="dash-panel__title">Pagos del inmueble</span>
                 <div class="dash-pagos-kv-list">
                   <div class="dash-pago-line" *ngFor="let pago of dashboardPagosInmueble">

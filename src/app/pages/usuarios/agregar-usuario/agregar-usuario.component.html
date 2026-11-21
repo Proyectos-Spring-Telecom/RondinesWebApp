@@ -27,19 +27,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">business</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1 perm-select-floating">
-                                <select class="form-select" id="cliente" formControlName="idCliente">
-                                    <option *ngFor="let cliente of listaClientes" [ngValue]="cliente.id">
-                                        {{ cliente.nombre }}
-                                        <ng-container *ngIf="cliente.apellidoPaterno">
-                                            {{ ' ' + cliente.apellidoPaterno }}
-                                        </ng-container>
-                                        <ng-container *ngIf="cliente.apellidoMaterno">
-                                            {{ ' ' + cliente.apellidoMaterno }}
-                                        </ng-container>
-                                    </option>
-                                </select>
-                                <label for="cliente">Selecciona un arrendador</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-select-box class="st-dx" id="cliente" formControlName="idCliente" label="Selecciona Un Arrendador" labelMode="floating" [dataSource]="listaClientes" valueExpr="id" [displayExpr]="nombreCliente" [searchEnabled]="true" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
                             </div>
                         </div>
                     </div>
@@ -50,10 +39,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">person</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="nombre" class="form-control" id="permNombre"
-                                    placeholder="Ej.: Juan" required>
-                                <label for="permNombre">Ej.: Juan</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="nombre" id="permNombre" label="Ej.: Juan" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -63,10 +50,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">badge</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="apellidoPaterno" class="form-control" id="permClave"
-                                    placeholder="Ej.: Pérez" required>
-                                <label for="permClave">Ej.: Pérez</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="apellidoPaterno" id="permClave" label="Ej.: Pérez" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -76,10 +61,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">badge</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="apellidoMaterno" class="form-control" id="permClave"
-                                    placeholder="Ej.: García">
-                                <label for="permClave">Ej.: García</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="apellidoMaterno" id="permClave" label="Ej.: García" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -89,10 +72,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">mail</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" formControlName="userName" class="form-control" id="permCorreo"
-                                    placeholder="Ej.: juan.perez@empresa.com" required>
-                                <label for="permCorreo">Ej.: juan.perez&#64;empresa.com</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" formControlName="userName" id="permCorreo" label="Ej.: juan.perez&#64;empresa.com" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -102,11 +83,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">phone</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1">
-                                <input type="text" maxlength="10" (keypress)="allowOnlyNumbers($event)"
-                                    formControlName="telefono" class="form-control" id="permClave"
-                                    placeholder="Ej.: 55 1234 5678" required>
-                                <label for="permClave">Ej.: 55 1234 5678</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-text-box class="st-dx" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" [inputAttr]="{ inputmode: 'numeric' }" formControlName="telefono" id="permClave" label="Ej.: 55 1234 5678" labelMode="floating" stylingMode="outlined"></dx-text-box>
                             </div>
                         </div>
                     </div>
@@ -116,13 +94,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">admin_panel_settings</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1 perm-select-floating">
-                                <select class="form-select" id="permClave" formControlName="idRol" required>
-                                    <option *ngFor="let rol of listaRoles" [ngValue]="rol.id">
-                                        {{ rol.nombre }}
-                                    </option>
-                                </select>
-                                <label for="permClave">Selecciona un rol</label>
+                            <div class="st-dx-field flex-grow-1">
+                                <dx-select-box class="st-dx" id="permClave" formControlName="idRol" label="Selecciona Un Rol" labelMode="floating" [dataSource]="listaRoles" valueExpr="id" displayExpr="nombre" [searchEnabled]="true" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
                             </div>
                         </div>
                     </div>
@@ -133,13 +106,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">lock</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1 position-relative">
-                                <input [type]="hidePass ? 'password' : 'text'" formControlName="passwordHash"
-                                    class="form-control pr-5" id="permClave" placeholder="Mín. 8 caracteres" required
-                                    autocomplete="new-password" name="new-password" autocapitalize="off"
-                                    autocorrect="off" spellcheck="false" (focus)="onPwdFocus()" (blur)="onPwdBlur()"
-                                    (input)="onPwdInput($event)" />
-                                <label for="permClave">Ej.: ********</label>
+                            <div class="st-dx-field flex-grow-1 position-relative">
+                                <dx-text-box class="st-dx" formControlName="passwordHash" id="permClave" name="new-password" (onFocusIn)="onPwdFocus()" (onFocusOut)="onPwdBlur()" (onInput)="onPwdInput($any($event.event))" label="Ej.: ********" labelMode="floating" [inputAttr]="{ autocomplete: 'new-password' }" [mode]="hidePass ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
                                 <button type="button" class="btn btn-link p-0 password-eye"
                                     (mousedown)="$event.preventDefault()" (click)="hidePass = !hidePass"
                                     [attr.aria-label]="hidePass ? 'Mostrar contraseña' : 'Ocultar contraseña'">
@@ -179,13 +147,8 @@
                             <span class="input-group-text fw-bold">
                                 <mat-icon aria-hidden="true">lock_reset</mat-icon>
                             </span>
-                            <div class="form-floating flex-grow-1 position-relative">
-                                <input [type]="hideConfirm ? 'password' : 'text'" class="form-control pr-5"
-                                    id="permConfirm" placeholder="Confirmar Contraseña"
-                                    formControlName="confirmPassword" [attr.name]="confirmName"
-                                    autocomplete="new-password" autocapitalize="off" spellcheck="false"
-                                    (input)="onConfirmInput($event)" (blur)="onConfirmBlur()" />
-                                <label for="permConfirm">Confirmar Contraseña</label>
+                            <div class="st-dx-field flex-grow-1 position-relative">
+                                <dx-text-box class="st-dx" id="permConfirm" formControlName="confirmPassword" (onInput)="onConfirmInput($any($event.event))" (onFocusOut)="onConfirmBlur()" label="Confirmar Contraseña" labelMode="floating" [inputAttr]="{ name: confirmName, autocomplete: 'new-password' }" [mode]="hideConfirm ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
                                 <button type="button" class="btn btn-link p-0 password-eye"
                                     (mousedown)="$event.preventDefault()" (click)="hideConfirm = !hideConfirm"
                                     [attr.aria-label]="hideConfirm ? 'Mostrar contraseña' : 'Ocultar contraseña'">
@@ -211,11 +174,11 @@
                                     <div class="uploader__icon">
                                         <mat-icon>cloud_upload</mat-icon>
                                     </div>
-                                    <h5 class="uploader__title">Sube tu imagen</h5>
+                                    <h5 class="uploader__title">Sube Tu Imagen</h5>
                                     <p class="uploader__subtitle">Arrastra y suelta aquí o</p>
                                     <div class="uploader__cta">
                                         <button mat-flat-button color="primary" type="button"
-                                            (click)="openLogoFilePicker()">Seleccionar archivo</button>
+                                            (click)="openLogoFilePicker()">Seleccionar Archivo</button>
                                         <a *ngIf="urlFotoPerfilRemota() as urlRemota"
                                             class="uploader__badge uploader__badge--file"
                                             [href]="urlRemota"

@@ -1,0 +1,299 @@
+// =====================================================================
+//  SENTINEL · Alerta de campos faltantes (SweetAlert2, global)
+// =====================================================================
+
+.swal2-container.stf-container {
+  z-index: 20000;
+  padding: 16px;
+  background: rgba(5, 8, 14, .62) !important;
+  backdrop-filter: blur(5px);
+}
+
+.swal2-popup.stf-popup {
+  width: min(520px, 100%);
+  padding: 0 0 22px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--st-surface) !important;
+  color: var(--st-text);
+  border: 1px solid var(--st-border);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .75);
+  font-family: var(--st-font);
+
+  // franja superior con degradado vino
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 150px;
+    z-index: 0;
+    background:
+      radial-gradient(260px 140px at 50% 0%, rgba(224, 88, 127, .45), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, #681330 55%, transparent), transparent);
+    pointer-events: none;
+  }
+
+  > * { position: relative; z-index: 1; }
+
+  // Icono: círculo vino con anillo que late
+  .swal2-icon.stf-icon {
+    width: 76px;
+    height: 76px;
+    margin: 30px auto 6px;
+    border: 0 !important;
+    border-radius: 24px;
+    color: #fff;
+    background: linear-gradient(135deg, #681330, #b3264f);
+    box-shadow: 0 16px 34px -14px rgba(104, 19, 48, 1);
+    animation: stf-pulso 2.2s ease-in-out infinite;
+
+    .swal2-icon-content { font-size: inherit; }
+
+    .material-icons { font-size: 38px; line-height: 1; }
+  }
+
+  .swal2-title.stf-title {
+    padding: 10px 28px 0;
+    margin: 0;
+    font: 800 23px/1.25 var(--st-font);
+    letter-spacing: -.01em;
+    color: var(--st-text) !important;
+  }
+
+  .swal2-html-container.stf-html {
+    margin: 0;
+    padding: 0 24px;
+    overflow: visible;
+    color: var(--st-text-2) !important;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .stf-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-size: 26px;
+    color: var(--st-text-2);
+    background: color-mix(in srgb, var(--st-surface-2) 85%, transparent);
+    transition: background .2s, color .2s;
+
+    &:hover { color: #fff; background: #ef4444; }
+    &:focus { box-shadow: none; }
+  }
+
+  .swal2-actions.stf-actions {
+    width: 100%;
+    margin: 18px 0 0;
+    padding: 0 24px;
+  }
+
+  .stf-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 50px;
+    border: 0;
+    border-radius: 14px;
+    font: 800 15px var(--st-font);
+    color: #fff;
+    background: linear-gradient(135deg, #681330, #b3264f);
+    box-shadow: 0 14px 30px -14px rgba(104, 19, 48, 1);
+    cursor: pointer;
+    transition: transform .15s, filter .2s;
+
+    .material-icons { font-size: 20px; }
+
+    &:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    &:focus-visible { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, #b3264f 35%, transparent); }
+  }
+}
+
+// ---------------------------------------------------------------- Contenido
+.stf {
+  &__lead {
+    margin: 8px 0 16px;
+    text-align: center;
+    line-height: 1.5;
+    color: var(--st-text-2);
+  }
+
+  &__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font: 800 13px var(--st-font);
+    color: var(--st-text);
+  }
+
+  &__count-n {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 99px;
+    display: inline-grid;
+    place-items: center;
+    font: 900 15px var(--st-font);
+    color: #fff;
+    background: #ef4444;
+    box-shadow: 0 8px 18px -8px #ef4444;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+    display: grid;
+    gap: 8px;
+    max-height: min(340px, 45dvh);
+    overflow-y: auto;
+  }
+
+  &__list > li { list-style: none; }
+
+  // Cada campo es un botón: hover, cursor y flecha que invitan a presionar
+  &__item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px 10px 10px;
+    border: 1px solid var(--st-border);
+    border-left: 3px solid #ef4444;
+    border-radius: 16px;
+    background: var(--st-surface-2);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .18s cubic-bezier(.2, .8, .2, 1), background .2s, border-color .2s, box-shadow .2s;
+    animation: stf-item .35s cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: calc(var(--i) * 45ms + 120ms);
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      transform: translateX(4px);
+      border-color: color-mix(in srgb, #b3264f 55%, var(--st-border));
+      border-left-color: #b3264f;
+      background: color-mix(in srgb, #b3264f 9%, var(--st-surface-2));
+      box-shadow: 0 10px 24px -16px rgba(179, 38, 79, .9);
+
+      .stf__ic { color: #fff; background: linear-gradient(135deg, #681330, #b3264f); }
+      .stf__num { color: #fff; border-color: transparent; background: #b3264f; }
+      .stf__tag { display: none; }
+      .stf__go { opacity: 1; transform: none; width: 22px; }
+    }
+
+    &:active { transform: translateX(4px) scale(.99); }
+  }
+
+  &__go {
+    width: 0;
+    flex-shrink: 0;
+    font-size: 20px !important;
+    color: #b3264f;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .2s, transform .2s, width .2s;
+    overflow: hidden;
+  }
+
+  &__num {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: 800 12px var(--st-font);
+    color: var(--st-text-2);
+    background: var(--st-surface);
+    border: 1px solid var(--st-border-strong);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+
+  &__ic {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 20px !important;
+    color: var(--st-brand);
+    background: color-mix(in srgb, var(--st-brand) 13%, transparent);
+  }
+
+  &__txt {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    strong { font: 800 14px/1.3 var(--st-font); color: var(--st-text); }
+    small { font: 600 12px var(--st-font); color: var(--st-muted); }
+  }
+
+  &__tag {
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font: 800 11px var(--st-font);
+    color: #ef4444;
+    background: color-mix(in srgb, #ef4444 12%, transparent);
+  }
+}
+
+// --------------------------------------------------------------- Animación
+.stf-in { animation: stf-entrar .35s cubic-bezier(.2, .8, .2, 1) both; }
+.stf-out { animation: stf-salir .2s ease both; }
+
+@keyframes stf-entrar { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@keyframes stf-salir { to { opacity: 0; transform: scale(.96); } }
+@keyframes stf-item { from { opacity: 0; transform: translateX(-10px); } }
+@keyframes stf-pulso {
+  0%, 100% { box-shadow: 0 16px 34px -14px rgba(104, 19, 48, 1), 0 0 0 0 rgba(224, 88, 127, .45); }
+  50% { box-shadow: 0 16px 34px -14px rgba(104, 19, 48, 1), 0 0 0 12px rgba(224, 88, 127, 0); }
+}
+
+@media (max-width: 480px) {
+  .swal2-popup.stf-popup { border-radius: 22px; }
+  .stf__tag { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swal2-icon.stf-icon, .stf__item, .stf-in { animation: none !important; }
+}
+
+// =====================================================================
+//  Campo resaltado al llegar desde el aviso de faltantes
+// =====================================================================
+.st-resaltar {
+  position: relative;
+  z-index: 2;
+  animation: st-resaltar .85s ease-in-out 3 !important;
+}
+
+@keyframes st-resaltar {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(224, 88, 127, 0), 0 0 0 0 rgba(34, 211, 238, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(224, 88, 127, .75), 0 0 28px 6px rgba(179, 38, 79, .55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-resaltar { animation: none !important; box-shadow: 0 0 0 3px rgba(224, 88, 127, .8); }
+}

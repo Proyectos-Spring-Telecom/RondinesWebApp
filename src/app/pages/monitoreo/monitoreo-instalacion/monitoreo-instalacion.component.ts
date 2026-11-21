@@ -527,7 +527,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         catchError((err) => {
           console.error('Error al cargar arrendatario:', err);
           void Swal.fire({
-            title: 'No se pudo cargar el local',
+            title: 'No Se Pudo Cargar El Local',
             text: 'Verifique su conexión e intente de nuevo.',
             icon: 'error',
           });
@@ -661,7 +661,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         catchError((err) => {
           console.error('Error al cargar inmueble:', err);
           Swal.fire({
-            title: 'No se pudo cargar el inmueble',
+            title: 'No Se Pudo Cargar El Inmueble',
             text: 'Verifique su conexión e intente de nuevo.',
             icon: 'error',
           });
@@ -842,7 +842,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
             background: '#141a21',
             color: '#ffffff',
             icon: 'error',
-            title: 'No se pudo descargar',
+            title: 'No Se Pudo Descargar',
             text: 'No se obtuvo el archivo. Verifica la URL o el proxy en desarrollo.',
             confirmButtonText: 'Entendido',
           });
@@ -889,7 +889,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         background: '#141a21',
         color: '#ffffff',
         icon: 'warning',
-        title: 'Fechas obligatorias',
+        title: 'Fechas Obligatorias',
         text: 'Indica fecha inicial y fecha final.',
         confirmButtonText: 'Entendido',
       });
@@ -900,7 +900,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         background: '#141a21',
         color: '#ffffff',
         icon: 'warning',
-        title: 'Rango inválido',
+        title: 'Rango Inválido',
         text: 'La fecha inicial no puede ser posterior a la final.',
         confirmButtonText: 'Entendido',
       });
@@ -1262,7 +1262,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
             background: '#141a21',
             color: '#ffffff',
             icon: 'error',
-            title: 'No se pudo descargar',
+            title: 'No Se Pudo Descargar',
             text: 'No se obtuvo el archivo. En desarrollo, usa `ng serve` con proxy (proxy.conf.json). En producción, la URL debe ser del mismo sitio que la aplicación.',
             confirmButtonText: 'Entendido',
           });
@@ -2058,7 +2058,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
           background: '#141a21',
           color: '#ffffff',
           icon: 'info',
-          title: 'Sin arrendatario en contexto',
+          title: 'Sin Arrendatario En Contexto',
           html:
             'No hay <code>idArrendatario</code> en la URL de esta pantalla, así que no se puede registrar el pago del local.',
           confirmButtonText: 'Entendido',
@@ -2072,7 +2072,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
           background: '#141a21',
           color: '#ffffff',
           icon: 'info',
-          title: 'Sin inmueble en contexto',
+          title: 'Sin Inmueble En Contexto',
           text: 'Abre el detalle desde monitoreo para registrar un pago.',
           confirmButtonText: 'Entendido',
         });
@@ -2120,7 +2120,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
             background: '#141a21',
             color: '#ffffff',
             icon: 'error',
-            title: 'No se pudieron cargar los servicios',
+            title: 'No Se Pudieron Cargar Los Servicios',
             text: 'No se obtuvo la lista de servicios del arrendatario. Intenta de nuevo.',
             confirmButtonText: 'Entendido',
           });
@@ -2217,7 +2217,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
     const conceptoLabel = String(row.concepto ?? 'Pago').trim() || 'Pago';
 
     const result = await Swal.fire({
-      title: '¡Actualizar estatus del pago!',
+      title: '¡Actualizar Estatus Del Pago!',
       html: this.htmlModalEstatusPago(estatusInicial, conceptoLabel),
       showCancelButton: true,
       confirmButtonText: 'Guardar',
@@ -2274,7 +2274,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
           background: '#141a21',
           color: '#ffffff',
           icon: 'error',
-          title: 'No se pudo actualizar',
+          title: 'No Se Pudo Actualizar',
           text: this.mensajeErrorHttp(err),
           confirmButtonText: 'Entendido',
         });
@@ -2299,7 +2299,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         background: '#141a21',
         color: '#ffffff',
         icon: 'warning',
-        title: 'Faltan datos',
+        title: 'Faltan Datos',
         text: 'Completa los campos obligatorios: fecha, monto y comprobante.',
         confirmButtonText: 'Entendido',
       });
@@ -2323,7 +2323,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         background: '#141a21',
         color: '#ffffff',
         icon: 'warning',
-        title: 'Monto inválido',
+        title: 'Monto Inválido',
         text: 'Captura un monto válido.',
         confirmButtonText: 'Entendido',
       });
@@ -2336,7 +2336,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         background: '#141a21',
         color: '#ffffff',
         icon: 'warning',
-        title: 'Comprobante obligatorio',
+        title: 'Comprobante Obligatorio',
         text: 'El API requiere adjuntar el archivo del comprobante.',
         confirmButtonText: 'Entendido',
       });
@@ -2349,7 +2349,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
           background: '#141a21',
           color: '#ffffff',
           icon: 'info',
-          title: 'Falta el arrendatario',
+          title: 'Falta El Arrendatario',
           text: 'No hay arrendatario en contexto para registrar el pago.',
           confirmButtonText: 'Entendido',
         });
@@ -2361,7 +2361,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
           background: '#141a21',
           color: '#ffffff',
           icon: 'warning',
-          title: 'Selecciona un servicio',
+          title: 'Selecciona Un Servicio',
           text: 'Elige el tipo de servicio pagado (Agua, Internet, …).',
           confirmButtonText: 'Entendido',
         });
@@ -2403,7 +2403,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
               background: '#141a21',
               color: '#ffffff',
               icon: 'error',
-              title: 'No se pudo registrar el pago',
+              title: 'No Se Pudo Registrar El Pago',
               text: msg,
               confirmButtonText: 'Entendido',
             });
@@ -2417,7 +2417,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
         background: '#141a21',
         color: '#ffffff',
         icon: 'info',
-        title: 'Falta la entidad en contexto',
+        title: 'Falta La Entidad En Contexto',
         html:
           'No hay <code>idInmueble</code> en la URL de esta pantalla (vista de inmueble), así que no se puede registrar el pago. ' +
           'Abre el detalle desde el mapa de monitoreo o agrega <code>?idInmueble=…</code> a la URL.',
@@ -2459,7 +2459,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
             background: '#141a21',
             color: '#ffffff',
             icon: 'error',
-            title: 'No se pudo registrar el pago',
+            title: 'No Se Pudo Registrar El Pago',
             text: msg,
             confirmButtonText: 'Entendido',
           });
@@ -2725,7 +2725,7 @@ export class MonitoreoInstalacionComponent implements OnInit, OnDestroy {
       background: '#141a21',
       color: '#ffffff',
       icon: 'question',
-      title: 'Cambiar estatus',
+      title: 'Cambiar Estatus',
       text: `Pago: ${row.concepto}`,
       showDenyButton: true,
       showCancelButton: true,

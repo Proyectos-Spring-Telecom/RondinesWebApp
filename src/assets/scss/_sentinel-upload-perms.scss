@@ -1,0 +1,607 @@
+// =====================================================================
+//  SENTINEL · Zona de carga de archivos + tarjetas de permisos
+//  Capa global sobre el marcado existente (.uploader*, .perm-module-card,
+//  .perm-pill). Los componentes tienen estilos encapsulados, por eso se
+//  usa el prefijo de tema y !important en las propiedades clave.
+// =====================================================================
+
+@property --st-up-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+// ---------------------------------------------------------------------
+//  ZONA DE CARGA · "portal"
+//  Borde de luz que gira alrededor, ícono flotante en vino y el archivo
+//  como un chip. Se acomoda según el ancho de su contenedor (container
+//  queries): en horizontal cuando hay espacio, apilado cuando no.
+// ---------------------------------------------------------------------
+html.dark-theme,
+html.light-theme {
+  .uploader-hero {
+    container-type: inline-size;
+    container-name: st-up;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .uploader {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    min-height: 0 !important;
+    padding: 2px !important;                       // grosor del borde de luz
+    border: 0 !important;
+    border-radius: 24px !important;
+    background:
+      conic-gradient(from var(--st-up-angle),
+        transparent 0deg, rgba(179, 38, 79, .9) 60deg, transparent 120deg,
+        transparent 180deg, rgba(34, 211, 238, .55) 240deg, transparent 300deg) !important;
+    box-shadow: 0 18px 40px -26px rgba(104, 19, 48, .9) !important;
+    animation: st-up-spin 6s linear infinite;
+    transition: transform .25s var(--st-ease), box-shadow .25s;
+    cursor: pointer;
+
+    &:hover { transform: translateY(-2px); }
+
+    &.dragging {
+      animation-duration: 1.4s;
+      transform: scale(1.01);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--st-brand) 30%, transparent),
+                  0 24px 50px -24px rgba(104, 19, 48, 1) !important;
+    }
+  }
+
+  .uploader__glow {
+    position: absolute !important;
+    inset: 2px !important;
+    z-index: 0;
+    border-radius: 22px !important;
+    opacity: 1 !important;
+    filter: none !important;
+    background:
+      radial-gradient(420px 180px at 0% 0%, color-mix(in srgb, var(--st-brand) 16%, transparent), transparent 70%),
+      radial-gradient(320px 160px at 100% 100%, rgba(34, 211, 238, .08), transparent 70%),
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--st-text) 3%, transparent) 14px 15px),
+      var(--st-surface-2) !important;
+  }
+
+  .uploader.dragging .uploader__glow {
+    background:
+      radial-gradient(500px 220px at 50% 50%, color-mix(in srgb, var(--st-brand) 26%, transparent), transparent 75%),
+      var(--st-surface-2) !important;
+  }
+
+  .uploader__body {
+    position: relative !important;
+    z-index: 1;
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "icon title"
+      "icon sub"
+      "cta cta";
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 2px;
+    padding: 18px !important;
+    text-align: left !important;
+    border-radius: 22px;
+  }
+
+  .uploader__icon {
+    grid-area: icon;
+    width: 58px !important;
+    height: 58px !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
+    display: grid !important;
+    place-items: center;
+    color: #fff !important;
+    background: var(--st-brand-grad) !important;
+    border: 0 !important;
+    box-shadow: 0 14px 28px -12px rgba(104, 19, 48, 1), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+    animation: st-up-float 3.2s ease-in-out infinite;
+
+    mat-icon {
+      width: 28px !important;
+      height: 28px !important;
+      font-size: 28px !important;
+      line-height: 28px !important;
+      color: #fff !important;
+    }
+  }
+
+  .uploader.dragging .uploader__icon { animation: st-up-bounce .6s ease-in-out infinite; }
+
+  .uploader__title {
+    grid-area: title;
+    align-self: end;
+    margin: 0 !important;
+    font: 800 16px/1.2 var(--st-font) !important;
+    color: var(--st-text) !important;
+  }
+
+  .uploader__subtitle {
+    grid-area: sub;
+    align-self: start;
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: var(--st-text-2) !important;
+  }
+
+  .uploader__cta {
+    grid-area: cta;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px !important;
+    padding-top: 14px;
+    border-top: 1px dashed var(--st-border-strong);
+
+    .mat-mdc-button-base,
+    button {
+      height: 40px !important;
+      padding: 0 18px !important;
+      border-radius: 999px !important;
+      border: 0 !important;
+      font: 800 13px var(--st-font) !important;
+      color: #fff !important;
+      background: var(--st-brand-grad) !important;
+      box-shadow: 0 10px 22px -12px rgba(104, 19, 48, 1) !important;
+      flex-shrink: 0;
+
+      .mdc-button__label { color: #fff !important; }
+    }
+  }
+
+  // Chip del archivo / formatos aceptados
+  .uploader__badge {
+    flex: 1 1 160px;
+    min-width: 0;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--st-border) !important;
+    background: var(--st-surface) !important;
+    color: var(--st-muted) !important;
+    font: 600 12px var(--st-font) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: none !important;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--st-muted);
+    }
+
+    // Con archivo cargado: chip con punto verde
+    &--file {
+      color: var(--st-text) !important;
+      border-color: color-mix(in srgb, var(--st-ok) 45%, transparent) !important;
+      background: color-mix(in srgb, var(--st-ok) 10%, var(--st-surface)) !important;
+      &::before { background: var(--st-ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--st-ok) 22%, transparent); }
+    }
+  }
+
+  a.uploader__badge--file:hover { border-color: var(--st-ok) !important; }
+}
+
+// Con espacio: todo en una sola franja horizontal
+@container st-up (min-width: 620px) {
+  html.dark-theme .uploader__body,
+  html.light-theme .uploader__body {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "icon title cta"
+      "icon sub cta";
+    padding: 20px 22px !important;
+  }
+
+  html.dark-theme .uploader__cta,
+  html.light-theme .uploader__cta {
+    margin: 0 !important;
+    padding: 0 0 0 18px;
+    border-top: 0;
+    border-left: 1px dashed var(--st-border-strong);
+    flex-wrap: nowrap;
+  }
+}
+
+// Muy angosto: centrado y apilado
+@container st-up (max-width: 300px) {
+  html.dark-theme .uploader__body,
+  html.light-theme .uploader__body {
+    grid-template-columns: 1fr;
+    grid-template-areas: "icon" "title" "sub" "cta";
+    justify-items: center;
+    text-align: center !important;
+    row-gap: 6px;
+  }
+
+  html.dark-theme .uploader__cta,
+  html.light-theme .uploader__cta {
+    justify-content: center;
+    width: 100%;
+    .mat-mdc-button-base, button { width: 100%; }
+  }
+}
+
+@keyframes st-up-spin { to { --st-up-angle: 360deg; } }
+@keyframes st-up-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes st-up-bounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark-theme .uploader,
+  html.light-theme .uploader,
+  html.dark-theme .uploader__icon,
+  html.light-theme .uploader__icon { animation: none !important; }
+}
+
+// ---------------------------------------------------------------------
+//  PERMISOS · tarjetas de módulo con fichas que se encienden
+//  - Rejilla automática (1 a 3+ columnas según el ancho).
+//  - Cada permiso es una ficha completa clicable; activo = borde vino y
+//    check. El nombre técnico (Crear_Usuarios) queda pequeño debajo de la
+//    descripción legible.
+//  - Pie con el conteo "N de M activos" calculado con contadores CSS.
+// ---------------------------------------------------------------------
+html.dark-theme,
+html.light-theme {
+  .perm-perms-section {
+    padding: 22px !important;
+    border-radius: 26px;
+    border: 1px solid var(--st-border);
+    background:
+      radial-gradient(600px 200px at 0% 0%, color-mix(in srgb, var(--st-brand) 9%, transparent), transparent 70%),
+      var(--st-surface);
+  }
+
+  .perm-perms-title {
+    font: 800 20px/1.2 var(--st-font) !important;
+    color: var(--st-text) !important;
+  }
+
+  .perm-perms-subtitle { color: var(--st-text-2) !important; font-size: 13px !important; }
+
+  .perm-perms-badge {
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    font: 800 12px var(--st-font) !important;
+    color: #fff !important;
+    background: var(--st-brand-grad) !important;
+    border: 0 !important;
+  }
+
+  .perm-modules-scroll {
+    max-height: min(70vh, 640px) !important;
+    margin-top: 16px !important;
+    padding: 4px !important;
+    overflow-y: auto !important;
+    scroll-snap-type: y proximity;
+
+    > .row {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 16px !important;
+      margin: 0 !important;
+
+      > [class*="col"] {
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        scroll-snap-align: start;
+      }
+    }
+  }
+
+  .perm-module-card {
+    counter-reset: st-perm-total st-perm-on;
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 !important;
+    overflow: hidden;
+    border-radius: 22px !important;
+    border: 1px solid var(--st-border) !important;
+    background: var(--st-surface-2) !important;
+    box-shadow: none !important;
+    transition: border-color .25s, box-shadow .25s, transform .2s var(--st-ease);
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--st-border-strong) !important;
+      box-shadow: 0 18px 36px -26px rgba(0, 0, 0, .7) !important;
+    }
+
+    // Módulo con al menos un permiso activo: acento vino
+    &:has(.perm-pill--active) {
+      border-color: color-mix(in srgb, var(--st-brand) 45%, transparent) !important;
+    }
+  }
+
+  .perm-module-card__head {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--st-brand) 14%, transparent), transparent 70%) !important;
+  }
+
+  .perm-module-card__icon {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 14px !important;
+    display: grid !important;
+    place-items: center;
+    color: #fff !important;
+    background: var(--st-brand-grad) !important;
+    box-shadow: 0 10px 20px -10px rgba(104, 19, 48, 1);
+
+    mat-icon { color: #fff !important; font-size: 22px; width: 22px; height: 22px; }
+  }
+
+  .perm-module-card__title {
+    font: 800 15px/1.2 var(--st-font) !important;
+    color: var(--st-text) !important;
+  }
+
+  .perm-module-card__desc {
+    font-size: 12px !important;
+    color: var(--st-muted) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // "Todos": pastilla con el interruptor
+  .perm-module-card__bulk {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px 5px 12px;
+    border-radius: 999px;
+    background: var(--st-surface);
+    border: 1px solid var(--st-border);
+  }
+
+  .perm-module-card__bulk-label {
+    font: 800 11px var(--st-font) !important;
+    letter-spacing: .06em;
+
+    color: var(--st-text-2) !important;
+  }
+
+  .perm-module-card__body {
+    display: grid !important;
+    gap: 8px;
+    padding: 4px 14px 0 !important;
+    flex: 1;
+
+    // Pie con el conteo de activos (contadores CSS)
+    &::after {
+      content: counter(st-perm-on) " de " counter(st-perm-total) " permisos activos";
+      display: block;
+      margin: 6px -14px 0;
+      padding: 12px 16px;
+      border-top: 1px solid var(--st-border);
+      font: 700 12px var(--st-font);
+      color: var(--st-muted);
+    }
+  }
+
+  .perm-module-card:has(.perm-pill--active) .perm-module-card__body::after { color: var(--st-brand); }
+
+  // Ficha de permiso: toda la ficha es clicable
+  .perm-pill {
+    counter-increment: st-perm-total;
+    position: relative;
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    border: 1px solid var(--st-border) !important;
+    background: var(--st-surface) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .15s var(--st-ease);
+
+    &:hover { border-color: var(--st-border-strong) !important; transform: translateX(2px); }
+
+    &--active {
+      counter-increment: st-perm-total st-perm-on;
+      border-color: color-mix(in srgb, var(--st-brand) 55%, transparent) !important;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--st-brand) 14%, var(--st-surface)), var(--st-surface)) !important;
+    }
+  }
+
+  .perm-pill__icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+    display: grid !important;
+    place-items: center;
+    color: var(--st-muted) !important;
+    background: var(--st-surface-2) !important;
+    transition: background .2s, color .2s;
+
+    mat-icon { font-size: 18px !important; width: 18px !important; height: 18px !important; color: inherit !important; }
+  }
+
+  .perm-pill--active .perm-pill__icon {
+    color: #fff !important;
+    background: var(--st-brand-grad) !important;
+  }
+
+  // Descripción legible primero; nombre técnico pequeño debajo
+  .perm-pill__content {
+    display: flex !important;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .perm-pill__desc {
+    order: 1;
+    font: 700 13px/1.25 var(--st-font) !important;
+    color: var(--st-text) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .perm-pill__name {
+    order: 2;
+    font: 600 11px/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace !important;
+    color: var(--st-muted) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // El <label> cubre toda la ficha: clic en cualquier parte
+  .perm-pill__toggle {
+    position: static !important;
+    margin: 0 !important;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      z-index: 1;
+    }
+
+    input { position: absolute; opacity: 0; width: 0; height: 0; }
+  }
+
+  // Interruptor rediseñado (permiso y "Todos")
+  .perm-switch {
+    position: relative !important;
+    display: inline-block !important;
+    width: 40px !important;
+    height: 22px !important;
+    border-radius: 999px !important;
+    background: var(--st-surface-3) !important;
+    border: 1px solid var(--st-border-strong) !important;
+    box-shadow: none !important;
+    transition: background .25s, border-color .25s;
+
+    // perilla
+    &::before {
+      content: "" !important;
+      position: absolute !important;
+      top: 2px !important;
+      left: 2px !important;
+      width: 16px !important;
+      height: 16px !important;
+      border-radius: 50% !important;
+      background: #fff !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+      transform: none;
+      transition: transform .25s var(--st-ease) !important;
+    }
+
+    &--sm {
+      width: 34px !important;
+      height: 20px !important;
+      &::before { width: 14px !important; height: 14px !important; }
+    }
+  }
+
+  input:checked + .perm-switch {
+    background: linear-gradient(135deg, #681330, #b3264f) !important;
+    border-color: #b3264f !important;
+    box-shadow: 0 0 0 3px rgba(104, 19, 48, .3) !important;
+    &::before { transform: translateX(18px) !important; }
+  }
+
+  input:checked + .perm-switch--sm::before { transform: translateX(14px) !important; }
+
+  input:focus-visible + .perm-switch { box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-brand) 45%, transparent) !important; }
+
+  .perm-module-card__empty {
+    padding: 14px !important;
+    border-radius: 14px;
+    border: 1px dashed var(--st-border-strong);
+    text-align: center;
+    font-size: 12px;
+    color: var(--st-muted) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  html.dark-theme,
+  html.light-theme {
+    .perm-perms-section { padding: 14px !important; border-radius: 20px; }
+    .perm-perms-section > .d-flex { flex-wrap: wrap; gap: 10px; }
+    .perm-modules-scroll { max-height: none !important; overflow: visible !important; }
+    .perm-module-card__head { grid-template-columns: auto minmax(0, 1fr); }
+    .perm-module-card__bulk { grid-column: 1 / -1; justify-self: start; }
+  }
+}
+
+// Los overrides heredados de tema claro ponen borde punteado al .uploader
+html.light-theme body .uploader-hero .uploader,
+html.dark-theme body .uploader-hero .uploader {
+  border: 0 !important;
+  outline: 0 !important;
+}
+
+html.light-theme .uploader {
+  box-shadow: 0 18px 40px -28px rgba(104, 19, 48, .55) !important;
+}
+
+// Tema claro: los overrides heredados (html.light-theme .uploader-wrap
+// .uploader-hero .uploader {… !important}) pintaban la tarjeta blanca,
+// ocultaban el brillo y ponían el ícono azul. Se ganan con más especificidad.
+html.light-theme body .uploader-wrap .uploader-hero .uploader,
+html.light-theme body .uploader-hero .uploader,
+html.light-theme body .docs-upload-card .uploader,
+html.light-theme body .srv-pago-uploader .uploader {
+  border: 0 !important;
+  background:
+    conic-gradient(from var(--st-up-angle),
+      transparent 0deg, rgba(104, 19, 48, .85) 60deg, transparent 120deg,
+      transparent 180deg, rgba(14, 165, 233, .5) 240deg, transparent 300deg) !important;
+  box-shadow: 0 18px 40px -28px rgba(104, 19, 48, .55) !important;
+}
+
+html.light-theme body .uploader-hero .uploader .uploader__glow,
+html.light-theme body .uploader .uploader__glow {
+  display: block !important;
+  opacity: 1 !important;
+  animation: none !important;
+  background:
+    radial-gradient(420px 180px at 0% 0%, rgba(104, 19, 48, .08), transparent 70%),
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(28, 37, 46, .03) 14px 15px),
+    #ffffff !important;
+}
+
+html.light-theme body .uploader-hero .uploader .uploader__icon,
+html.light-theme body .uploader .uploader__icon {
+  border: 0 !important;
+  background: var(--st-brand-grad) !important;
+  box-shadow: 0 14px 28px -14px rgba(104, 19, 48, .9) !important;
+
+  mat-icon { color: #fff !important; }
+}

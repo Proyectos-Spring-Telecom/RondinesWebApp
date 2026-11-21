@@ -1,13 +1,13 @@
 import { OperacionPagosHubConfig } from './operacion-pagos-hub.model';
 
 export const HUB_PAGOS_MES: OperacionPagosHubConfig = {
-  titulo: 'Pagos del mes en curso',
+  titulo: 'Pagos Del Mes En Curso',
   eyebrow: 'Catálogos',
   iconoCabecera: 'event_available',
   migas: [
     { etiqueta: 'Operación' },
     { etiqueta: 'Arrendatarios' },
-    { etiqueta: 'Pagos del mes', activa: true },
+    { etiqueta: 'Pagos Del Mes', activa: true },
   ],
   rutaBase: '/arrendatarios/pagos-mes',
   vistas: [
@@ -39,13 +39,13 @@ export const HUB_PAGOS_MES: OperacionPagosHubConfig = {
 };
 
 export const HUB_PAGOS_HISTORICO: OperacionPagosHubConfig = {
-  titulo: 'Histórico de pagos',
+  titulo: 'Histórico De Pagos',
   eyebrow: 'Catálogos',
   iconoCabecera: 'history',
   migas: [
     { etiqueta: 'Operación' },
     { etiqueta: 'Arrendatarios' },
-    { etiqueta: 'Histórico de pagos', activa: true },
+    { etiqueta: 'Histórico De Pagos', activa: true },
   ],
   rutaBase: '/arrendatarios/pagos-historico',
   vistas: [
