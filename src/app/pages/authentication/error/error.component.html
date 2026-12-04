@@ -1,10 +1,48 @@
-<div class="blank-layout-container justify-content-center auth-anim-root" [@authViewAnimation]>
-  <div class="row w-100 justify-content-center">
-    <div class="col-12 text-center auth-anim-panel">
-      <img src="assets/images/backgrounds/errorimg.svg" alt="error-bg" />
-      <h2 class="auth-title f-w-600">Página No Encontrada</h2>
-      <h6 class="f-s-20 f-w-600 m-b-30">La Página Que Buscas No Existe O Ya No Está Disponible.</h6>
-      <a mat-flat-button [routerLink]="['/starter']">Volver al inicio</a>
-    </div>
+<div class="ul-root lg lg--solo auth-anim-root" [@authViewAnimation]>
+  <div class="lg-bg auth-anim-bg" aria-hidden="true">
+    <div class="lg-bg__grid"></div>
+    <div class="lg-bg__orb lg-bg__orb--a"></div>
+    <div class="lg-bg__orb lg-bg__orb--b"></div>
+    <div class="lg-bg__orb lg-bg__orb--c"></div>
+    <div class="lg-bg__noise"></div>
   </div>
+
+  <main class="lg-solo auth-anim-panel">
+    <header class="lg-brand lg-brand--solo">
+      <span class="lg-brand__logo">
+        <img src="assets/images/logos/SPRING-VERTICAL.webp" alt="Spring Telecom" />
+      </span>
+      <span class="lg-brand__txt">
+        <strong>Rondines</strong>
+        <small>Gestión De Seguridad Privada</small>
+      </span>
+    </header>
+
+    <div class="lg-404" aria-hidden="true">
+      <span>4</span>
+      <span class="lg-404__radar">
+        <span class="lg-radar__ring lg-radar__ring--2"></span>
+        <span class="lg-radar__sweep"></span>
+        <i-tabler name="map-pin-off" class="d-flex"></i-tabler>
+      </span>
+      <span>4</span>
+    </div>
+
+    <span class="lg-eyebrow"><i-tabler name="route-off" class="icon-16 d-flex"></i-tabler>Punto Fuera De Ruta</span>
+    <h1>Página No Encontrada</h1>
+    <p>La página que buscas no existe o ya no está disponible. Regresa a una ruta conocida para continuar con tu operación.</p>
+
+    <div class="lg-solo__actions">
+      <a [routerLink]="['/']" class="lg-submit lg-submit--link">
+        <span>Volver Al Inicio</span>
+        <span class="lg-submit__go"><i-tabler name="home" class="icon-18 d-flex"></i-tabler></span>
+        <span class="lg-submit__shine" aria-hidden="true"></span>
+      </a>
+      <a [routerLink]="['/login']" class="lg-back">
+        <i-tabler name="login-2" class="icon-18 d-flex"></i-tabler>Ir Al Inicio De Sesión
+      </a>
+    </div>
+
+    <p class="lg-copy-foot">© {{ anio }} Spring Telecom · Rondines</p>
+  </main>
 </div>

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { routeAnimation } from 'src/app/pipe/module-open.animation';
 import { ModulosService } from 'src/app/services/moduleService/modulos.service';
 import Swal from 'sweetalert2';
+import { CampoFaltante, alertaCamposFaltantes } from 'src/app/shared/sentinel/st-faltantes';
 
 @Component({
   selector: 'app-agregar-modulo',
@@ -62,6 +63,41 @@ public submitButton: string = 'Guardar';
     });
   }
 
+  // ------------------------------------------------------------------
+  //  Apoyo visual del formulario
+  // ------------------------------------------------------------------
+  invalido(n: string): boolean {
+    const c = this.moduloForm.get(n);
+    return !!c && c.invalid && (c.touched || c.dirty);
+  }
+
+  val(n: string): any {
+    return this.moduloForm.get(n)?.value;
+  }
+
+  get pasos(): { texto: string; ok: boolean }[] {
+    const lleno = (n: string) => String(this.val(n) ?? '').trim() !== '';
+    return [
+      { texto: 'Nombre', ok: lleno('nombre') },
+      { texto: 'Descripción', ok: lleno('descripcion') },
+    ];
+  }
+
+  get pasosListos(): number {
+    return this.pasos.filter((p) => p.ok).length;
+  }
+
+  get avance(): number {
+    return Math.round((this.pasosListos / this.pasos.length) * 100);
+  }
+
+  private mostrarFaltantes(): void {
+    const f: CampoFaltante[] = [];
+    if (this.moduloForm.get('nombre')?.invalid) f.push({ etiqueta: 'Nombre Del Módulo', seccion: 'Datos Del Módulo', icono: 'apps', selector: '#modNombre' });
+    if (this.moduloForm.get('descripcion')?.invalid) f.push({ etiqueta: 'Descripción', seccion: 'Datos Del Módulo', icono: 'notes', selector: '#modDescripcion' });
+    alertaCamposFaltantes(f, { mensaje: 'Para guardar el módulo completa estos datos. Presiona uno para ir directo a él.' });
+  }
+
   submit() {
     this.submitButton = 'Cargando...';
     this.loading = true;
@@ -78,45 +114,8 @@ public submitButton: string = 'Guardar';
     if (this.moduloForm.invalid) {
       this.submitButton = 'Guardar';
       this.loading = false;
-      const etiquetas: any = {
-        nombre: 'Nombre',
-        descripcion: 'Descripción',
-        idModulo: 'Módulo',
-      };
-
-      const camposFaltantes: string[] = [];
-      Object.keys(this.moduloForm.controls).forEach(key => {
-        const control = this.moduloForm.get(key);
-        if (control?.invalid && control.errors?.['required']) {
-          camposFaltantes.push(etiquetas[key] || key);
-        }
-      });
-
-      const lista = camposFaltantes.map((campo, index) => `
-          <div style="padding: 8px 12px; border-left: 4px solid #d9534f;
-                      background: #caa8a8; text-align: center; margin-bottom: 8px;
-                      border-radius: 4px;">
-            <strong style="color: #b02a37;">${index + 1}. ${campo}</strong>
-          </div>
-        `).join('');
-
-      Swal.fire({
-        background: '#141a21',
-        color: '#ffffff',
-        title: '¡Faltan Campos Obligatorios!',
-        html: `
-            <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
-              Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>
-              Por favor complétalos antes de continuar:
-            </p>
-            <div style="max-height: 350px; overflow-y: auto;">${lista}</div>
-          `,
-        icon: 'error',
-        confirmButtonText: 'Entendido',
-        customClass: {
-          popup: 'swal2-padding swal2-border'
-        }
-      });
+      this.moduloForm.markAllAsTouched();
+      this.mostrarFaltantes();
       return;
     }
     this.moduloForm.removeControl('id');
@@ -157,45 +156,9 @@ public submitButton: string = 'Guardar';
     if (this.moduloForm.invalid) {
       this.submitButton = 'Guardar';
       this.loading = false;
-      const etiquetas: any = {
-        nombre: 'Nombre',
-        descripcion: 'Descripción',
-        idModulo: 'Módulo',
-      };
-
-      const camposFaltantes: string[] = [];
-      Object.keys(this.moduloForm.controls).forEach(key => {
-        const control = this.moduloForm.get(key);
-        if (control?.invalid && control.errors?.['required']) {
-          camposFaltantes.push(etiquetas[key] || key);
-        }
-      });
-
-      const lista = camposFaltantes.map((campo, index) => `
-          <div style="padding: 8px 12px; border-left: 4px solid #d9534f;
-                      background: #caa8a8; text-align: center; margin-bottom: 8px;
-                      border-radius: 4px;">
-            <strong style="color: #b02a37;">${index + 1}. ${campo}</strong>
-          </div>
-        `).join('');
-
-      Swal.fire({
-        background: '#141a21',
-        color: '#ffffff',
-        title: '¡Faltan Campos Obligatorios!',
-        html: `
-            <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
-              Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>
-              Por favor complétalos antes de continuar:
-            </p>
-            <div style="max-height: 350px; overflow-y: auto;">${lista}</div>
-          `,
-        icon: 'error',
-        confirmButtonText: 'Entendido',
-        customClass: {
-          popup: 'swal2-padding swal2-border'
-        }
-      });
+      this.moduloForm.markAllAsTouched();
+      this.mostrarFaltantes();
+      return;
     }
     this.moduService.actualizarModulo(this.idModulo, this.moduloForm.value).subscribe(
       (response: any) => {

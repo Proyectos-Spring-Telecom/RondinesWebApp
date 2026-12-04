@@ -1,295 +1,324 @@
-<div [@routeAnimation] class="card card--panel perm-wrapper" #topFormularioCliente>
-    <header class="perm-head perm-head--left" role="region" aria-label="Sección: Permisos">
-        <div class="perm-head__icon" aria-hidden="true">
-            <mat-icon>supervisor_account</mat-icon>
+<div class="rf" #topFormularioCliente>
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Gestión · Clientes</span>
+      <h1 class="st-page-head__title">{{ title }}</h1>
+      <p class="st-page-head__sub">Registra los datos fiscales, el contacto, el domicilio y los documentos del cliente.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="clienteForm" class="rf-layout" (ngSubmit)="submit()" autocomplete="off" novalidate>
+    <div class="rf-steps" #inicioFormularioCliente>
+      <section class="rf-step" [class.is-done]="pasos[0].ok && pasos[1].ok && pasos[2].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">1</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>badge</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Datos Fiscales</h2>
+              <p>¿Quién es el cliente ante el SAT?</p>
+            </div>
+          </header>
+          <div class="row g-3">
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('tipoPersona')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>account_balance</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="tipoPersona">Tipo De Persona <b>*</b></label>
+                      <dx-select-box formControlName="tipoPersona" id="tipoPersona" (onValueChanged)="onTipoPersonaChange($event.value)" [items]="[{ valor: 1, texto: 'Física' }, { valor: 2, texto: 'Moral' }]" valueExpr="valor" displayExpr="texto" [searchEnabled]="true" placeholder="Selecciona Física O Moral" noDataText="Sin Opciones" stylingMode="outlined"></dx-select-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('tipoPersona')) { <small class="rf-err">Elige el tipo de persona.</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('rfc')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>receipt_long</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="rfc">RFC <b>*</b></label>
+                      <dx-text-box formControlName="rfc" id="rfc" placeholder="Ej. ABCD800101XX0" valueChangeEvent="input" [maxLength]="13" (onInput)="sanitizeInput($any($event.event))" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('rfc')) { <small class="rf-err">Escribe el RFC (máximo 13 caracteres).</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('idPadre')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>business</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="idPadre">Cliente Vinculado</label>
+                      <dx-select-box formControlName="idPadre" id="idPadre" [dataSource]="listaClientesParaPadre" valueExpr="id" [displayExpr]="etiquetaPadre" [searchEnabled]="true" placeholder="Selecciona Un Cliente" noDataText="Sin Opciones" stylingMode="outlined"></dx-select-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+            @if (tipoPersonaSeleccionada()) {
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('nombre')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>{{ esPersonaMoral() ? 'business' : 'person' }}</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="nombre">{{ esPersonaMoral() ? 'Razón Social' : 'Nombre' }} <b>*</b></label>
+                      <dx-text-box formControlName="nombre" id="nombre" placeholder="Nombre O Razón Social" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('nombre')) { <small class="rf-err">Escribe el nombre o la razón social.</small> }
+                </div>
+              </div>
+              @if (!esPersonaMoral()) {
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('apellidoPaterno')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="apellidoPaterno">Apellido Paterno <b>*</b></label>
+                      <dx-text-box formControlName="apellidoPaterno" id="apellidoPaterno" placeholder="Ej. Rodríguez" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('apellidoPaterno')) { <small class="rf-err">Escribe el apellido paterno.</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('apellidoMaterno')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="apellidoMaterno">Apellido Materno</label>
+                      <dx-text-box formControlName="apellidoMaterno" id="apellidoMaterno" placeholder="Ej. Santos" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              }
+            }
+          </div>
         </div>
-        <div class="perm-head__text">
-            <span class="eyebrow">Sección</span>
-            <h2>{{title}}</h2>
+      </section>
+
+      <section class="rf-step" [class.is-done]="pasos[3].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">2</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>contact_phone</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Contacto</h2>
+              <p>¿Cómo nos comunicamos con el cliente?</p>
+            </div>
+          </header>
+          <div class="row g-3">
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('telefono')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>call</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="telefono">Teléfono</label>
+                      <dx-text-box formControlName="telefono" id="telefono" placeholder="Ej. 55 1234 5678" valueChangeEvent="input" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" [inputAttr]="{ inputmode: 'numeric' }" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('correo')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>mail</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="correo">Correo Electrónico</label>
+                      <dx-text-box formControlName="correo" id="correo" placeholder="Ej. cliente&#64;empresa.com" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('correo')) { <small class="rf-err">Escribe un correo válido.</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('sitioWeb')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>language</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="sitioWeb">Sitio Web</label>
+                      <dx-text-box formControlName="sitioWeb" id="sitioWeb" placeholder="Ej. https://empresa.com" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+            @if (esPersonaMoral()) {
+              <div class="col-12"><label class="rf-label mb-0 mt-2">Representante Legal</label></div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('nombreEncargado')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>supervisor_account</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="nombreEncargado">Nombre</label>
+                      <dx-text-box formControlName="nombreEncargado" id="nombreEncargado" placeholder="Ej. María López" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('telefonoEncargado')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>call</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="telefonoEncargado">Teléfono</label>
+                      <dx-text-box formControlName="telefonoEncargado" id="telefonoEncargado" placeholder="Ej. 55 9876 5432" valueChangeEvent="input" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xxl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('correoEncargado')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>alternate_email</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="correoEncargado">Correo Electrónico</label>
+                      <dx-text-box formControlName="correoEncargado" id="correoEncargado" placeholder="Ej. encargado&#64;empresa.com" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('correoEncargado')) { <small class="rf-err">Escribe un correo válido.</small> }
+                </div>
+              </div>
+            }
+          </div>
         </div>
-        <nav class="perm-head__crumbs" aria-label="Ruta">
-            <span class="crumb">Operación</span>
-            <span class="sep">/</span>
-            <span class="crumb active">Clientes</span>
-        </nav>
-    </header>
-    <div class="surface">
-        <section class="perm-form-nc container-fluid py-4">
-            <form [formGroup]="clienteForm" class="perm-form-body">
-                <div class="row g-4" #inicioFormularioCliente>
-                    <div class="d-flex justify-content-end">
-                        <button type="button" class="hero-header__back-btn" (click)="regresar()">
-                          <mat-icon>arrow_back</mat-icon>
-                          <span>Regresar</span>
-                        </button>
-                      </div>
-                    <div class="col-12 col-md-4">
-                        <label for="idPadre" class="form-label perm-label">Cliente Vinculado</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">business</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-select-box class="st-dx" id="idPadre" formControlName="idPadre" label="Selecciona Un Cliente" labelMode="floating" [dataSource]="listaClientesParaPadre" valueExpr="id" [displayExpr]="etiquetaPadre" [searchEnabled]="true" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
-                            </div>
-                        </div>
+      </section>
+
+      <section class="rf-step" [class.is-done]="pasos[4].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">3</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>location_on</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Domicilio Fiscal</h2>
+              <p>¿Dónde se ubica el cliente?</p>
+            </div>
+          </header>
+          <div class="row g-3">
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('calle')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>signpost</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="calle">Calle</label>
+                      <dx-text-box formControlName="calle" id="calle" placeholder="Ej. Insurgentes Sur" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="rfc" class="form-label perm-label">RFC</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">badge</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="rfc" id="rfc" [maxLength]="13" (onInput)="sanitizeInput($any($event.event))" label="Ej.: ABCD800101XX0" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('numeroExterior')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>tag</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="numeroExterior">Núm. Exterior</label>
+                      <dx-text-box formControlName="numeroExterior" id="numeroExterior" placeholder="Ej. 123" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="tipoPersona" class="form-label perm-label">Tipo Persona</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">person</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-select-box class="st-dx" id="tipoPersona" formControlName="tipoPersona" (onValueChanged)="onTipoPersonaChange($event.value)" label="Selecciona Tipo De Persona" labelMode="floating" [items]="[{ valor: 1, texto: 'Física' }, { valor: 2, texto: 'Moral' }]" valueExpr="valor" displayExpr="texto" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('numeroInterior')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>door_front</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="numeroInterior">Núm. Interior</label>
+                      <dx-text-box formControlName="numeroInterior" id="numeroInterior" placeholder="Ej. 4B" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-
-                    <ng-container *ngIf="tipoPersonaSeleccionada()">
-                        <!-- Nombre / Razón social -->
-                        <div class="col-12 col-md-4">
-                            <label for="nombre" class="form-label perm-label">
-                                {{ clienteForm.value.tipoPersona == 2 ? 'Razón Social' : 'Nombre' }}
-                            </label>
-                            <div class="input-group input-group-lg perm-ig">
-                                <span class="input-group-text fw-bold">
-                                    <mat-icon aria-hidden="true">{{ clienteForm.value.tipoPersona == 2 ? 'business' :
-                                        'person' }}</mat-icon>
-                                </span>
-                                <div class="st-dx-field flex-grow-1">
-                                    <dx-text-box class="st-dx" id="nombre" formControlName="nombre" label="{{ clienteForm.value.tipoPersona == 2 ? 'Ej: Comercializadora Ejemplo S.A. de C.V.' : 'Ej: Juan' }}" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Apellidos (solo si Física) -->
-                        <ng-container *ngIf="clienteForm.value.tipoPersona != 2">
-                            <div class="col-12 col-md-4">
-                                <label for="apellidoPaterno" class="form-label perm-label">Apellido Paterno</label>
-                                <div class="input-group input-group-lg perm-ig">
-                                    <span class="input-group-text fw-bold">
-                                        <mat-icon aria-hidden="true">badge</mat-icon>
-                                    </span>
-                                    <div class="st-dx-field flex-grow-1">
-                                        <dx-text-box class="st-dx" id="apellidoPaterno" formControlName="apellidoPaterno" label="Ej: Rodríguez" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-12 col-md-4">
-                                <label for="apellidoMaterno" class="form-label perm-label">Apellido Materno</label>
-                                <div class="input-group input-group-lg perm-ig">
-                                    <span class="input-group-text fw-bold">
-                                        <mat-icon aria-hidden="true">badge</mat-icon>
-                                    </span>
-                                    <div class="st-dx-field flex-grow-1">
-                                        <dx-text-box class="st-dx" id="apellidoMaterno" formControlName="apellidoMaterno" label="Ej: Santos" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                                    </div>
-                                </div>
-                            </div>
-                        </ng-container>
-                    </ng-container>
-
-                    <div class="col-12 col-md-4">
-                        <label for="telefono" class="form-label perm-label">Teléfono</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">call</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" formControlName="telefono" id="telefono" label="Ej.: 55 1234 5678" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('colonia')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>holiday_village</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="colonia">Colonia</label>
+                      <dx-text-box formControlName="colonia" id="colonia" placeholder="Ej. Del Valle" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="correo" class="form-label perm-label">Correo Electrónico</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">mail</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="correo" id="correo" label="Ej.: cliente&#64;empresa.com" labelMode="floating" mode="email" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('cp')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>markunread_mailbox</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="cp">Código Postal</label>
+                      <dx-text-box formControlName="cp" id="cp" placeholder="Ej. 03100" valueChangeEvent="input" [maxLength]="5" (onKeyDown)="allowOnlyNumbers($any($event.event))" [inputAttr]="{ inputmode: 'numeric' }" stylingMode="outlined"></dx-text-box>
                     </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="estado" class="form-label perm-label">Estado</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">map</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="estado" id="estado" label="Ej.: CDMX" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('entreCalles')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>alt_route</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="entreCalles">Entre Calles</label>
+                      <dx-text-box formControlName="entreCalles" id="entreCalles" placeholder="Ej. Xola Y Eugenia" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="municipio" class="form-label perm-label">Municipio</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">location_city</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="municipio" id="municipio" label="Ej.: Benito Juárez" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('municipio')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>location_city</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="municipio">Municipio</label>
+                      <dx-text-box formControlName="municipio" id="municipio" placeholder="Ej. Benito Juárez" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="colonia" class="form-label perm-label">Colonia</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">home</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="colonia" id="colonia" label="Ej.: Del Valle" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('estado')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>map</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="estado">Estado</label>
+                      <dx-text-box formControlName="estado" id="estado" placeholder="Ej. CDMX" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
 
-                    <div class="col-12 col-md-4">
-                        <label for="calle" class="form-label perm-label">Calle</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">signpost</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="calle" id="calle" label="Ej.: Insurgentes Sur" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="entreCalles" class="form-label perm-label">Entre Calles</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">alt_route</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="entreCalles" id="entreCalles" label="Ej.: Xola Y Eugenia" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="cp" class="form-label perm-label">Código Postal</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">local_post_office</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" [maxLength]="5" (onKeyDown)="allowOnlyNumbers($any($event.event))" formControlName="cp" id="cp" label="Ej.: 03100" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="numeroExterior" class="form-label perm-label">Número Exterior</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">tag</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="numeroExterior" id="numeroExterior" label="Ej.: 123" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-4">
-                        <label for="numeroInterior" class="form-label perm-label">Número Interior</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">tag</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="numeroInterior" id="numeroInterior" label="Ej.: 4B" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-
-                    <ng-container *ngIf="esPersonaMoral()">
-                        <div class="col-12 col-md-4">
-                            <label for="nombreEncargado" class="form-label perm-label">Nombre Rep.
-                                Legal</label>
-                            <div class="input-group input-group-lg perm-ig">
-                                <span class="input-group-text fw-bold">
-                                    <mat-icon aria-hidden="true">supervisor_account</mat-icon>
-                                </span>
-                                <div class="st-dx-field flex-grow-1">
-                                    <dx-text-box class="st-dx" formControlName="nombreEncargado" id="nombreEncargado" label="Ej.: María López" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-4">
-                            <label for="telefonoEncargado" class="form-label perm-label">Teléfono Rep.
-                                Legal</label>
-                            <div class="input-group input-group-lg perm-ig">
-                                <span class="input-group-text fw-bold">
-                                    <mat-icon aria-hidden="true">call</mat-icon>
-                                </span>
-                                <div class="st-dx-field flex-grow-1">
-                                    <dx-text-box class="st-dx" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" formControlName="telefonoEncargado" id="telefonoEncargado" label="Ej.: 55 9876 5432" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-4">
-                            <label for="correoEncargado" class="form-label perm-label">Correo Electrónico Rep.
-                                Legal</label>
-                            <div class="input-group input-group-lg perm-ig">
-                                <span class="input-group-text fw-bold">
-                                    <mat-icon aria-hidden="true">alternate_email</mat-icon>
-                                </span>
-                                <div class="st-dx-field flex-grow-1">
-                                    <dx-text-box class="st-dx" formControlName="correoEncargado" id="correoEncargado" label="Ej.: encargado&#64;empresa.com" labelMode="floating" mode="email" stylingMode="outlined"></dx-text-box>
-                                </div>
-                            </div>
-                        </div>
-                    </ng-container>
-
-                    <div class="col-12 col-md-4 mb-2">
-                        <label for="sitioWeb" class="form-label perm-label">Sitio Web</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">language</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="sitioWeb" id="sitioWeb" label="Ej.: https://empresa.com" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="docs-hero mt-5"
-                        #docsSectionCliente
-                        [class.autocarga-docs-highlight]="resaltarAutocargaDocs">
-                        <div class="docs-hero__icon" aria-hidden="true"><mat-icon>folder_copy</mat-icon></div>
-                        <div class="docs-hero__body">
-                            <div
-                                class="docs-hero__head d-flex align-items-center justify-content-between flex-wrap gap-3">
-                                <div class="d-flex align-items-center flex-wrap gap-2 docs-hero-title-wrap">
-                                    <h6 class="docs-hero__title m-0">Documentos E Imágenes</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+      <section class="rf-step rf-step--last" [class.is-done]="pasosListos === pasos.length">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">4</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>folder_copy</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Documentos Y Socios</h2>
+              <p>Logotipo, documentos del cliente y, si es moral, sus socios.</p>
+            </div>
+          </header>
+          <div class="rf-docs perm-form-nc">
+            <div class="row g-4">
 
                     <ng-template #btnVerClienteDoc let-url="url" let-titulo="titulo">
                         <button
@@ -304,8 +333,8 @@
                         </button>
                     </ng-template>
 
-                    <div class="row g-3 g-lg-4 mt-0 uploader-wrap docs-uploader-docs-row align-items-stretch">
-                        <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                    <div class="row g-3 g-lg-4 mt-0 uploader-wrap docs-uploader-docs-row align-items-stretch" #docsSectionCliente [class.autocarga-docs-highlight]="resaltarAutocargaDocs">
+                        <div class="col-12 col-md-6 col-xl-4 d-flex flex-column docs-upload-card">
                             <label class="form-label perm-label d-block mb-2">Logotipo</label>
                             <div class="uploader-hero">
                                 <div class="uploader" [class.dragging]="logoDragging"
@@ -319,8 +348,6 @@
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
                                                 (click)="openLogoFilePicker()">Seleccionar</button>
-                                            <ng-container
-                                                *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlLogotipoRemoto, titulo: 'Logotipo' }"></ng-container>
                                             <a *ngIf="urlLogotipoRemoto"
                                                 class="uploader__badge uploader__badge--file"
                                                 [href]="urlLogotipoRemoto"
@@ -333,6 +360,21 @@
                                                 {{ etiquetaLogotipoUploader() }}
                                             </span>
                                         </div>
+                                        @if (archivoUrl('logotipo'); as u) {
+                                          <button type="button" class="doc-prev" (click)="verArchivo('logotipo', 'Logotipo')" title="Ver Archivo Completo">
+                                            <span class="doc-prev__thumb">
+                                              @if (esImagenCtrl('logotipo')) {
+                                                <img [src]="u" alt="Vista Previa" />
+                                              } @else {
+                                                <iframe [src]="urlSegura(u)" tabindex="-1" title="Vista Previa"></iframe>
+                                              }
+                                            </span>
+                                            <span class="doc-prev__txt">
+                                              <strong>{{ nombreArchivo('logotipo') }}</strong>
+                                              <small><mat-icon>open_in_full</mat-icon>Ver Completo</small>
+                                            </span>
+                                          </button>
+                                        }
 
                                         <input #logoFileInput type="file" accept="image/png,image/jpeg,image/jpg,application/pdf"
                                             (change)="onLogoFileSelected($event)" class="uploader__input" />
@@ -341,7 +383,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card"
+                        <div class="col-12 col-md-6 col-xl-4 d-flex flex-column docs-upload-card"
                             #autocargaCsfCardCliente
                             [class.autocarga-contrato-highlight]="resaltarAutocargaContrato">
                             <label class="form-label perm-label d-block mb-2">Constancia De Situación Fiscal</label>
@@ -359,8 +401,6 @@
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
                                                 (click)="openCsfFilePicker()">Seleccionar</button>
-                                            <ng-container
-                                                *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('constanciaSituacionFiscal'), titulo: 'Constancia De Situación Fiscal' }"></ng-container>
                                             <span class="uploader__badge"
                                                 [class.uploader__badge--file]="csfFileName || clienteForm.get('constanciaSituacionFiscal')?.value?.name || clienteForm.get('constanciaSituacionFiscal')?.value">
                                                 {{ csfFileName ||
@@ -370,6 +410,21 @@
                                                 }}
                                             </span>
                                         </div>
+                                        @if (archivoUrl('constanciaSituacionFiscal'); as u) {
+                                          <button type="button" class="doc-prev" (click)="verArchivo('constanciaSituacionFiscal', 'Constancia De Situación Fiscal')" title="Ver Archivo Completo">
+                                            <span class="doc-prev__thumb">
+                                              @if (esImagenCtrl('constanciaSituacionFiscal')) {
+                                                <img [src]="u" alt="Vista Previa" />
+                                              } @else {
+                                                <iframe [src]="urlSegura(u)" tabindex="-1" title="Vista Previa"></iframe>
+                                              }
+                                            </span>
+                                            <span class="doc-prev__txt">
+                                              <strong>{{ nombreArchivo('constanciaSituacionFiscal') }}</strong>
+                                              <small><mat-icon>open_in_full</mat-icon>Ver Completo</small>
+                                            </span>
+                                          </button>
+                                        }
 
                                         <div class="uploader__status"
                                             *ngIf="clienteForm.get('constanciaSituacionFiscal')?.value && !csfFileName && !clienteForm.get('constanciaSituacionFiscal')?.value?.name">
@@ -394,7 +449,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                        <div class="col-12 col-md-6 col-xl-4 d-flex flex-column docs-upload-card">
                             <label class="form-label perm-label d-block mb-2">Comprobante De Domicilio Fiscal</label>
                             <div class="uploader-hero">
                                 <div class="uploader" [class.dragging]="compDomDragging"
@@ -408,8 +463,6 @@
                                         <div class="uploader__cta">
                                             <button mat-flat-button color="primary" type="button"
                                                 (click)="openCompDomFilePicker()">Seleccionar</button>
-                                            <ng-container
-                                                *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('comprobanteDomicilio'), titulo: 'Comprobante De Domicilio Fiscal' }"></ng-container>
                                             <span class="uploader__badge"
                                                 [class.uploader__badge--file]="compDomFileName || clienteForm.get('comprobanteDomicilio')?.value?.name || clienteForm.get('comprobanteDomicilio')?.value">
                                                 {{ compDomFileName ||
@@ -419,6 +472,21 @@
                                                 }}
                                             </span>
                                         </div>
+                                        @if (archivoUrl('comprobanteDomicilio'); as u) {
+                                          <button type="button" class="doc-prev" (click)="verArchivo('comprobanteDomicilio', 'Comprobante De Domicilio Fiscal')" title="Ver Archivo Completo">
+                                            <span class="doc-prev__thumb">
+                                              @if (esImagenCtrl('comprobanteDomicilio')) {
+                                                <img [src]="u" alt="Vista Previa" />
+                                              } @else {
+                                                <iframe [src]="urlSegura(u)" tabindex="-1" title="Vista Previa"></iframe>
+                                              }
+                                            </span>
+                                            <span class="doc-prev__txt">
+                                              <strong>{{ nombreArchivo('comprobanteDomicilio') }}</strong>
+                                              <small><mat-icon>open_in_full</mat-icon>Ver Completo</small>
+                                            </span>
+                                          </button>
+                                        }
 
                                         <div class="uploader__status"
                                             *ngIf="clienteForm.get('comprobanteDomicilio')?.value && !compDomFileName && !clienteForm.get('comprobanteDomicilio')?.value?.name">
@@ -441,199 +509,12 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                            <label class="form-label perm-label d-block mb-2">Licencia De Funcionamiento</label>
-                            <div class="uploader-hero">
-                                <div class="uploader" [class.dragging]="licenciaDragging"
-                                    (dragover)="onLicenciaDragOver($event)" (dragleave)="onLicenciaDragLeave($event)"
-                                    (drop)="onLicenciaDrop($event)">
-                                    <div class="uploader__glow"></div>
-                                    <div class="uploader__body">
-                                        <div class="uploader__icon"><mat-icon>gavel</mat-icon></div>
-                                        <h6 class="uploader__title">Sube Archivo</h6>
-                                        <p class="uploader__subtitle">Arrastra y suelta o</p>
-                                        <div class="uploader__cta">
-                                            <button mat-flat-button color="primary" type="button"
-                                                (click)="openLicenciaFilePicker()">Seleccionar</button>
-                                            <ng-container
-                                                *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('licenciaFuncionamiento'), titulo: 'Licencia De Funcionamiento' }"></ng-container>
-                                            <span class="uploader__badge"
-                                                [class.uploader__badge--file]="licenciaFileName || clienteForm.get('licenciaFuncionamiento')?.value?.name || clienteForm.get('licenciaFuncionamiento')?.value">
-                                                {{ licenciaFileName ||
-                                                clienteForm.get('licenciaFuncionamiento')?.value?.name ||
-                                                clienteForm.get('licenciaFuncionamiento')?.value ||
-                                                'PDF · PNG · JPG · Máx. 3 MB'
-                                                }}
-                                            </span>
-                                        </div>
-                                        <div class="uploader__status"
-                                            *ngIf="clienteForm.get('licenciaFuncionamiento')?.value && !licenciaFileName && !clienteForm.get('licenciaFuncionamiento')?.value?.name">
-                                            <div class="uploader__filename"
-                                                *ngIf="licenciaFileName || clienteForm.get('licenciaFuncionamiento')?.value?.name">
-                                                {{ licenciaFileName
-                                                || clienteForm.get('licenciaFuncionamiento')?.value?.name }}
-                                            </div>
-                                            <a class="uploader__filename uploader__filename--link"
-                                                *ngIf="!licenciaFileName && !clienteForm.get('licenciaFuncionamiento')?.value?.name"
-                                                [href]="clienteForm.get('licenciaFuncionamiento')?.value"
-                                                target="_blank" rel="noopener noreferrer">
-                                                {{ clienteForm.get('licenciaFuncionamiento')?.value }}
-                                            </a>
-                                        </div>
-                                        <input #licenciaFileInput type="file"
-                                            accept="application/pdf,image/png,image/jpeg,image/jpg"
-                                            (change)="onLicenciaFileSelected($event)" class="uploader__input" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                            <label class="form-label perm-label d-block mb-2">Constancia De Protección Civil</label>
-                            <div class="uploader-hero">
-                                <div class="uploader" [class.dragging]="proteccionCivilDragging"
-                                    (dragover)="onProteccionCivilDragOver($event)"
-                                    (dragleave)="onProteccionCivilDragLeave($event)"
-                                    (drop)="onProteccionCivilDrop($event)">
-                                    <div class="uploader__glow"></div>
-                                    <div class="uploader__body">
-                                        <div class="uploader__icon"><mat-icon>health_and_safety</mat-icon></div>
-                                        <h6 class="uploader__title">Sube Archivo</h6>
-                                        <p class="uploader__subtitle">Arrastra y suelta o</p>
-                                        <div class="uploader__cta">
-                                            <button mat-flat-button color="primary" type="button"
-                                                (click)="openProteccionCivilFilePicker()">Seleccionar</button>
-                                            <ng-container
-                                                *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('constanciaProteccionCivil'), titulo: 'Constancia De Protección Civil' }"></ng-container>
-                                            <span class="uploader__badge"
-                                                [class.uploader__badge--file]="proteccionCivilFileName || clienteForm.get('constanciaProteccionCivil')?.value?.name || clienteForm.get('constanciaProteccionCivil')?.value">
-                                                {{ proteccionCivilFileName ||
-                                                clienteForm.get('constanciaProteccionCivil')?.value?.name ||
-                                                clienteForm.get('constanciaProteccionCivil')?.value ||
-                                                'PDF · PNG · JPG · Máx. 3 MB'
-                                                }}
-                                            </span>
-                                        </div>
-                                        <div class="uploader__status"
-                                            *ngIf="clienteForm.get('constanciaProteccionCivil')?.value && !proteccionCivilFileName && !clienteForm.get('constanciaProteccionCivil')?.value?.name">
-                                            <div class="uploader__filename"
-                                                *ngIf="proteccionCivilFileName || clienteForm.get('constanciaProteccionCivil')?.value?.name">
-                                                {{ proteccionCivilFileName
-                                                || clienteForm.get('constanciaProteccionCivil')?.value?.name }}
-                                            </div>
-                                            <a class="uploader__filename uploader__filename--link"
-                                                *ngIf="!proteccionCivilFileName && !clienteForm.get('constanciaProteccionCivil')?.value?.name"
-                                                [href]="clienteForm.get('constanciaProteccionCivil')?.value"
-                                                target="_blank" rel="noopener noreferrer">
-                                                {{ clienteForm.get('constanciaProteccionCivil')?.value }}
-                                            </a>
-                                        </div>
-                                        <input #proteccionCivilFileInput type="file"
-                                            accept="application/pdf,image/png,image/jpeg,image/jpg"
-                                            (change)="onProteccionCivilFileSelected($event)" class="uploader__input" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                            <label class="form-label perm-label d-block mb-2">Uso De Suelo</label>
-                            <div class="uploader-hero">
-                                <div class="uploader" [class.dragging]="usoSueloDragging"
-                                    (dragover)="onUsoSueloDragOver($event)" (dragleave)="onUsoSueloDragLeave($event)"
-                                    (drop)="onUsoSueloDrop($event)">
-                                    <div class="uploader__glow"></div>
-                                    <div class="uploader__body">
-                                        <div class="uploader__icon"><mat-icon>map</mat-icon></div>
-                                        <h6 class="uploader__title">Sube Archivo</h6>
-                                        <p class="uploader__subtitle">Arrastra y suelta o</p>
-                                        <div class="uploader__cta">
-                                            <button mat-flat-button color="primary" type="button"
-                                                (click)="openUsoSueloFilePicker()">Seleccionar</button>
-                                            <ng-container
-                                                *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('usoSuelo'), titulo: 'Uso De Suelo' }"></ng-container>
-                                            <span class="uploader__badge"
-                                                [class.uploader__badge--file]="usoSueloFileName || clienteForm.get('usoSuelo')?.value?.name || clienteForm.get('usoSuelo')?.value">
-                                                {{
-                                                usoSueloFileName ||
-                                                clienteForm.get('usoSuelo')?.value?.name ||
-                                                clienteForm.get('usoSuelo')?.value ||
-                                                'PDF · PNG · JPG · Máx. 3 MB'
-                                                }}
-                                            </span>
-                                        </div>
-                                        <div class="uploader__status"
-                                            *ngIf="clienteForm.get('usoSuelo')?.value && !usoSueloFileName && !clienteForm.get('usoSuelo')?.value?.name">
-                                            <div class="uploader__filename"
-                                                *ngIf="usoSueloFileName || clienteForm.get('usoSuelo')?.value?.name">
-                                                {{ usoSueloFileName
-                                                || clienteForm.get('usoSuelo')?.value?.name }}
-                                            </div>
-                                            <a class="uploader__filename uploader__filename--link"
-                                                *ngIf="!usoSueloFileName && !clienteForm.get('usoSuelo')?.value?.name"
-                                                [href]="clienteForm.get('usoSuelo')?.value" target="_blank"
-                                                rel="noopener noreferrer">
-                                                {{ clienteForm.get('usoSuelo')?.value }}
-                                            </a>
-                                        </div>
-                                        <input #usoSueloFileInput type="file"
-                                            accept="application/pdf,image/png,image/jpeg,image/jpg"
-                                            (change)="onUsoSueloFileSelected($event)" class="uploader__input" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
-                            <label class="form-label perm-label d-block mb-2">Plano Catastral</label>
-                            <div class="uploader-hero">
-                                <div class="uploader" [class.dragging]="planoCatastralDragging"
-                                    (dragover)="onPlanoCatastralDragOver($event)"
-                                    (dragleave)="onPlanoCatastralDragLeave($event)"
-                                    (drop)="onPlanoCatastralDrop($event)">
-                                    <div class="uploader__glow"></div>
-                                    <div class="uploader__body">
-                                        <div class="uploader__icon"><mat-icon>layers</mat-icon></div>
-                                        <h6 class="uploader__title">Sube Archivo</h6>
-                                        <p class="uploader__subtitle">Arrastra y suelta o</p>
-                                        <div class="uploader__cta">
-                                            <button mat-flat-button color="primary" type="button"
-                                                (click)="openPlanoCatastralFilePicker()">Seleccionar</button>
-                                            <ng-container
-                                                *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('planoCatastral'), titulo: 'Plano Catastral' }"></ng-container>
-                                            <span class="uploader__badge"
-                                                [class.uploader__badge--file]="planoCatastralFileName || clienteForm.get('planoCatastral')?.value?.name || clienteForm.get('planoCatastral')?.value">
-                                                {{ planoCatastralFileName ||
-                                                clienteForm.get('planoCatastral')?.value?.name ||
-                                                clienteForm.get('planoCatastral')?.value ||
-                                                'PDF · PNG · JPG · Máx. 3 MB'
-                                                }}
-                                            </span>
-                                        </div>
-                                        <div class="uploader__status"
-                                            *ngIf="clienteForm.get('planoCatastral')?.value && !planoCatastralFileName && !clienteForm.get('planoCatastral')?.value?.name">
-                                            <div class="uploader__filename"
-                                                *ngIf="planoCatastralFileName || clienteForm.get('planoCatastral')?.value?.name">
-                                                {{ planoCatastralFileName
-                                                || clienteForm.get('planoCatastral')?.value?.name }}
-                                            </div>
-                                            <a class="uploader__filename uploader__filename--link"
-                                                *ngIf="!planoCatastralFileName && !clienteForm.get('planoCatastral')?.value?.name"
-                                                [href]="clienteForm.get('planoCatastral')?.value" target="_blank"
-                                                rel="noopener noreferrer">
-                                                {{ clienteForm.get('planoCatastral')?.value }}
-                                            </a>
-                                        </div>
-                                        <input #planoCatastralFileInput type="file"
-                                            accept="application/pdf,image/png,image/jpeg,image/jpg"
-                                            (change)="onPlanoCatastralFileSelected($event)" class="uploader__input" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
                         <ng-container *ngIf="esPersonaMoral()">
-                            <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                            <div class="col-12 col-md-6 col-xl-4 d-flex flex-column docs-upload-card">
                                 <label class="form-label perm-label d-block mb-2">Acta Constitutiva</label>
                                 <div class="uploader-hero">
                                     <div class="uploader" [class.dragging]="actaDragging"
@@ -647,8 +528,6 @@
                                             <div class="uploader__cta">
                                                 <button mat-flat-button color="primary" type="button"
                                                     (click)="openActaFilePicker()">Seleccionar</button>
-                                                <ng-container
-                                                    *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('actaConstitutiva'), titulo: 'Acta Constitutiva' }"></ng-container>
                                                 <span class="uploader__badge"
                                                     [class.uploader__badge--file]="actaFileName || clienteForm.get('actaConstitutiva')?.value?.name || clienteForm.get('actaConstitutiva')?.value">
                                                     {{ actaFileName ||
@@ -658,6 +537,21 @@
                                                     }}
                                                 </span>
                                             </div>
+                                        @if (archivoUrl('actaConstitutiva'); as u) {
+                                          <button type="button" class="doc-prev" (click)="verArchivo('actaConstitutiva', 'Acta Constitutiva')" title="Ver Archivo Completo">
+                                            <span class="doc-prev__thumb">
+                                              @if (esImagenCtrl('actaConstitutiva')) {
+                                                <img [src]="u" alt="Vista Previa" />
+                                              } @else {
+                                                <iframe [src]="urlSegura(u)" tabindex="-1" title="Vista Previa"></iframe>
+                                              }
+                                            </span>
+                                            <span class="doc-prev__txt">
+                                              <strong>{{ nombreArchivo('actaConstitutiva') }}</strong>
+                                              <small><mat-icon>open_in_full</mat-icon>Ver Completo</small>
+                                            </span>
+                                          </button>
+                                        }
 
                                             <div class="uploader__status"
                                                 *ngIf="clienteForm.get('actaConstitutiva')?.value && !actaFileName && !clienteForm.get('actaConstitutiva')?.value?.name">
@@ -681,7 +575,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                            <div class="col-12 col-md-6 col-xl-4 d-flex flex-column docs-upload-card">
                                 <label class="form-label perm-label d-block mb-2">Poder Del Rep. Legal</label>
                                 <div class="uploader-hero">
                                     <div class="uploader" [class.dragging]="poderDragging"
@@ -695,8 +589,6 @@
                                             <div class="uploader__cta">
                                                 <button mat-flat-button color="primary" type="button"
                                                     (click)="openPoderFilePicker()">Seleccionar</button>
-                                                <ng-container
-                                                    *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('poderRepresentanteLegal'), titulo: 'Poder Del Rep. Legal' }"></ng-container>
                                                 <span class="uploader__badge"
                                                     [class.uploader__badge--file]="poderFileName || clienteForm.get('poderRepresentanteLegal')?.value?.name || clienteForm.get('poderRepresentanteLegal')?.value">
                                                     {{ poderFileName ||
@@ -706,6 +598,21 @@
                                                     }}
                                                 </span>
                                             </div>
+                                        @if (archivoUrl('poderRepresentanteLegal'); as u) {
+                                          <button type="button" class="doc-prev" (click)="verArchivo('poderRepresentanteLegal', 'Poder Del Representante Legal')" title="Ver Archivo Completo">
+                                            <span class="doc-prev__thumb">
+                                              @if (esImagenCtrl('poderRepresentanteLegal')) {
+                                                <img [src]="u" alt="Vista Previa" />
+                                              } @else {
+                                                <iframe [src]="urlSegura(u)" tabindex="-1" title="Vista Previa"></iframe>
+                                              }
+                                            </span>
+                                            <span class="doc-prev__txt">
+                                              <strong>{{ nombreArchivo('poderRepresentanteLegal') }}</strong>
+                                              <small><mat-icon>open_in_full</mat-icon>Ver Completo</small>
+                                            </span>
+                                          </button>
+                                        }
 
                                             <div class="uploader__status"
                                                 *ngIf="clienteForm.get('poderRepresentanteLegal')?.value && !poderFileName && !clienteForm.get('poderRepresentanteLegal')?.value?.name">
@@ -729,7 +636,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-12 col-sm-6 col-md-4 col-xl-3 d-flex flex-column docs-upload-card">
+                            <div class="col-12 col-md-6 col-xl-4 d-flex flex-column docs-upload-card">
                                 <label class="form-label perm-label d-block mb-2">Identificación Oficial Del Rep.
                                     Legal</label>
                                 <div class="uploader-hero">
@@ -744,8 +651,6 @@
                                             <div class="uploader__cta">
                                                 <button mat-flat-button color="primary" type="button"
                                                     (click)="openIneFilePicker()">Seleccionar</button>
-                                                <ng-container
-                                                    *ngTemplateOutlet="btnVerClienteDoc; context: { url: urlRemotoControl('ineRepresentanteLegal'), titulo: 'Identificación Oficial Del Rep. Legal' }"></ng-container>
                                                 <span class="uploader__badge"
                                                     [class.uploader__badge--file]="ineFileName || clienteForm.get('ineRepresentanteLegal')?.value?.name || clienteForm.get('ineRepresentanteLegal')?.value">
                                                     {{
@@ -756,6 +661,21 @@
                                                     }}
                                                 </span>
                                             </div>
+                                        @if (archivoUrl('ineRepresentanteLegal'); as u) {
+                                          <button type="button" class="doc-prev" (click)="verArchivo('ineRepresentanteLegal', 'Identificación Oficial Del Representante Legal')" title="Ver Archivo Completo">
+                                            <span class="doc-prev__thumb">
+                                              @if (esImagenCtrl('ineRepresentanteLegal')) {
+                                                <img [src]="u" alt="Vista Previa" />
+                                              } @else {
+                                                <iframe [src]="urlSegura(u)" tabindex="-1" title="Vista Previa"></iframe>
+                                              }
+                                            </span>
+                                            <span class="doc-prev__txt">
+                                              <strong>{{ nombreArchivo('ineRepresentanteLegal') }}</strong>
+                                              <small><mat-icon>open_in_full</mat-icon>Ver Completo</small>
+                                            </span>
+                                          </button>
+                                        }
 
                                             <div class="uploader__status"
                                                 *ngIf="clienteForm.get('ineRepresentanteLegal')?.value && !ineFileName && !clienteForm.get('ineRepresentanteLegal')?.value?.name">
@@ -967,16 +887,92 @@
                         </div>
 
                     </div>
-                </div>
-                <div class="d-flex flex-wrap gap-3 justify-content-start mt-4">
-                    <button class="button-success" role="button" (click)="submit()"><i
-                            class="fa fa-check"></i>&nbsp;&nbsp;{{submitButton}}</button>
-                    <button type="button" class="button-danger" (click)="regresar()"><i
-                            class="fa fa-times">&nbsp;&nbsp;</i>Cancelar</button>
-                </div>
-            </form>
-        </section>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
+
+    <aside class="rf-summary">
+      <div class="rf-summary__card">
+        <header class="rf-summary__head">
+          <div class="rf-summary__brand">
+            @if (logoPreviewUrl) {
+              <img class="rf-summary__logo rf-summary__logo--img" [src]="logoPreviewUrl" alt="Logotipo">
+            } @else {
+              <span class="rf-summary__logo"><mat-icon>{{ esPersonaMoral() ? 'business' : 'person' }}</mat-icon></span>
+            }
+            <div class="rf-summary__name">
+              <span class="rf-summary__eyebrow">Vista Previa Del Cliente</span>
+              <h3 [class.is-empty]="!(nombreCompleto)">{{ (nombreCompleto) || 'Cliente Sin Nombre' }}</h3>
+            </div>
+          </div>
+          <div class="rf-summary__status">
+            <span class="rf-chip" [class.rf-chip--ok]="pasosListos === pasos.length">
+              <mat-icon>{{ pasosListos === pasos.length ? 'verified' : 'edit_note' }}</mat-icon>
+              {{ pasosListos === pasos.length ? 'Listo' : 'En Captura' }}
+            </span>
+            <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+              <span>{{ avance }}<small>%</small></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="rf-tiles">
+          <div class="rf-tile" [class.is-set]="tipoPersonaSeleccionada()">
+            <span class="rf-tile__ic"><mat-icon>account_balance</mat-icon></span>
+            <small>Tipo</small>
+            <strong>{{ tipoPersonaSeleccionada() ? (esPersonaMoral() ? 'Moral' : 'Física') : 'Sin Tipo' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('rfc')">
+            <span class="rf-tile__ic"><mat-icon>receipt_long</mat-icon></span>
+            <small>RFC</small>
+            <strong>{{ val('rfc') || 'Sin RFC' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('telefono')">
+            <span class="rf-tile__ic"><mat-icon>call</mat-icon></span>
+            <small>Teléfono</small>
+            <strong>{{ val('telefono') || 'Sin Teléfono' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('municipio')">
+            <span class="rf-tile__ic"><mat-icon>location_on</mat-icon></span>
+            <small>Municipio</small>
+            <strong>{{ val('municipio') || 'Sin Domicilio' }}</strong>
+          </div>
+        </div>
+
+        <div class="rf-progress">
+          <div class="rf-progress__top">
+            <span>Captura</span>
+            <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+          </div>
+          <div class="rf-segs">
+            @for (p of pasos; track p.texto) { <span [class.is-ok]="p.ok" [title]="p.texto"></span> }
+          </div>
+          @if (pasosListos < pasos.length) {
+            <div class="rf-pend">
+              @for (p of pasos; track p.texto) {
+                @if (!p.ok) { <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span> }
+              }
+            </div>
+          } @else {
+            <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+          }
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-btn rf-btn--save" [disabled]="loading">
+            <mat-icon>{{ loading ? 'hourglass_top' : 'check' }}</mat-icon>
+            {{ submitButton }}
+          </button>
+          <button type="button" class="rf-btn rf-btn--cancel" (click)="regresar()">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </form>
 </div>
 
 <app-documento-preview #docPreview eyebrow="Documento del cliente"></app-documento-preview>

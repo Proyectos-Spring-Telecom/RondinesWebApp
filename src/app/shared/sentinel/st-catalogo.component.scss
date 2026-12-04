@@ -42,7 +42,7 @@
   padding: 12px 14px;
   border-radius: 14px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--st-warn);
   background: color-mix(in srgb, var(--st-warn) 12%, transparent);
 
@@ -57,7 +57,7 @@ html.light-theme .stc-error { color: #b45309; }
   gap: 4px;
   color: var(--st-info);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -75,7 +75,7 @@ html.light-theme .stc-error { color: #b45309; }
     display: grid;
     place-items: center;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 500;
     color: #fff;
     background: linear-gradient(135deg, var(--hub), #681330);
     flex-shrink: 0;
@@ -107,7 +107,7 @@ html.light-theme .stc-error { color: #b45309; }
 
 // --------------------------------------------- Vista de formulario
 .stc-req { color: var(--st-danger); margin-left: 2px; }
-.stc-err { color: var(--st-danger); font-size: 12px; font-weight: 600; }
+.stc-err { color: var(--st-danger); font-size: 12px; font-weight: 500; }
 .stc-help { color: var(--st-muted); font-size: 12px; }
 
 .stc-error--info {

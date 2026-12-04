@@ -77,6 +77,7 @@ export class AgregarIncidenciaComponent implements OnInit {
     { valor: 'Intrusión', texto: 'Intrusión', icono: 'person_alert' },
     { valor: 'Falla de equipo', texto: 'Falla De Equipo', icono: 'build' },
     { valor: 'Accidente', texto: 'Accidente', icono: 'personal_injury' },
+    { valor: 'Incidente menor', texto: 'Incidente Menor', icono: 'door_open' },
     { valor: 'Otro', texto: 'Otro', icono: 'more_horiz' },
   ];
 

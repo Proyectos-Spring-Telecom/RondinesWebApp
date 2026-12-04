@@ -5,6 +5,7 @@ import { routeAnimation } from 'src/app/pipe/module-open.animation';
 import { ModulosService } from 'src/app/services/moduleService/modulos.service';
 import { PermisosService } from 'src/app/services/moduleService/permisos.service';
 import Swal from 'sweetalert2';
+import { CampoFaltante, alertaCamposFaltantes } from 'src/app/shared/sentinel/st-faltantes';
 
 @Component({
   selector: 'app-agregar-permiso',
@@ -82,6 +83,48 @@ export class AgregarPermisoComponent implements OnInit {
     });
   }
 
+  // ------------------------------------------------------------------
+  //  Apoyo visual del formulario
+  // ------------------------------------------------------------------
+  invalido(n: string): boolean {
+    const c = this.permisoForm.get(n);
+    return !!c && c.invalid && (c.touched || c.dirty);
+  }
+
+  val(n: string): any {
+    return this.permisoForm.get(n)?.value;
+  }
+
+  get nombreModulo(): string {
+    const id = this.val('idModulo');
+    return (this.listaModulos || []).find((m: any) => m.id === id)?.nombre || '';
+  }
+
+  get pasos(): { texto: string; ok: boolean }[] {
+    const lleno = (n: string) => String(this.val(n) ?? '').trim() !== '';
+    return [
+      { texto: 'Módulo', ok: lleno('idModulo') },
+      { texto: 'Nombre', ok: lleno('nombre') },
+      { texto: 'Descripción', ok: lleno('descripcion') },
+    ];
+  }
+
+  get pasosListos(): number {
+    return this.pasos.filter((p) => p.ok).length;
+  }
+
+  get avance(): number {
+    return Math.round((this.pasosListos / this.pasos.length) * 100);
+  }
+
+  private mostrarFaltantes(): void {
+    const f: CampoFaltante[] = [];
+    if (this.permisoForm.get('idModulo')?.invalid) f.push({ etiqueta: 'Módulo', seccion: 'Datos Del Permiso', icono: 'view_module', selector: '#permModulo' });
+    if (this.permisoForm.get('nombre')?.invalid) f.push({ etiqueta: 'Nombre Del Permiso', seccion: 'Datos Del Permiso', icono: 'label', selector: '#permNombre' });
+    if (this.permisoForm.get('descripcion')?.invalid) f.push({ etiqueta: 'Descripción', seccion: 'Datos Del Permiso', icono: 'notes', selector: '#permDescripcion' });
+    alertaCamposFaltantes(f, { mensaje: 'Para guardar el permiso completa estos datos. Presiona uno para ir directo a él.' });
+  }
+
   submit() {
     this.submitButton = 'Cargando...';
     this.loading = true;
@@ -98,49 +141,8 @@ export class AgregarPermisoComponent implements OnInit {
     if (this.permisoForm.invalid) {
       this.submitButton = 'Guardar';
       this.loading = false;
-      const etiquetas: any = {
-        nombre: 'Nombre',
-        descripcion: 'Descripción',
-        idModulo: 'Módulo',
-      };
-
-      const camposFaltantes: string[] = [];
-      Object.keys(this.permisoForm.controls).forEach((key) => {
-        const control = this.permisoForm.get(key);
-        if (control?.invalid && control.errors?.['required']) {
-          camposFaltantes.push(etiquetas[key] || key);
-        }
-      });
-
-      const lista = camposFaltantes
-        .map(
-          (campo, index) => `
-        <div style="padding: 8px 12px; border-left: 4px solid #d9534f;
-                    background: #caa8a8; text-align: center; margin-bottom: 8px;
-                    border-radius: 4px;">
-          <strong style="color: #b02a37;">${index + 1}. ${campo}</strong>
-        </div>
-      `
-        )
-        .join('');
-
-      Swal.fire({
-        background: '#141a21',
-        color: '#ffffff',
-        title: '¡Faltan Campos Obligatorios!',
-        html: `
-          <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
-            Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>
-            Por favor complétalos antes de continuar:
-          </p>
-          <div style="max-height: 350px; overflow-y: auto;">${lista}</div>
-        `,
-        icon: 'error',
-        confirmButtonText: 'Entendido',
-        customClass: {
-          popup: 'swal2-padding swal2-border',
-        },
-      });
+      this.permisoForm.markAllAsTouched();
+      this.mostrarFaltantes();
       return;
     }
     const payload = {
@@ -185,49 +187,9 @@ export class AgregarPermisoComponent implements OnInit {
     if (this.permisoForm.invalid) {
       this.submitButton = 'Guardar';
       this.loading = false;
-      const etiquetas: any = {
-        nombre: 'Nombre',
-        descripcion: 'Descripción',
-        idModulo: 'Módulo',
-      };
-
-      const camposFaltantes: string[] = [];
-      Object.keys(this.permisoForm.controls).forEach((key) => {
-        const control = this.permisoForm.get(key);
-        if (control?.invalid && control.errors?.['required']) {
-          camposFaltantes.push(etiquetas[key] || key);
-        }
-      });
-
-      const lista = camposFaltantes
-        .map(
-          (campo, index) => `
-        <div style="padding: 8px 12px; border-left: 4px solid #d9534f;
-                    background: #caa8a8; text-align: center; margin-bottom: 8px;
-                    border-radius: 4px;">
-          <strong style="color: #b02a37;">${index + 1}. ${campo}</strong>
-        </div>
-      `
-        )
-        .join('');
-
-      Swal.fire({
-        title: '¡Faltan Campos Obligatorios!',
-        html: `
-          <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
-            Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>
-            Por favor complétalos antes de continuar:
-          </p>
-          <div style="max-height: 350px; overflow-y: auto;">${lista}</div>
-        `,
-        icon: 'error',
-        background: '#141a21',
-        color: '#ffffff',
-        confirmButtonText: 'Entendido',
-        customClass: {
-          popup: 'swal2-padding swal2-border',
-        },
-      });
+      this.permisoForm.markAllAsTouched();
+      this.mostrarFaltantes();
+      return;
     }
     const payload = {
       ...this.permisoForm.value,

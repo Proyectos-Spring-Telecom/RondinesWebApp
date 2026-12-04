@@ -1,7 +1,11 @@
 @if (hubLanzador(); as hub) {
-  <div class="st-launcher-scrim" (click)="nav.cerrarHub()"></div>
+  <div class="st-launcher-scrim" [class.is-closing]="cerrandoHub()" (click)="nav.cerrarHub()"></div>
   <section
     class="st-launcher"
+    [class.is-closing]="cerrandoHub()"
+    (mouseenter)="mantenerHub()"
+    (mouseleave)="soltarHub()"
+    (pointerdown)="fijarHub()"
     [style.--hub]="hub.color"
     role="dialog"
     [attr.aria-label]="'Accesos de ' + hub.titulo"
@@ -25,6 +29,7 @@
           class="st-tile"
           [routerLink]="d.ruta"
           [class.is-active]="esDestinoActivo(d.ruta)"
+          (click)="nav.cerrarHub()"
           [style.animation-delay.ms]="i * 35"
         >
           <span class="st-tile__icon">
@@ -41,7 +46,40 @@
   </section>
 }
 
-<nav class="st-dock" aria-label="Navegación Principal">
+@if (minimizado()) {
+  <button
+    type="button"
+    class="st-dock-peek"
+    [class.is-hidden]="asomado()"
+    (mouseenter)="asomar(true)"
+    (click)="asomar(true)"
+    aria-label="Mostrar Menú"
+    title="Mostrar Menú"
+  >
+    <span class="st-dock-peek__glow" aria-hidden="true"></span>
+    <i-tabler name="chevron-up" class="icon-24 d-flex st-dock-peek__arrow"></i-tabler>
+  </button>
+}
+
+<nav
+  class="st-dock"
+  [class.is-min]="minimizado()"
+  [class.is-peek]="asomado()"
+  (mouseenter)="asomar(true)"
+  (mouseleave)="asomar(false)"
+  aria-label="Navegación Principal"
+>
+  <button
+    type="button"
+    class="st-dock__pin"
+    [class.is-pin]="minimizado()"
+    (click)="alternarMinimizado()"
+    [attr.aria-label]="minimizado() ? 'Fijar Menú' : 'Minimizar Menú'"
+    [title]="minimizado() ? 'Fijar Menú' : 'Minimizar Menú'"
+  >
+    <i-tabler [name]="minimizado() ? 'pin' : 'chevron-down'" class="icon-16 d-flex"></i-tabler>
+  </button>
+
   @for (hub of nav.hubs; track hub.id) {
     <button
       type="button"
@@ -50,6 +88,8 @@
       [class.is-active]="esActivo(hub)"
       [class.is-open]="nav.hubAbierto() === hub.id"
       (click)="pulsarHub(hub)"
+      (mouseenter)="hoverHub(hub)"
+      (mouseleave)="soltarHub()"
       [attr.aria-expanded]="hub.ruta && hub.destinos.length <= 1 ? null : nav.hubAbierto() === hub.id"
     >
       <span class="st-dock__icon">

@@ -1,3 +1,5 @@
+import { TablerIconsModule } from 'angular-tabler-icons';
+import { OnDestroy } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
@@ -54,12 +56,24 @@ function emailFromJwt(token: string): string | null {
 
 @Component({
   selector: 'app-cambio-password',
-  imports: [RouterModule, MaterialModule, FormsModule, ReactiveFormsModule],
+  imports: [RouterModule, MaterialModule, FormsModule, ReactiveFormsModule, TablerIconsModule],
   templateUrl: './cambio-password.component.html',
   styleUrls: ['./cambio-password.component.scss'],
   animations: [authViewAnimation],
 })
-export class CambioPasswordComponent implements OnInit {
+export class CambioPasswordComponent implements OnDestroy, OnInit {
+  readonly anio = new Date().getFullYear();
+  hora = this.horaActual();
+  private reloj = setInterval(() => (this.hora = this.horaActual()), 15000);
+
+  private horaActual(): string {
+    return new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.reloj);
+  }
+
   form: FormGroup;
   loading = false;
   isDisabled = false;

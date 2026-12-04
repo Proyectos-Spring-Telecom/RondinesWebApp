@@ -866,7 +866,7 @@
 .surface .local-name {
   font-size: 10px;
   color: #f8fafc;
-  font-weight: 700;
+  font-weight: 500;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   line-height: 1.1;
   max-width: 100%;
@@ -1995,7 +1995,7 @@
 .surface .cliente-card-role-label {
   margin: 0;
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.07em;
   /* */
   color: #7d8fa3;
@@ -2041,7 +2041,7 @@
 .surface .cliente-meta-section-title {
   display: block;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.08em;
   /* */
   color: #7d8fa3;
@@ -2074,7 +2074,7 @@
 .surface .cliente-meta-label {
   display: block;
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.06em;
   /* */
   color: #7d8fa3;
@@ -2120,7 +2120,7 @@
 .surface .cliente-ubicacion-label {
   margin: 0;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.08em;
   /* */
   color: #7d8fa3;
@@ -2151,7 +2151,7 @@
   border-radius: 999px;
   font-size: 0.64rem;
   letter-spacing: .04em;
-  font-weight: 600;
+  font-weight: 500;
   padding: 2px 10px;
   background: rgba(220, 38, 38, 0.88);
   border: 1px solid rgba(248, 113, 113, 0.55);
@@ -2162,7 +2162,7 @@
   margin: 0;
   font-size: 1.08rem;
   color: #c5ced9;
-  font-weight: 600;
+  font-weight: 500;
   max-width: 100%;
   line-height: 1.3;
   overflow-wrap: break-word;
@@ -2234,7 +2234,7 @@
 
 /* Botón Inmuebles: más ancho, poca altura (padding vertical contenido). */
 .surface .cliente-inmuebles-btn.btn {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.9rem;
   line-height: 1.2;
   padding: 8px clamp(1.25rem, 4.5vw + 0.75rem, 2.6rem);
@@ -2640,7 +2640,7 @@
 
 .surface .clientes-flow-head h5 {
   color: #f4f7ff;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .surface .clientes-search {

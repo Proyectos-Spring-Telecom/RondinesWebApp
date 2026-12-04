@@ -1,0 +1,168 @@
+// =====================================================================
+//  SENTINEL · Etiquetas (chips, estatus, tags) para todo el sistema
+//  Estilo "joya": relleno degradado del color, texto blanco, brillo de
+//  vidrio, resplandor, destello que cruza cada pocos segundos, icono por
+//  tipo y punto de estado que late. Cubre .st-chip, .estatus-*,
+//  .inm-chip y .bitacora-accion (pantallas heredadas incluidas).
+// =====================================================================
+
+@mixin st-tag($c, $ic: null) {
+  --tag: #{$c};
+  @if $ic {
+    --tag-ic: "#{$ic}";
+  }
+}
+
+$tags: '.st-chip, .estatus, .inm-chip, .bitacora-accion';
+
+html body {
+  .st-chip,
+  .estatus,
+  .inm-chip,
+  .bitacora-accion {
+    --tag: var(--st-brand);
+    --tag-ic: none;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 13px 0 9px !important;
+    border-radius: 10px !important;
+    font: 500 12px/1 var(--st-font) !important;
+    letter-spacing: .02em !important;
+    white-space: nowrap;
+    color: #fff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+    background:
+      linear-gradient(135deg,
+        color-mix(in srgb, var(--tag) 85%, #000) 0%,
+        var(--tag) 45%,
+        color-mix(in srgb, var(--tag) 62%, #000) 100%) !important;
+    border: 1px solid color-mix(in srgb, var(--tag) 70%, #000) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .15),
+      inset 0 -2px 0 rgba(0, 0, 0, .18),
+      0 6px 14px -6px color-mix(in srgb, var(--tag) 85%, transparent),
+      0 0 0 3px color-mix(in srgb, var(--tag) 14%, transparent) !important;
+    vertical-align: middle;
+    transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s;
+
+    // brillo de vidrio en la mitad superior
+    &::after {
+      content: none;
+      position: absolute;
+      inset: 0 0 50% 0;
+      z-index: -1;
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .04));
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .4),
+        inset 0 -2px 0 rgba(0, 0, 0, .18),
+        0 12px 22px -8px color-mix(in srgb, var(--tag) 100%, transparent),
+        0 0 0 4px color-mix(in srgb, var(--tag) 22%, transparent) !important;
+    }
+
+    mat-icon, .mat-icon, i-tabler, i.fa {
+      width: 14px !important;
+      height: 14px !important;
+      font-size: 14px !important;
+      line-height: 14px !important;
+      color: #fff !important;
+    }
+  }
+
+  // Destello que cruza la etiqueta
+  .st-chip > :first-child,
+  .estatus,
+  .inm-chip,
+  .bitacora-accion {
+    background-size: 100% 100%;
+  }
+
+  .st-chip,
+  .inm-chip,
+  .bitacora-accion,
+  .estatus {
+    -webkit-mask-image: none;
+    background-image:
+      linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .14) 50%, transparent 65%),
+      linear-gradient(135deg,
+        color-mix(in srgb, var(--tag) 85%, #000) 0%,
+        var(--tag) 45%,
+        color-mix(in srgb, var(--tag) 62%, #000) 100%) !important;
+    background-size: 250% 100%, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    animation: st-tag-destello 4.5s ease-in-out infinite;
+  }
+
+  // Icono por tipo (Material Icons) antes del texto
+  .bitacora-accion::before,
+  .inm-chip::before {
+    content: var(--tag-ic);
+    font-family: 'Material Icons';
+    font-size: 15px;
+    line-height: 1;
+    font-weight: normal;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+  }
+
+  // Punto de estado (blanco, con halo)
+  .st-chip .st-dot,
+  .estatus::before {
+    content: "" !important;
+    width: 8px !important;
+    height: 8px !important;
+    flex-shrink: 0;
+    border-radius: 50% !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .25) !important;
+  }
+
+  .st-chip--ok .st-dot,
+  .estatus-activo::before,
+  .estatus-disponible::before { animation: st-tag-late 1.8s ease-in-out infinite; }
+
+  // ------------------------------------------------------------ Variantes
+  .st-chip--ok, .estatus-activo, .estatus-disponible, .inm-chip--ok, .inm-chip--success { @include st-tag(#10b981); }
+  .st-chip--warn, .estatus-pendiente, .inm-chip--warn { @include st-tag(#f59e0b); }
+  .st-chip--danger, .estatus-inactivo, .inm-chip--danger { @include st-tag(#ef4444); }
+  .st-chip--info, .inm-chip--info { @include st-tag(#0ea5e9); }
+  .st-chip--brand, .inm-chip--brand { @include st-tag(#b3264f); }
+  .st-chip--muted, .inm-chip--muted, .inm-chip:not([class*="inm-chip--"]) { @include st-tag(#64748b, 'label'); }
+
+  // Bitácora: color e icono por tipo de acción
+  .bitacora-accion--post { @include st-tag(#10b981, 'add_circle'); }
+  .bitacora-accion--get { @include st-tag(#0ea5e9, 'visibility'); }
+  .bitacora-accion--put, .bitacora-accion--patch { @include st-tag(#f59e0b, 'edit'); }
+  .bitacora-accion--delete { @include st-tag(#ef4444, 'delete'); }
+  .bitacora-accion--evaluate { @include st-tag(#a855f7, 'fact_check'); }
+  .bitacora-accion--default { @include st-tag(#64748b, 'bolt'); }
+}
+
+@keyframes st-tag-destello {
+  0%, 55% { background-position: 160% 0, 0 0; }
+  100% { background-position: -60% 0, 0 0; }
+}
+
+@keyframes st-tag-late {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255, 255, 255, .3), 0 0 6px #fff; transform: scale(1); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0), 0 0 12px #fff; transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .st-chip,
+  html body .estatus,
+  html body .inm-chip,
+  html body .bitacora-accion,
+  html body .st-chip .st-dot,
+  html body .estatus::before { animation: none !important; }
+}

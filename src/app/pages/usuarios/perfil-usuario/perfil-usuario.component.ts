@@ -133,7 +133,7 @@ export class PerfilUsuarioComponent {
 
 
   // ------------------------------------------------------------------
-  //  Datos derivados para el diseño Sentinel del perfil
+  //  Datos derivados para el diseño Rondines del perfil
   // ------------------------------------------------------------------
 
   /** Iniciales del usuario. */

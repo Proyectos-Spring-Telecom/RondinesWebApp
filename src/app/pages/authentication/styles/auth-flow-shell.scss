@@ -13,6 +13,7 @@ $haloB: #4f7cff; // azul brillante
 
 .ul-root {
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   overflow: hidden;
   font-family: 'Poppins', sans-serif;
@@ -210,6 +211,8 @@ $haloB: #4f7cff; // azul brillante
   max-width: 1280px;
   margin: 0 auto;
   min-height: 100vh;
+  min-height: 100dvh;
+  align-content: center;
   width: 100%;
 }
 
@@ -553,10 +556,11 @@ $haloB: #4f7cff; // azul brillante
 @media (max-width: 1100px) {
   .ul-main {
     grid-template-columns: 1fr;
-    min-height: unset;
-    padding-bottom: 28px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-block: 28px;
     justify-items: center;
-    align-content: start;
+    align-content: center;
   }
 
   /* Mismo orden que desktop / DOM: escena arriba, formulario abajo */
@@ -574,7 +578,7 @@ $haloB: #4f7cff; // azul brillante
 
   .ul-scene__stack {
     width: 100%;
-    text-align: left;
+    text-align: center;
   }
 
   .ul-scene__logoWrap {
@@ -582,7 +586,7 @@ $haloB: #4f7cff; // azul brillante
   }
 
   .ul-scene__headline {
-    text-align: left;
+    text-align: center;
   }
 
   .ul-floating {
@@ -621,11 +625,21 @@ $haloB: #4f7cff; // azul brillante
 }
 
 @media (max-width: 720px) {
+  /* Las tres tarjetas siempre en el mismo renglón */
   .ul-floating {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     width: 100%;
     max-width: 100%;
   }
+
+  .ul-tile {
+    padding: 10px 8px;
+    border-radius: 14px;
+  }
+
+  .ul-tile__k { font-size: 11px; }
+  .ul-tile__v { font-size: 11.5px; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 520px) {

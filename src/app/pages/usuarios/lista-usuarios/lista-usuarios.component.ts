@@ -1,3 +1,4 @@
+import { marcarSinRegistro } from 'src/app/shared/sentinel/st-sin-registro';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxDataGridComponent } from 'devextreme-angular';
@@ -15,6 +16,16 @@ import Swal from 'sweetalert2';
   animations: [routeAnimation],
 })
 export class ListaUsuariosComponent implements OnInit {
+  /** Imagen por defecto cuando el usuario no tiene foto. */
+  readonly marcarSinRegistro = marcarSinRegistro;
+
+  readonly fotoDefault = 'https://nextspring.s3.us-east-1.amazonaws.com/Imagenes/user.png';
+
+  fotoUsuario(v: unknown): string {
+    const url = typeof v === 'string' ? v.trim() : '';
+    return url && url !== 'null' && url !== 'undefined' ? url : this.fotoDefault;
+  }
+
   isLoading: boolean = false;
   listaUsuarios: any;
   public grid: boolean = false;
@@ -289,17 +300,27 @@ export class ListaUsuariosComponent implements OnInit {
     Swal.fire({
       color: '#ffffff',
       background: '#141a21',
-      title: '¡Desactivar!',
-      html: `¿Está seguro que requiere desactivar el usuario:<br> <strong>${rowData.NombreCompleto}</strong>?`,
+      title: 'Dar De Baja Al Usuario',
+      html: `Se bloqueará el acceso de <strong>${rowData.NombreCompleto ?? ''}</strong>. Su historial se conserva.<br>Indica el motivo de la baja:`,
       icon: 'warning',
+      input: 'select',
+      inputOptions: {
+        'Renuncia': 'Renuncia',
+        'Despido': 'Despido',
+        'Fin De Contrato': 'Fin De Contrato',
+        'Baja Temporal': 'Baja Temporal',
+        'Otro': 'Otro',
+      },
+      inputPlaceholder: 'Selecciona Un Motivo',
+      inputValidator: (v: string) => (!v ? 'Selecciona el motivo de la baja.' : undefined),
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Confirmar',
+      confirmButtonColor: '#dc2626',
+      cancelButtonColor: '#475569',
+      confirmButtonText: 'Dar De Baja',
       cancelButtonText: 'Cancelar',
     }).then((result) => {
       if (result.value) {
-        this.usuService.updateEstatus(rowData.id, 0).subscribe(
+        this.usuService.updateEstatus(rowData.id, 0, result.value).subscribe(
           (response) => {
             Swal.fire({
               color: '#ffffff',

@@ -123,6 +123,43 @@
               </div>
               @if (invalido('hora')) { <small class="rf-err">Indica la fecha y hora del registro.</small> }
             </div>
+
+            <div class="rf-field">
+              <div class="rf-box">
+                <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                <div class="rf-box__main">
+                  <label for="accGafete">Gafete Entregado <span class="rf-opt">Opcional</span></label>
+                  <dx-text-box formControlName="gafete" id="accGafete" placeholder="Ej. Gafete 12" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                </div>
+                <mat-icon class="rf-box__ok">check_circle</mat-icon>
+              </div>
+            </div>
+
+            <div class="rf-field">
+              <div class="rf-box acc-frec">
+                <span class="rf-box__ic"><mat-icon>verified_user</mat-icon></span>
+                <div class="rf-box__main">
+                  <label>Visitante Frecuente</label>
+                  <small class="acc-frec__txt">Queda registrado y autorizado; en su próxima visita solo se confirma.</small>
+                </div>
+                <button type="button" class="up-switch" [class.is-on]="val('frecuente')" (click)="elegir('frecuente', !val('frecuente'))" [attr.aria-pressed]="!!val('frecuente')">
+                  <span class="up-switch__track"><span class="up-switch__dot"></span></span>
+                </button>
+              </div>
+            </div>
+
+            @if (val('frecuente')) {
+              <div class="rf-field">
+                <div class="rf-box">
+                  <span class="rf-box__ic"><mat-icon>event_available</mat-icon></span>
+                  <div class="rf-box__main">
+                    <label for="accVigencia">Autorizado Hasta <span class="rf-opt">Opcional</span></label>
+                    <dx-date-box formControlName="vigenciaHasta" id="accVigencia" type="date" placeholder="dd/mm/aaaa" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                  </div>
+                  <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                </div>
+              </div>
+            }
           </div>
         </div>
       </section>

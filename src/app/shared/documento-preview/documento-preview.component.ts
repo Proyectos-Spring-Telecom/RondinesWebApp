@@ -20,11 +20,15 @@ export class DocumentoPreviewComponent {
 
   constructor(private sanitizer: DomSanitizer) {}
 
-  abrir(url: string, titulo: string, subtitulo = ''): void {
+  /** Se fuerza cuando la URL no dice el tipo (archivo local blob:). */
+  imagenForzada = false;
+
+  abrir(url: string, titulo: string, subtitulo = '', esImagen?: boolean): void {
     if (!url?.trim()) return;
     this.url = url.trim();
     this.titulo = titulo;
     this.subtitulo = subtitulo;
+    this.imagenForzada = !!esImagen;
     this.safeUrl = this.esImagen(this.url)
       ? null
       : this.sanitizer.bypassSecurityTrustResourceUrl(this.url);
@@ -39,6 +43,8 @@ export class DocumentoPreviewComponent {
   }
 
   esImagen(url: string): boolean {
+    if (this.imagenForzada && url === this.url) return true;
+    if (/^data:image\//i.test(url ?? '')) return true;
     return /\.(png|jpe?g|gif|webp|jfif)(\?|$|#)/i.test(url ?? '');
   }
 

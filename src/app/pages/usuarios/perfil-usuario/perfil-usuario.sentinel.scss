@@ -1,5 +1,5 @@
 // =====================================================================
-//  Mi perfil · diseño Sentinel
+//  Mi perfil · diseño Rondines
 //  Columna lateral fija con la identidad + contenido por pestañas
 //  (Información / Seguridad / Sesión). Limpio, con jerarquía clara.
 // =====================================================================
@@ -71,7 +71,7 @@
 
   &__name {
     margin: 14px 0 2px;
-    font: 800 22px/1.2 var(--st-font);
+    font: 500 22px/1.2 var(--st-font);
     color: var(--st-text);
     letter-spacing: -.01em;
 
@@ -138,7 +138,7 @@
   height: 30px;
   padding: 0 12px;
   border-radius: 10px;
-  font: 700 12px var(--st-font);
+  font: 500 12px var(--st-font);
   white-space: nowrap;
 
   &--role {
@@ -181,7 +181,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font: 800 14px var(--st-font);
+    font: 500 14px var(--st-font);
     color: var(--st-text);
 
     .pf-mi { color: var(--c); }
@@ -200,8 +200,8 @@
     align-items: baseline;
     margin-bottom: 10px;
 
-    span { font: 700 12px var(--st-font); color: var(--st-text-2); }
-    strong { font: 800 15px var(--st-font); color: var(--c); }
+    span { font: 500 12px var(--st-font); color: var(--st-text-2); }
+    strong { font: 500 15px var(--st-font); color: var(--c); }
   }
 
   &__hint {
@@ -210,7 +210,7 @@
     line-height: 1.45;
     color: var(--st-muted);
 
-    b { color: var(--st-text-2); font-weight: 700; }
+    b { color: var(--st-text-2); font-weight: 500; }
   }
 
   &__bar {
@@ -250,7 +250,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font: 600 13px var(--st-font);
+    font: 500 13px var(--st-font);
     color: var(--st-muted);
 
     .pf-mi { color: var(--st-brand); }
@@ -258,7 +258,7 @@
 
   dd {
     margin: 0;
-    font: 700 13px var(--st-font);
+    font: 500 13px var(--st-font);
     color: var(--st-text);
     text-align: right;
     min-width: 0;
@@ -277,7 +277,7 @@
   padding: 0 18px;
   border-radius: 12px;
   border: 0;
-  font: 800 14px var(--st-font);
+  font: 500 14px var(--st-font);
   cursor: pointer;
   white-space: nowrap;
   transition: transform .15s var(--st-ease, ease), filter .2s, background .2s, color .2s;
@@ -351,7 +351,7 @@
     border-radius: 13px;
     background: transparent;
     color: var(--st-text-2);
-    font: 700 14px var(--st-font);
+    font: 500 14px var(--st-font);
     cursor: pointer;
     transition: color .25s;
 
@@ -382,7 +382,7 @@
   &__head {
     margin-bottom: 16px;
 
-    h3 { margin: 0; font: 800 17px/1.2 var(--st-font); color: var(--st-text); }
+    h3 { margin: 0; font: 500 17px/1.2 var(--st-font); color: var(--st-text); }
     p { margin: 4px 0 0; font-size: 13px; color: var(--st-muted); }
   }
 }
@@ -414,14 +414,14 @@
   }
 
   &__k {
-    font: 700 11px/1.2 var(--st-font);
+    font: 500 11px/1.2 var(--st-font);
     letter-spacing: .06em;
 
     color: var(--st-muted);
   }
 
   &__v {
-    font: 700 15px/1.3 var(--st-font);
+    font: 500 15px/1.3 var(--st-font);
     color: var(--st-text);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -477,7 +477,7 @@
   &__body {
     min-width: 0;
 
-    strong { display: block; font: 800 16px/1.25 var(--st-font); color: var(--st-text); }
+    strong { display: block; font: 500 16px/1.25 var(--st-font); color: var(--st-text); }
   }
 
   &__meta {
@@ -521,7 +521,7 @@
   &__txt {
     flex: 1;
     min-width: 0;
-    strong { display: block; font: 800 16px var(--st-font); color: var(--st-text); }
+    strong { display: block; font: 500 16px var(--st-font); color: var(--st-text); }
     small { font-size: 13px; color: var(--st-muted); }
   }
 }
@@ -556,9 +556,9 @@
     .pf-mi { width: 16px !important; height: 16px !important; font-size: 16px !important; }
   }
 
-  &__t { flex: 1; font: 600 14px var(--st-font); color: var(--st-text); }
+  &__t { flex: 1; font: 500 14px var(--st-font); color: var(--st-text); }
 
-  &__s { font: 700 12px var(--st-font); color: var(--st-warn); }
+  &__s { font: 500 12px var(--st-font); color: var(--st-warn); }
 
   li.is-ok {
     .pf-checks__ic { color: var(--st-ok); background: color-mix(in srgb, var(--st-ok) 15%, transparent); }
@@ -591,7 +591,7 @@
 
   &__txt {
     min-width: 0;
-    strong { display: block; font: 800 15px var(--st-font); color: var(--st-text); }
+    strong { display: block; font: 500 15px var(--st-font); color: var(--st-text); }
     small { font-size: 13px; color: var(--st-muted); }
   }
 }
@@ -620,7 +620,7 @@
     gap: 16px;
     align-items: flex-start;
 
-    strong { display: block; font: 800 14px var(--st-font); color: var(--st-text); }
+    strong { display: block; font: 500 14px var(--st-font); color: var(--st-text); }
     small { font-size: 13px; color: var(--st-muted); }
   }
 

@@ -1,4 +1,4 @@
-<div [@routeAnimation] class="card card--panel perm-wrapper">
+<div [@routeAnimation] class="card card--panel perm-wrapper rl">
     <header class="perm-head" role="region" aria-label="Sección: Módulos">
         <div class="perm-head__icon" aria-hidden="true">
             <mat-icon>view_module</mat-icon>
@@ -10,7 +10,7 @@
         </div>
 
         <nav class="perm-head__crumbs" aria-label="Ruta">
-            <span class="crumb">Administración</span>
+            <span class="crumb">Gestión</span>
             <span class="sep">/</span>
             <span class="crumb active">Módulos</span>
         </nav>
@@ -20,11 +20,11 @@
         <div class="d-flex flex-wrap gap-10 justify-content-end w-100">
       <div *appHasPermission="'9'">
         <button (click)="agregarModulo()" mat-flat-button class="bg-secondary">
-          <i class="fa fa-plus"></i> Agregar</button>
+          <mat-icon>add</mat-icon> Agregar</button>
       </div>
-      <button (click)="limpiarCampos()" mat-flat-button class="bg-success"><i class="fa fa-eraser"></i> Limpiar</button>
+      <button (click)="limpiarCampos()" mat-flat-button class="bg-success"><mat-icon>cleaning_services</mat-icon> Limpiar</button>
       <button (click)="toggleExpandGroups()" mat-flat-button class="bg-warn">
-        <i [class]="autoExpandAllGroups ? 'fa fa-expand' : 'fa fa-compress'" aria-hidden="true"></i>
+        <mat-icon>{{ autoExpandAllGroups ? 'unfold_less' : 'unfold_more' }}</mat-icon>
         {{ autoExpandAllGroups ? ' Contraer Grupos' : ' Expandir Grupos' }}
       </button>
     </div>
@@ -59,7 +59,7 @@
                         }
                     </div>
                 </dxi-column>
-                <div *dxTemplate="let row of 'Acciones'" class="d-flex gap-3 justify-content-center">
+                <div *dxTemplate="let row of 'Acciones'" class="st-acts">
                     <div *appHasPermission="'10'">
                         <button valueExpr="id" id="actualizarButton" type="button" class="btnAcciones st-act st-act--edit" title="Editar" aria-label="Editar"
                             (click)="actualizarModulo(row.data.id)">

@@ -13,8 +13,7 @@ import { routes } from './app.routes';
 import {
   provideRouter,
   withComponentInputBinding,
-  withInMemoryScrolling,
-} from '@angular/router';
+  withInMemoryScrolling, withPreloading, PreloadAllModules } from '@angular/router';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
@@ -60,7 +59,9 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
       }),
-      withComponentInputBinding()
+      withComponentInputBinding(),
+      // Precarga las pantallas en segundo plano: el primer clic del menú abre al instante
+      withPreloading(PreloadAllModules)
     ),
     provideHttpClient(withInterceptorsFromDi()),
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },

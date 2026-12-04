@@ -124,137 +124,177 @@
   </section>
 </div>
 } @else {
-  <!-- Formulario en vista propia (mismo diseño que el resto de formularios) -->
-  <div class="card card--panel perm-wrapper stc-formview" [style.--hub]="config.color">
-    <header class="perm-head perm-head--left" role="region" [attr.aria-label]="'Sección: ' + config.titulo">
-      <div class="perm-head__icon" aria-hidden="true">
-        <i-tabler [name]="config.icono" class="icon-24 d-flex"></i-tabler>
+  <!-- Formulario en vista propia: mismo diseño rf que el resto de formularios -->
+  <div class="rf stc-rf" [style.--hub]="config.color">
+    <header class="st-page-head">
+      <div>
+        <span class="st-page-head__eyebrow">{{ config.hub }} · {{ config.titulo }}</span>
+        <h1 class="st-page-head__title">{{ editandoId != null ? 'Editar' : 'Agregar' }} {{ config.singular }}</h1>
+        <p class="st-page-head__sub">{{ config.descripcion }}</p>
       </div>
-      <div class="perm-head__text">
-        <span class="eyebrow">Sección</span>
-        <h2>{{ editandoId != null ? 'Editar' : 'Agregar' }} {{ config.singular }}</h2>
-      </div>
-      <nav class="perm-head__crumbs" aria-label="Ruta">
-        <span class="crumb">{{ config.hub }}</span>
-        <span class="sep">/</span>
-        <span class="crumb active">{{ config.titulo }}</span>
-      </nav>
     </header>
 
-    <div class="surface">
-      <section class="perm-form-nc container-fluid py-4">
-        @if (cargandoDetalle) {
-          <div class="stc-error stc-error--info">
-            <i-tabler name="loader-2" class="icon-20 d-flex stc-spin"></i-tabler>
-            <span>Cargando información…</span>
-          </div>
-        }
+    <form [formGroup]="form" class="rf-layout" (ngSubmit)="guardar()" novalidate>
+      <div class="rf-steps">
+        <section class="rf-step rf-step--last rf-step--solo" [class.is-done]="pasosListos === pasos.length">
+          <div class="rf-step__card">
+            <header class="rf-step__head">
+              <span class="rf-step__ic"><i-tabler [name]="config.icono" class="icon-22 d-flex"></i-tabler></span>
+              <div class="rf-step__titles">
+                <h2>Datos Del {{ config.singular }}</h2>
+                <p>Los campos con <b>*</b> son obligatorios.</p>
+              </div>
+            </header>
 
-        <form [formGroup]="form" class="perm-form-body" (ngSubmit)="guardar()" novalidate>
-          <div class="row g-4">
-            @for (c of config.campos; track c.campo) {
-              @if (c.tipo === 'coords') {
-                <div class="col-12 col-md-6">
-                  <label class="form-label perm-label">Latitud @if (c.requerido) {<b class="stc-req">*</b>}</label>
-                  <div class="input-group input-group-lg perm-ig">
-                    <span class="input-group-text fw-bold"><i-tabler name="world-latitude" class="icon-18 d-flex"></i-tabler></span>
-                    <div class="st-dx-field flex-grow-1">
-                      <dx-number-box formControlName="latitud" label="Ej. 18.921800" labelMode="floating" format="#0.######" [min]="-90" [max]="90" stylingMode="outlined"></dx-number-box>
+            @if (cargandoDetalle) {
+              <div class="rf-tip"><mat-icon>hourglass_top</mat-icon><span>Cargando información…</span></div>
+            }
+
+            <div class="row g-3">
+              @for (c of config.campos; track c.campo) {
+                @if (c.tipo === 'coords') {
+                  <div class="col-12 col-md-6">
+                    <div class="rf-field" [class.is-invalid]="invalido('latitud')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><i-tabler name="world-latitude" class="icon-20 d-flex"></i-tabler></span>
+                    <div class="rf-box__main">
+                      <label for="f-latitud">Latitud @if (c.requerido) {<b>*</b>}</label>
+                      <dx-number-box id="f-latitud" formControlName="latitud" placeholder="Ej. 18.921800" format="#0.######" [min]="-90" [max]="90" stylingMode="outlined"></dx-number-box>
                     </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
                   </div>
-                  @if (invalido('latitud')) { <small class="stc-err">{{ mensajeError(c, 'latitud') }}</small> }
+                  @if (invalido('latitud')) { <small class="rf-err">{{ mensajeError(c, 'latitud') }}</small> }
                 </div>
-                <div class="col-12 col-md-6">
-                  <label class="form-label perm-label">Longitud @if (c.requerido) {<b class="stc-req">*</b>}</label>
-                  <div class="input-group input-group-lg perm-ig">
-                    <span class="input-group-text fw-bold"><i-tabler name="world-longitude" class="icon-18 d-flex"></i-tabler></span>
-                    <div class="st-dx-field flex-grow-1">
-                      <dx-number-box formControlName="longitud" label="Ej. -99.234100" labelMode="floating" format="#0.######" [min]="-180" [max]="180" stylingMode="outlined"></dx-number-box>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="rf-field" [class.is-invalid]="invalido('longitud')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><i-tabler name="world-longitude" class="icon-20 d-flex"></i-tabler></span>
+                    <div class="rf-box__main">
+                      <label for="f-longitud">Longitud @if (c.requerido) {<b>*</b>}</label>
+                      <dx-number-box id="f-longitud" formControlName="longitud" placeholder="Ej. -99.234100" format="#0.######" [min]="-180" [max]="180" stylingMode="outlined"></dx-number-box>
                     </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
                   </div>
-                  @if (invalido('longitud')) { <small class="stc-err">{{ mensajeError(c, 'longitud') }}</small> }
+                  @if (invalido('longitud')) { <small class="rf-err">{{ mensajeError(c, 'longitud') }}</small> }
                 </div>
-                <div class="col-12 stc-coords-actions">
-                  <button type="button" class="st-btn st-btn--sm" (click)="usarMiUbicacion()" [disabled]="ubicando">
-                    <i-tabler name="current-location" class="icon-16"></i-tabler>
-                    {{ ubicando ? 'Obteniendo…' : 'Usar Mi Ubicación' }}
-                  </button>
-                  @if (urlMapa) {
-                    <a class="st-btn st-btn--sm st-btn--ghost" [href]="urlMapa" target="_blank" rel="noopener">
-                      <i-tabler name="map-2" class="icon-16"></i-tabler> Ver en mapa
-                    </a>
-                  }
-                  @if (c.ayuda) { <small class="stc-help">{{ c.ayuda }}</small> }
-                </div>
-              } @else {
-                <div [class]="colClase(c)">
-                  <label class="form-label perm-label" [for]="'f-' + c.campo">{{ c.etiqueta }} @if (c.requerido) {<b class="stc-req">*</b>}</label>
-                  <div class="input-group input-group-lg perm-ig">
-                    <span class="input-group-text fw-bold"><i-tabler [name]="c.icono || 'forms'" class="icon-18 d-flex"></i-tabler></span>
-                    <div class="st-dx-field flex-grow-1">
+                  </div>
+                  <div class="col-12 stc-coords-actions">
+                    <button type="button" class="st-btn st-btn--sm" (click)="usarMiUbicacion()" [disabled]="ubicando">
+                      <i-tabler name="current-location" class="icon-16"></i-tabler>
+                      {{ ubicando ? 'Obteniendo…' : 'Usar Mi Ubicación' }}
+                    </button>
+                    @if (urlMapa) {
+                      <a class="st-btn st-btn--sm st-btn--ghost" [href]="urlMapa" target="_blank" rel="noopener">
+                        <i-tabler name="map-2" class="icon-16"></i-tabler> Ver En Mapa
+                      </a>
+                    }
+                    @if (c.ayuda) { <small class="stc-help">{{ c.ayuda }}</small> }
+                  </div>
+                } @else {
+                  <div [class]="colClase(c)">
+                    <div class="rf-field" [class.is-invalid]="invalido(c.campo)">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><i-tabler [name]="c.icono || 'forms'" class="icon-20 d-flex"></i-tabler></span>
+                    <div class="rf-box__main">
+                      <label [for]="'f-' + c.campo">{{ c.etiqueta }} @if (c.requerido) {<b>*</b>}</label>
                       @switch (c.tipo) {
                         @case ('select') {
-                          <dx-select-box
-                            [id]="'f-' + c.campo"
-                            [formControlName]="c.campo"
-                            [dataSource]="opciones[c.campo] ?? []"
-                            valueExpr="valor"
-                            displayExpr="texto"
-                            [searchEnabled]="(opciones[c.campo]?.length ?? 0) > 6"
-                            [showClearButton]="!c.requerido"
-                            [label]="c.placeholder || 'Selecciona…'"
-                            labelMode="floating"
-                            noDataText="Sin opciones"
-                            stylingMode="outlined"
-                          ></dx-select-box>
+                          <dx-select-box [id]="'f-' + c.campo" [formControlName]="c.campo" (onValueChanged)="$event.event && cambioSelect(c, $event.value)" [dataSource]="opciones[c.campo] ?? []" valueExpr="valor" displayExpr="texto" [searchEnabled]="(opciones[c.campo]?.length ?? 0) > 6" [showClearButton]="!c.requerido" [placeholder]="c.placeholder || 'Selecciona…'" noDataText="Sin Opciones" stylingMode="outlined"></dx-select-box>
                         }
                         @case ('textarea') {
-                          <dx-text-area [id]="'f-' + c.campo" [formControlName]="c.campo" [label]="c.placeholder || c.etiqueta" labelMode="floating" [minHeight]="96" [autoResizeEnabled]="true" stylingMode="outlined"></dx-text-area>
+                          <dx-text-area [id]="'f-' + c.campo" [formControlName]="c.campo" [placeholder]="c.placeholder || ''" [minHeight]="80" [autoResizeEnabled]="true" valueChangeEvent="input" stylingMode="outlined"></dx-text-area>
                         }
                         @case ('number') {
-                          <dx-number-box [id]="'f-' + c.campo" [formControlName]="c.campo" [label]="c.placeholder || c.etiqueta" labelMode="floating" [min]="c.min" [max]="c.max" [showSpinButtons]="true" stylingMode="outlined"></dx-number-box>
+                          <dx-number-box [id]="'f-' + c.campo" [formControlName]="c.campo" [placeholder]="c.placeholder || ''" [min]="c.min" [max]="c.max" [showSpinButtons]="true" valueChangeEvent="input" stylingMode="outlined"></dx-number-box>
                         }
                         @case ('time') {
-                          <dx-date-box [id]="'f-' + c.campo" [formControlName]="c.campo" type="time" displayFormat="HH:mm" [interval]="15" [label]="c.placeholder || 'HH:mm'" labelMode="floating" pickerType="list" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
+                          <dx-date-box [id]="'f-' + c.campo" [formControlName]="c.campo" type="time" displayFormat="HH:mm" [interval]="15" [placeholder]="c.placeholder || 'HH:mm'" pickerType="list" [useMaskBehavior]="true" stylingMode="outlined"></dx-date-box>
                         }
                         @default {
-                          <dx-text-box
-                            [id]="'f-' + c.campo"
-                            [formControlName]="c.campo"
-                            [mode]="c.tipo === 'email' ? 'email' : c.tipo === 'tel' ? 'tel' : 'text'"
-                            [label]="c.placeholder || c.etiqueta"
-                            labelMode="floating"
-                            valueChangeEvent="input"
-                            [inputAttr]="c.mayusculas ? { style: 'text-transform: uppercase' } : {}"
-                            (onValueChanged)="aMayusculas(c)"
-                            stylingMode="outlined"
-                          ></dx-text-box>
+                          <dx-text-box [id]="'f-' + c.campo" [formControlName]="c.campo" [mode]="c.tipo === 'email' ? 'email' : c.tipo === 'tel' ? 'tel' : 'text'" [placeholder]="c.placeholder || ''" valueChangeEvent="input" (onValueChanged)="aMayusculas(c)" stylingMode="outlined"></dx-text-box>
                         }
                       }
                     </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
                   </div>
                   @if (invalido(c.campo)) {
-                    <small class="stc-err">{{ mensajeError(c) }}</small>
+                    <small class="rf-err">{{ mensajeError(c) }}</small>
                   } @else if (c.ayuda) {
                     <small class="stc-help">{{ c.ayuda }}</small>
                   }
                 </div>
+                  </div>
+                }
               }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Resumen -->
+      <aside class="rf-summary">
+        <div class="rf-summary__card">
+          <header class="rf-summary__head">
+            <div class="rf-summary__brand">
+              <span class="rf-summary__logo"><i-tabler [name]="config.icono" class="icon-24 d-flex"></i-tabler></span>
+              <div class="rf-summary__name">
+                <span class="rf-summary__eyebrow">Vista Previa</span>
+                <h3 [class.is-empty]="!tituloResumen">{{ tituloResumen || config.singular + ' Sin Nombre' }}</h3>
+              </div>
+            </div>
+            <div class="rf-summary__status">
+              <span class="rf-chip" [class.rf-chip--ok]="pasosListos === pasos.length">
+                <mat-icon>{{ pasosListos === pasos.length ? 'verified' : 'edit_note' }}</mat-icon>
+                {{ pasosListos === pasos.length ? 'Listo' : 'En Captura' }}
+              </span>
+              <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+                <span>{{ avance }}<small>%</small></span>
+              </div>
+            </div>
+          </header>
+
+          <div class="rf-tiles">
+            @for (c of camposResumen; track c.campo) {
+              <div class="rf-tile" [class.is-set]="textoCampo(c)">
+                <span class="rf-tile__ic"><i-tabler [name]="c.icono || 'forms'" class="icon-18 d-flex"></i-tabler></span>
+                <small>{{ c.etiqueta }}</small>
+                <strong>{{ textoCampo(c) || 'Sin Capturar' }}</strong>
+              </div>
             }
           </div>
 
-          <div class="d-flex flex-wrap gap-3 justify-content-start mt-4">
-            <button type="submit" class="button-success" [disabled]="guardando || cargandoDetalle">
-              <i-tabler [name]="guardando ? 'loader-2' : 'check'" class="icon-18" [class.stc-spin]="guardando"></i-tabler>
+          <div class="rf-progress">
+            <div class="rf-progress__top">
+              <span>Obligatorios</span>
+              <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+            </div>
+            <div class="rf-segs">
+              @for (p of pasos; track p.texto) { <span [class.is-ok]="p.ok" [title]="p.texto"></span> }
+            </div>
+            @if (pasosListos < pasos.length) {
+              <div class="rf-pend">
+                @for (p of pasos; track p.texto) {
+                  @if (!p.ok) { <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span> }
+                }
+              </div>
+            } @else {
+              <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+            }
+          </div>
+
+          <div class="rf-actions">
+            <button type="submit" class="rf-btn rf-btn--save" [disabled]="guardando || cargandoDetalle">
+              <mat-icon>{{ guardando ? 'hourglass_top' : 'check' }}</mat-icon>
               {{ guardando ? 'Guardando…' : 'Guardar' }}
             </button>
-            <button type="button" class="button-danger" (click)="cancelar()">
-              <i-tabler name="x" class="icon-18"></i-tabler>
+            <button type="button" class="rf-btn rf-btn--cancel" (click)="cancelar()">
+              <mat-icon>close</mat-icon>
               Cancelar
             </button>
           </div>
-        </form>
-      </section>
-    </div>
+        </div>
+      </aside>
+    </form>
   </div>
 }

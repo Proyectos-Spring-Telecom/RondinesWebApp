@@ -1,52 +1,125 @@
-<div [@routeAnimation] class="card card--panel perm-wrapper">
-    <header class="perm-head perm-head--left" role="region" aria-label="Sección: Permisos">
-        <div class="perm-head__icon" aria-hidden="true">
-            <mat-icon>supervisor_account</mat-icon>
-        </div>
-        <div class="perm-head__text">
-            <span class="eyebrow">Sección</span>
-            <h2>Rol</h2>
-        </div>
-        <nav class="perm-head__crumbs" aria-label="Ruta">
-            <span class="crumb">Administración</span>
-            <span class="sep">/</span>
-            <span class="crumb active">Roles</span>
-        </nav>
-    </header>
-    <div class="surface">
-        <section class="perm-form-nc container-fluid py-4">
-            <form [formGroup]="rolForm" class="perm-form-body">
-                <div class="row g-4">
-                    <div class="col-12 col-md-6">
-                        <label for="permNombre" class="form-label perm-label">Nombre</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">title</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="nombre" id="permNombre" label="Ej.: SA" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <label for="permClave" class="form-label perm-label">Descripción</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">description</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="descripcion" id="permClave" label="Ej.: Gestor De Todo El Sistema" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="d-flex flex-wrap gap-3 justify-content-start mt-4">
-                    <button class="button-success" role="button" (click)="submit()"><i
-                            class="fa fa-check"></i>&nbsp;&nbsp;{{submitButton}}</button>
-                    <button type="button" class="button-danger" (click)="regresar()"><i
-                            class="fa fa-times">&nbsp;&nbsp;</i>Cancelar</button>
-                </div>
-            </form>
-        </section>
+<div class="rf container-fluid px-0">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Gestión · Roles</span>
+      <h1 class="st-page-head__title">{{ title }}</h1>
+      <p class="st-page-head__sub">Un rol agrupa permisos para asignarlos de una vez a varios usuarios.</p>
     </div>
+  </header>
+
+  <form [formGroup]="rolForm" (ngSubmit)="submit()" novalidate>
+    <div class="row g-3 g-lg-4 align-items-start">
+
+      <!-- ================================================= FORMULARIO -->
+      <div class="col-12 col-lg-7 col-xl-8">
+        <section class="rf-step rf-step--last rf-step--solo" [class.is-done]="pasosListos === pasos.length">
+          <div class="rf-step__card">
+            <header class="rf-step__head">
+              <span class="rf-step__ic"><mat-icon>admin_panel_settings</mat-icon></span>
+              <div class="rf-step__titles">
+                <h2>Datos Del Rol</h2>
+                <p>Así aparecerá al asignarlo a los usuarios.</p>
+              </div>
+            </header>
+
+            <div class="row g-3">
+              <div class="col-12 col-md-5">
+                <div class="rf-field" [class.is-invalid]="invalido('nombre')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>label</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="rolNombre">Nombre <b>*</b></label>
+                      <dx-text-box formControlName="nombre" id="rolNombre" placeholder="Ej. Supervisor" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('nombre')) { <small class="rf-err">Ponle nombre al rol.</small> }
+                </div>
+              </div>
+
+              <div class="col-12 col-md-7">
+                <div class="rf-field" [class.is-invalid]="invalido('descripcion')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>notes</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="rolDescripcion">Descripción <b>*</b></label>
+                      <dx-text-box formControlName="descripcion" id="rolDescripcion" placeholder="Ej. Supervisa rondines e incidencias de su zona." valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('descripcion')) { <small class="rf-err">Describe qué hace este rol.</small> }
+                </div>
+              </div>
+            </div>
+
+            <div class="rf-tip">
+              <mat-icon>lightbulb</mat-icon>
+              <span>Después de guardarlo, asígnale permisos y vincúlalo en <b>Gestión · Usuarios</b>.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================================================== RESUMEN -->
+      <div class="col-12 col-lg-5 col-xl-4">
+        <aside class="rf-summary">
+          <div class="rf-summary__card">
+            <header class="rf-summary__head">
+              <div class="rf-summary__brand">
+                <span class="rf-summary__logo"><mat-icon>admin_panel_settings</mat-icon></span>
+                <div class="rf-summary__name">
+                  <span class="rf-summary__eyebrow">Vista Previa Del Rol</span>
+                  <h3 [class.is-empty]="!val('nombre')">{{ val('nombre') || 'Rol Sin Nombre' }}</h3>
+                </div>
+              </div>
+              <div class="rf-summary__status">
+                <span class="rf-chip" [class.rf-chip--ok]="pasosListos === pasos.length">
+                  <mat-icon>{{ pasosListos === pasos.length ? 'verified' : 'edit_note' }}</mat-icon>
+                  {{ pasosListos === pasos.length ? 'Listo' : 'En Captura' }}
+                </span>
+                <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+                  <span>{{ avance }}<small>%</small></span>
+                </div>
+              </div>
+            </header>
+
+            <div class="rf-mini">
+              <div class="rf-mini__head"><span>Descripción</span></div>
+              <p class="rf-mini__desc" [class.is-empty]="!val('descripcion')">{{ val('descripcion') || 'Aún sin descripción.' }}</p>
+            </div>
+
+            <div class="rf-progress">
+              <div class="rf-progress__top">
+                <span>Captura</span>
+                <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+              </div>
+              <div class="rf-segs rf-segs--2">
+                @for (p of pasos; track p.texto) { <span [class.is-ok]="p.ok" [title]="p.texto"></span> }
+              </div>
+              @if (pasosListos < pasos.length) {
+                <div class="rf-pend">
+                  @for (p of pasos; track p.texto) {
+                    @if (!p.ok) { <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span> }
+                  }
+                </div>
+              } @else {
+                <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+              }
+            </div>
+
+            <div class="rf-actions">
+              <button type="submit" class="rf-btn rf-btn--save" [disabled]="loading">
+                <mat-icon>{{ loading ? 'hourglass_top' : 'check' }}</mat-icon>
+                {{ submitButton }}
+              </button>
+              <button type="button" class="rf-btn rf-btn--cancel" (click)="regresar()">
+                <mat-icon>close</mat-icon>
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </form>
 </div>

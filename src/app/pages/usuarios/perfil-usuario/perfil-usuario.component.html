@@ -36,7 +36,7 @@
             <mat-icon class="pf-mi">fact_check</mat-icon>
             <span>Perfil completado</span>
           </div>
-          <p class="pf-progress__desc">Cuántos de tus datos personales están registrados en Sentinel.</p>
+          <p class="pf-progress__desc">Cuántos de tus datos personales están registrados en Rondines.</p>
           <div class="pf-progress__top">
             <span>{{ datosCapturados }} de {{ datosPerfil.length }} datos</span>
             <strong>{{ perfilCompleto }}%</strong>
@@ -99,7 +99,7 @@
             <section class="pf-block">
               <header class="pf-block__head">
                 <h3>Datos Personales</h3>
-                <p>Así apareces en Sentinel. Pasa el cursor sobre un dato para copiarlo.</p>
+                <p>Así apareces en Rondines. Pasa el cursor sobre un dato para copiarlo.</p>
               </header>
               <div class="pf-fields">
                 <div class="pf-field">
@@ -133,7 +133,7 @@
             <section class="pf-block">
               <header class="pf-block__head">
                 <h3>Organización</h3>
-                <p>Cliente o arrendador al que perteneces.</p>
+                <p>Cliente al que perteneces.</p>
               </header>
               <div class="pf-org">
                 <span class="pf-org__logo"><mat-icon class="pf-mi">apartment</mat-icon></span>
@@ -214,7 +214,7 @@
                 <li>
                   <span class="pf-timeline__dot"></span>
                   <div>
-                    <strong>Alta en Sentinel</strong>
+                    <strong>Alta en Rondines</strong>
                     <small class="pf-cap">{{ formatUltimoLogin(user?.fechaCreacion) | titlecase }}{{ diasEnSentinel != null ? ' · hace ' + diasEnSentinel + ' días' : '' }}</small>
                   </div>
                 </li>

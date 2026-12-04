@@ -14,6 +14,8 @@
 @use './assets/scss/sentinel-upload-perms';
 @use './assets/scss/sentinel-swal';
 @use './assets/scss/sentinel-opform';
+@use './assets/scss/sentinel-tags';
+@use './assets/scss/sentinel-usuario';
 @use './app/layouts/full/shell/shell';
 
 html,
@@ -342,7 +344,7 @@ body {
     .input-group-text {
       border: none;
       color: #fff;
-      font-weight: 800;
+      font-weight: 500;
       letter-spacing: .3px;
       background: #681330;
       border-radius: 14px 0 0 14px;
@@ -544,7 +546,7 @@ body {
 .perm-form-nc .perm-ig select.form-select optgroup {
   color: #9fb0c2;
   background: #0b1218;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .perm-form-nc .perm-ig select.form-select::-webkit-scrollbar {
@@ -625,7 +627,7 @@ body {
 
 .uploader__title {
   margin: 6px 0 0 0;
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(1rem, 2.2vw, 1.15rem);
   letter-spacing: .2px;
 }
@@ -959,4 +961,541 @@ body {
 .ul-root .ul-card .mdc-text-field__input::-moz-placeholder {
   color: rgba(255, 255, 255, 0.28) !important;
   opacity: 1 !important;
+}
+// =====================================================================
+// REGLA DEL PROYECTO: sin negritas ni mayúsculas por CSS.
+// Peso máximo 500 en todo el sistema (incluye estilos por defecto del
+// navegador, Bootstrap, Material, DevExtreme y SweetAlert).
+// =====================================================================
+html body:not(:has(.ul-root)) {
+  b, strong, th, h1, h2, h3, h4, h5, h6, dt, legend, label, optgroup,
+  .fw-bold, .fw-bolder, .fw-semibold, .font-weight-bold,
+  .swal2-title, .swal2-styled, .swal2-confirm, .swal2-cancel,
+  .dx-datagrid-headers td, .dx-header-row td, .dx-button-text, .dx-tab-text,
+  .mat-mdc-button, .mdc-button__label, .mat-mdc-tab .mdc-tab__text-label,
+  .toast-title {
+    font-weight: 500 !important;
+  }
+
+  * { text-transform: none; }
+}
+
+// Refuerzo de la regla: ninguna librería puede poner negritas ni mayúsculas.
+html body *:not(.ul-root, .ul-root *):not(.material-icons):not(mat-icon):not(.mat-icon):not([class*="dx-icon"]):not(.fa) {
+  font-weight: 400 !important;
+  text-transform: none !important;
+}
+
+// =====================================================================
+// BOTONES DE ACCIÓN (GLOBAL): cualquier botón de acción en cualquier
+// pantalla, dentro o fuera de la bandeja. Color por tipo de acción.
+// =====================================================================
+html.dark-theme body,
+html.light-theme body {
+  .btnAcciones,
+  .st-act,
+  .stc-act,
+  #actualizarButton,
+  #deleteButton,
+  #pinButton,
+  #ubicacionButton,
+  #dashboardButton,
+  #detalleIns {
+    --c: #0ea5e9;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    display: inline-grid !important;
+    place-items: center;
+    cursor: pointer;
+    color: var(--c) !important;
+    background: color-mix(in srgb, var(--c) 16%, transparent) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent) !important;
+    filter: none !important;
+    transition: transform .15s, background .2s, color .2s, box-shadow .2s;
+
+    mat-icon, .mat-icon, i, .st-act__ic, i-tabler {
+      width: 22px !important;
+      height: 22px !important;
+      font-size: 20px !important;
+      line-height: 22px !important;
+      color: inherit !important;
+    }
+
+    &:hover:not(:disabled) {
+      color: #fff !important;
+      background: var(--c) !important;
+      box-shadow: 0 8px 18px -8px var(--c) !important;
+      transform: translateY(-2px);
+    }
+  }
+
+  // Color por tipo de acción
+  #actualizarButton, .st-act--edit, .stc-act:not(.stc-act--off):not(.stc-act--on) { --c: #0ea5e9; }
+  #deleteButton, .st-act--off, .stc-act--off { --c: #ef4444; }
+  #pinButton, .st-act--on, .stc-act--on { --c: #10b981; }
+  #ubicacionButton { --c: #14b8a6; }
+  #dashboardButton { --c: #a855f7; }
+  #detalleIns { --c: #f59e0b; }
+
+  .st-acts, .stc-actions { gap: 8px !important; }
+}
+
+// Celdas vacías de los grids
+html body .st-sin-registro {
+  font-size: 11.5px;
+  color: var(--st-muted, #8a94a3) !important;
+  opacity: .85;
+}
+
+// =====================================================================
+//  Regla global: todos los botones del sistema con radio de 12px
+// =====================================================================
+html body {
+  button,
+  .btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  .mat-mdc-button-base,
+  .mdc-button,
+  .dx-button,
+  .swal2-styled {
+    border-radius: 12px !important;
+  }
+}
+
+// Botón de la alerta de faltantes: icono y texto centrados a lo alto
+html body .swal2-popup.stf-popup .stf-confirm {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+
+  .material-icons,
+  mat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 20px !important;
+    font-size: 20px;
+  }
+}
+
+// =====================================================================
+//  Vista previa del archivo subido (cargadores de documentos)
+// =====================================================================
+html body .doc-prev {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 8px;
+  border: 1px solid var(--st-border);
+  background: color-mix(in srgb, var(--st-surface) 70%, transparent);
+  color: var(--st-text);
+  text-align: left;
+  cursor: zoom-in;
+  transition: border-color .2s, transform .15s, box-shadow .2s;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, #b3264f 55%, transparent);
+    box-shadow: 0 10px 22px -14px rgba(179, 38, 79, .9);
+  }
+
+  &__thumb {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+
+    // PDF: primera página reducida, sin interacción
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 400%;
+      height: 400%;
+      border: 0;
+      transform: scale(.25);
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+  }
+
+  &__txt {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      font-size: 13.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    small {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #e0587f;
+
+      mat-icon { width: 14px; height: 14px; font-size: 14px; line-height: 14px; }
+    }
+  }
+}
+
+// Vista previa dentro del cargador: ocupa toda la fila del grid (no
+// descuadra icono/título) y reemplaza la etiqueta verde del archivo.
+html body .uploader__body > .doc-prev,
+html body .uploader__body > .uploader__status,
+html body .uploader__body > .autocarga-contrato-hint {
+  grid-column: 1 / -1;
+}
+
+html body .uploader__body:has(> .doc-prev) {
+  .uploader__badge--file,
+  .uploader__status { display: none !important; }
+}
+
+// Cargadores alineados arriba y del mismo alto en cada fila
+html body .docs-upload-card {
+  > .uploader-hero { flex: 1 1 auto; display: flex; }
+  > .uploader-hero > .uploader { flex: 1 1 auto; }
+}
+html body .uploader__title { white-space: normal; overflow-wrap: normal; word-break: normal; }
+
+@media (max-width: 575.98px) {
+  html body .doc-prev__thumb { width: 52px; height: 52px; }
+}
+
+// Cargador: icono y texto juntos (texto pegado al icono, alineado a la izquierda)
+@container st-up (min-width: 301px) {
+  html body .uploader__body {
+    justify-items: start;
+    text-align: left !important;
+    column-gap: 14px !important;
+
+    > .uploader__title,
+    > .uploader__subtitle { justify-self: start; text-align: left !important; margin-left: 0 !important; }
+    > .uploader__cta { justify-self: stretch; }
+  }
+}
+
+// =====================================================================
+//  Grid de Clientes: lista compacta de documentos (icono, nombre y ojo
+//  para ver el documento completo).
+// =====================================================================
+html body .cl-dl {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 2px 4px 2px 6px;
+    border-radius: 8px;
+    transition: background .2s;
+
+    &:hover { background: color-mix(in srgb, var(--st-text) 6%, transparent); }
+  }
+
+  &__ic {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 18px;
+    color: #ef4444;
+  }
+
+  &__row--img &__ic { color: #0ea5e9; }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--st-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__ver {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: var(--st-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: color .2s, background .2s;
+
+    mat-icon { width: 18px; height: 18px; font-size: 18px; line-height: 18px; }
+
+    &:hover { color: #fff; background: #b3264f; }
+  }
+
+  &__vacio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--st-muted);
+
+    mat-icon { width: 16px; height: 16px; font-size: 16px; line-height: 16px; }
+  }
+}
+
+// Documentos del grid de Clientes: cada renglón es un botón de color
+html body .cl-dl {
+  gap: 5px;
+  padding: 4px 0;
+
+  > li { list-style: none; }
+
+  .cl-dl__row {
+    --c: #ef4444;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 4px 12px 4px 5px;
+    border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+    border-radius: 10px;
+    text-align: left;
+    color: var(--st-text);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, transparent), color-mix(in srgb, var(--c) 6%, transparent));
+    cursor: pointer;
+    transition: transform .15s, background .2s, border-color .2s, box-shadow .2s, color .2s;
+
+    &:hover {
+      transform: translateX(3px);
+      color: #fff;
+      border-color: var(--c);
+      background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 75%, #000));
+      box-shadow: 0 8px 18px -10px var(--c);
+
+      .cl-dl__ic { color: var(--c); background: #fff; }
+    }
+
+    &:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+  }
+
+  .cl-dl__row--img { --c: #0ea5e9; }
+
+  .cl-dl__ic {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 7px;
+    color: #fff;
+    background: var(--c);
+    transition: background .2s, color .2s;
+  }
+
+  .cl-dl__name { font-size: 13px; color: inherit; }
+}
+
+
+// =====================================================================
+// CENTRADO VERTICAL DE ICONO + TEXTO EN BOTONES, CHIPS Y ALERTAS
+// =====================================================================
+html body {
+  button:not(.mat-mdc-icon-button):not(.dx-button),
+  .btn,
+  a.btn,
+  .swal2-styled,
+  [role="button"]:not(.dx-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45em;
+    line-height: 1.2;
+    vertical-align: middle;
+  }
+
+  .dx-button-content,
+  .mdc-button__label,
+  .mat-mdc-button-base .mdc-button__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45em;
+    line-height: 1.2;
+  }
+
+  :is(button, .btn, .swal2-styled, [role="button"], .dx-button-content, .mdc-button__label, .badge, .chip, [class*="chip"], [class*="tag"], [class*="pill"])
+    > :is(mat-icon, .mat-icon, .material-icons, i, svg, .dx-icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    vertical-align: middle;
+    margin-block: 0;
+  }
+
+  i[class^="ti"], i[class*=" ti-"], i[class^="i-tabler"] { line-height: 1; vertical-align: middle; }
+}
+
+// =====================================================================
+// ALERTAS SWAL EN TEMA CLARO
+// =====================================================================
+html.light-theme .swal2-container:not(.stf-container) .swal2-popup:not(.swal2-toast) {
+  background:
+    radial-gradient(340px 190px at 50% -10%, color-mix(in srgb, var(--sw) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f4f6f8 100%) !important;
+  border-color: color-mix(in srgb, var(--sw) 30%, rgba(28, 37, 46, .08));
+  box-shadow:
+    0 40px 90px -30px rgba(28, 37, 46, .45),
+    0 0 0 6px color-mix(in srgb, var(--sw) 8%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+  color: #1c252e !important;
+
+  &::after { background-image: radial-gradient(rgba(28, 37, 46, .07) 1px, transparent 1px); }
+
+  .swal2-title { color: #1c252e !important; }
+  .swal2-html-container, .swal2-content, .swal2-footer { color: #4b5563 !important; }
+  .swal2-close { color: #64748b; }
+  .swal2-input, .swal2-textarea, .swal2-select { color: #1c252e; background: #fff; border-color: rgba(28, 37, 46, .15); }
+}
+
+html.light-theme .swal2-container:not(.stf-container).swal2-backdrop-show {
+  background: radial-gradient(circle at 50% 40%, rgba(104, 19, 48, .14), rgba(28, 37, 46, .45) 60%) !important;
+}
+
+html.dark-theme .swal2-container:not(.stf-container) .swal2-popup:not(.swal2-toast) {
+  .swal2-title { color: #eef1f4 !important; }
+  .swal2-html-container, .swal2-content, .swal2-footer { color: #b6c0cb !important; }
+}
+
+// =====================================================================
+// LOGIN Y PANTALLAS DE ACCESO: texto de inputs siempre claro (fondo oscuro)
+// y sin el fondo blanco/azul del autocompletado del navegador.
+// =====================================================================
+html body .ul-root {
+  .ul-card input,
+  .ul-card textarea,
+  .ul-card .mat-mdc-input-element,
+  .ul-card .mdc-text-field__input {
+    color: rgba(255, 255, 255, .92) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
+    caret-color: #d97195 !important;
+    background: transparent !important;
+  }
+
+  .ul-card input:-webkit-autofill,
+  .ul-card input:-webkit-autofill:hover,
+  .ul-card input:-webkit-autofill:focus,
+  .ul-card input:-webkit-autofill:active {
+    -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
+    -webkit-box-shadow: 0 0 0 1000px #0f1624 inset !important;
+    box-shadow: 0 0 0 1000px #0f1624 inset !important;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .ul-card input::placeholder { color: rgba(255, 255, 255, .32) !important; -webkit-text-fill-color: rgba(255, 255, 255, .32) !important; }
+}
+
+// =====================================================================
+// ICONOS TABLER / SVG: centrados a lo alto y ancho en cualquier botón.
+// El <svg> inline deja un hueco de línea base que baja el icono.
+// =====================================================================
+html body {
+  i-tabler,
+  tabler-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 0;
+    vertical-align: middle;
+
+    > svg { display: block; margin: auto; }
+  }
+
+  :is(button, .btn, a, [role="button"], .dx-button-content, .mdc-button__label, [class*="chip"], [class*="tag"], [class*="pill"], [class*="badge"])
+    > :is(i-tabler, tabler-icon, mat-icon, .mat-icon, .material-icons, svg) {
+    align-self: center;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  mat-icon, .mat-icon, .material-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    overflow: visible;
+  }
+}
+
+// =====================================================================
+// SWAL: botón de confirmación con el estilo del botón Guardar (rf-btn--save)
+// =====================================================================
+html body .swal2-container .swal2-popup .swal2-actions .swal2-confirm,
+html body .swal2-container .swal2-popup .swal2-actions .swal2-confirm:focus,
+html body .swal2-container .swal2-popup.swal2-icon-success .swal2-actions .swal2-confirm {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 1.9em !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  font-family: var(--st-font) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  background-color: #059669 !important;
+  box-shadow: 0 12px 26px -14px rgba(5, 150, 105, .95) !important;
+  transition: transform .15s, filter .2s !important;
+}
+
+html body .swal2-container .swal2-popup .swal2-actions .swal2-confirm:hover {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  background-image: linear-gradient(135deg, #10b981, #059669) !important;
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+html body .swal2-container .swal2-popup .swal2-actions .swal2-confirm:active { transform: translateY(0) scale(.98); }
+
+html body .swal2-container .swal2-popup .swal2-actions .swal2-confirm:focus-visible {
+  box-shadow: 0 12px 26px -14px rgba(5, 150, 105, .95), 0 0 0 3px rgba(16, 185, 129, .35) !important;
 }

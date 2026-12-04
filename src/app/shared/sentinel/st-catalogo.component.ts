@@ -14,6 +14,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { TablerIconsModule } from 'angular-tabler-icons';
+import { MatIconModule } from '@angular/material/icon';
 import {
   DxDataGridComponent,
   DxDataGridModule,
@@ -28,12 +29,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CrudApi } from 'src/app/services/moduleService/crud-api';
 import { exportarGridExcel, exportarGridPdf } from './grid-export';
 import { stSwal } from './st-swal';
+import { CampoFaltante, alertaCamposFaltantes } from './st-faltantes';
 
 export type TonoChip = 'ok' | 'warn' | 'danger' | 'info' | 'brand' | 'muted';
 
 export interface OpcionCampo {
   valor: any;
   texto: string;
+  /** Datos extra de la opción (p. ej. el usuario completo). */
+  dato?: any;
 }
 
 export interface CampoCatalogo {
@@ -53,6 +57,8 @@ export interface CampoCatalogo {
   opciones?: OpcionCampo[] | (() => Observable<OpcionCampo[]>);
   /** Valor por defecto al crear. */
   defecto?: any;
+  /** Al elegir una opción del select (p. ej. llenar otros campos). */
+  alCambiar?: (opcion: OpcionCampo | undefined, form: FormGroup) => void;
 }
 
 export interface ColumnaCatalogo {
@@ -108,6 +114,7 @@ export interface CatalogoConfig {
     DxNumberBoxModule,
     DxDateBoxModule,
     DxTextAreaModule,
+    MatIconModule,
   ],
   templateUrl: './st-catalogo.component.html',
   styleUrl: './st-catalogo.component.scss',
@@ -235,6 +242,12 @@ export class StCatalogoComponent implements OnInit {
     this.form = this.fb.group(controles);
   }
 
+  cambioSelect(c: CampoCatalogo, valor: any): void {
+    if (!c.alCambiar) return;
+    const op = (this.opciones[c.campo] ?? []).find((o) => o.valor === valor);
+    c.alCambiar(op, this.form);
+  }
+
   nuevo(): void {
     this.router.navigate(['agregar'], { relativeTo: this.route });
   }
@@ -302,6 +315,7 @@ export class StCatalogoComponent implements OnInit {
   guardar(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.mostrarFaltantes();
       return;
     }
     let valor = this.desdeFormulario({ ...this.form.value });
@@ -413,6 +427,75 @@ export class StCatalogoComponent implements OnInit {
   }
 
   /** Columnas Bootstrap del campo en la vista de formulario. */
+  // ------------------------------------------------ Apoyo visual del formulario
+  private lleno(campo: string): boolean {
+    const v = this.form?.get(campo)?.value;
+    return v != null && String(v).trim() !== '';
+  }
+
+  /** Campos obligatorios como pasos de captura. */
+  get pasos(): { texto: string; ok: boolean }[] {
+    return this.config.campos
+      .filter((c) => c.requerido)
+      .map((c) => {
+        const ctrls = c.tipo === 'coords' ? ['latitud', 'longitud'] : [c.campo];
+        return { texto: c.etiqueta, ok: ctrls.every((k) => this.lleno(k) && !!this.form.get(k)?.valid) };
+      });
+  }
+
+  get pasosListos(): number {
+    return this.pasos.filter((p) => p.ok).length;
+  }
+
+  get avance(): number {
+    const n = this.pasos.length;
+    return n ? Math.round((this.pasosListos / n) * 100) : 100;
+  }
+
+  /** Texto legible del valor de un campo (en selects, el texto de la opción). */
+  textoCampo(c: CampoCatalogo): string {
+    const v = this.form?.get(c.campo)?.value;
+    if (v == null || String(v).trim() === '') return '';
+    if (c.tipo === 'select') return (this.opciones[c.campo] ?? []).find((o) => o.valor === v)?.texto ?? String(v);
+    if (v instanceof Date) return v.toTimeString().slice(0, 5);
+    return String(v);
+  }
+
+  /** Nombre que encabeza el resumen (nombre + apellidos, o el primer texto). */
+  get tituloResumen(): string {
+    const v = (k: string) => String(this.form?.get(k)?.value ?? '').trim();
+    if (this.form?.get('nombre')) {
+      return [v('nombre'), v('apellidoPaterno'), v('apellidoMaterno')].filter(Boolean).join(' ');
+    }
+    const c = this.config.campos.find((x) => x.tipo === 'text');
+    return c ? v(c.campo) : '';
+  }
+
+  /** Hasta 4 datos clave para los mosaicos del resumen. */
+  get camposResumen(): CampoCatalogo[] {
+    const omitir = new Set(['nombre', 'apellidoPaterno', 'apellidoMaterno', 'idUsuario']);
+    return this.config.campos.filter((c) => c.tipo !== 'coords' && c.tipo !== 'textarea' && !omitir.has(c.campo)).slice(0, 4);
+  }
+
+  private mostrarFaltantes(): void {
+    const f: CampoFaltante[] = [];
+    for (const c of this.config.campos) {
+      const ctrls = c.tipo === 'coords' ? ['latitud', 'longitud'] : [c.campo];
+      for (const k of ctrls) {
+        const ctrl = this.form.get(k);
+        if (!ctrl?.invalid) continue;
+        const etiqueta = c.tipo === 'coords' ? (k === 'latitud' ? 'Latitud' : 'Longitud') : c.etiqueta;
+        f.push({
+          etiqueta: ctrl.errors?.['required'] ? etiqueta : etiqueta + ' (Formato Inválido)',
+          seccion: 'Datos Del ' + this.config.singular,
+          icono: 'edit_note',
+          selector: '#f-' + k,
+        });
+      }
+    }
+    alertaCamposFaltantes(f, { mensaje: 'Para guardar completa estos datos. Presiona uno para ir directo a él.' });
+  }
+
   colClase(c: CampoCatalogo): string {
     return c.tipo === 'textarea' || c.ancho === 'full'
       ? 'col-12'

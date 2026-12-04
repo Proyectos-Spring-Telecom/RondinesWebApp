@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CoreService } from 'src/app/services/core.service';
 import {
   FormGroup,
@@ -11,6 +11,7 @@ import {
 } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { MaterialModule } from '../../../material.module';
+import { TablerIconsModule } from 'angular-tabler-icons';
 import { AppAuthBrandingComponent } from '../../../layouts/full/vertical/sidebar/auth-branding.component';
 import { Credentials } from 'src/app/entities/Credentials';
 import { User } from 'src/app/entities/User';
@@ -26,12 +27,12 @@ const LOGIN_SUCCESS_SOUND_MS = 10_000;
 
 @Component({
   selector: 'app-side-login',
-  imports: [RouterModule, MaterialModule, FormsModule, ReactiveFormsModule],
+  imports: [RouterModule, MaterialModule, FormsModule, ReactiveFormsModule, TablerIconsModule],
   templateUrl: './side-login.component.html',
   styleUrls: ['./side-login.component.scss'],
   animations: [authViewAnimation],
 })
-export class AppSideLoginComponent implements OnInit {
+export class AppSideLoginComponent implements OnInit, OnDestroy {
   options = this.settings.getOptions();
   public isDisabled = false;
 
@@ -76,18 +77,40 @@ export class AppSideLoginComponent implements OnInit {
   loginForm: UntypedFormGroup;
   public credentials: Credentials;
   hidePass = true;
+  mayus = false;
+  readonly anio = new Date().getFullYear();
+  hora = this.horaActual();
+  private reloj = setInterval(() => (this.hora = this.horaActual()), 15000);
+
+  private horaActual(): string {
+    return new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.reloj);
+  }
+
+  invalido(campo: string): boolean {
+    const c = this.loginForm?.get(campo);
+    return !!c && c.invalid && (c.touched || c.dirty);
+  }
+
+  revisarMayus(e: KeyboardEvent): void {
+    this.mayus = !!e.getModifierState && e.getModifierState('CapsLock');
+  }
 
   public correoUsuario: string = '';
-  public textLogin: string = 'iniciar sesión';
+  public textLogin: string = 'Iniciar Sesión';
   public loading: boolean = false;
 
   onSubmit() {
     if (this.isDisabled || this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
       return;
     }
     this.isDisabled = true;
     this.loading = true;
-    this.textLogin = 'cargando...';
+    this.textLogin = 'Validando Acceso…';
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
@@ -103,7 +126,7 @@ export class AppSideLoginComponent implements OnInit {
       .pipe(
         catchError((error: any) => {
           this.loading = false;
-          this.textLogin = 'iniciar sesión';
+          this.textLogin = 'Iniciar Sesión';
           // Obtener el mensaje del servidor desde error.error.message
           const errorMessage = error?.error?.message || error?.message || 'Error al iniciar sesión';
           this.toastr.error(errorMessage, '¡Ops!');
@@ -131,7 +154,7 @@ export class AppSideLoginComponent implements OnInit {
     });
 
     this.loading = false;
-    this.textLogin = 'iniciar sesión';
+    this.textLogin = 'Iniciar Sesión';
     this.isDisabled = false;
   }
 

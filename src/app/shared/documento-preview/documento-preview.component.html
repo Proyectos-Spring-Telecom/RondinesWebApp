@@ -1,35 +1,61 @@
-<div class="docs-backdrop" *ngIf="visible" (click)="cerrar()">
-  <div class="docs-modal" (click)="$event.stopPropagation()">
-    <div class="row docs-modal__header">
-      <div class="col-10 col-md-11">
-        <span class="docs-modal__eyebrow">{{ eyebrow }}</span>
-        <h3 class="docs-modal__title">{{ titulo }}</h3>
-        <p class="docs-modal__subtitle" *ngIf="subtitulo">{{ subtitulo }}</p>
+@if (visible) {
+  <div class="dp-backdrop" (click)="cerrar()">
+    <div class="dp" [class.dp--img]="esImagen(url)" role="dialog" aria-modal="true" [attr.aria-label]="titulo" (click)="$event.stopPropagation()">
+      <!-- Encabezado -->
+      <header class="dp__head">
+        <span class="dp__ic"><mat-icon>{{ esImagen(url) ? 'image' : 'picture_as_pdf' }}</mat-icon></span>
+        <div class="dp__titles">
+          <span class="dp__eyebrow">{{ eyebrow }}</span>
+          <h3 class="dp__title" [title]="titulo">{{ titulo }}</h3>
+          @if (subtitulo) {
+            <span class="dp__sub"><mat-icon>business</mat-icon>{{ subtitulo }}</span>
+          }
+        </div>
+        <span class="dp__type">{{ esImagen(url) ? 'Imagen' : 'PDF' }}</span>
+        <div class="dp__tools">
+          <a class="dp__tool" [href]="url" target="_blank" rel="noopener noreferrer" title="Abrir En Otra Pestaña" aria-label="Abrir En Otra Pestaña">
+            <mat-icon>open_in_new</mat-icon>
+          </a>
+          <a class="dp__tool" [href]="url" download target="_blank" rel="noopener noreferrer" title="Descargar" aria-label="Descargar">
+            <mat-icon>download</mat-icon>
+          </a>
+          <button type="button" class="dp__tool dp__tool--close" (click)="cerrar()" title="Cerrar" aria-label="Cerrar">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </header>
+
+      <!-- Documento -->
+      <div class="dp__body">
+        @if (esImagen(url)) {
+          <div class="dp__frame dp__frame--img">
+            <img [src]="url" [alt]="titulo" />
+          </div>
+        } @else if (safeUrl) {
+          <div class="dp__frame">
+            <iframe [src]="safeUrl" [title]="titulo"></iframe>
+          </div>
+        } @else if (url) {
+          <div class="dp__fallback">
+            <mat-icon>visibility_off</mat-icon>
+            <strong>No Se Pudo Previsualizar El Archivo</strong>
+            <a [href]="url" target="_blank" rel="noopener noreferrer">Abrir En Otra Pestaña</a>
+          </div>
+        }
       </div>
-      <div class="col-2 col-md-1 d-flex justify-content-end align-items-start">
-        <button type="button" class="docs-modal__close" (click)="cerrar()" aria-label="Cerrar">
-          <i class="fa fa-times"></i>
+
+      <!-- Acciones -->
+      <footer class="dp__foot">
+        <a class="dp__btn dp__btn--open" [href]="url" target="_blank" rel="noopener noreferrer">
+          <mat-icon>open_in_new</mat-icon>Abrir En Pestaña
+        </a>
+        <a class="dp__btn dp__btn--down" [href]="url" download target="_blank" rel="noopener noreferrer">
+          <mat-icon>download</mat-icon>Descargar
+        </a>
+        <button type="button" class="dp__btn dp__btn--close" (click)="cerrar()">
+          <mat-icon>close</mat-icon>Cerrar
         </button>
-      </div>
-    </div>
-    <div class="row docs-modal__body">
-      <div class="col-12">
-        <div class="docs-modal__viewer docs-modal__viewer--image" *ngIf="esImagen(url)">
-          <img [src]="url" [alt]="titulo" />
-        </div>
-        <div class="docs-modal__viewer" *ngIf="!esImagen(url) && safeUrl">
-          <iframe [src]="safeUrl" frameborder="0" [title]="titulo"></iframe>
-        </div>
-        <div class="docs-modal__fallback" *ngIf="!esImagen(url) && !safeUrl && url">
-          <p>No se pudo previsualizar el archivo.</p>
-          <a [href]="url" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a>
-        </div>
-      </div>
-    </div>
-    <div class="row docs-modal__footer">
-      <div class="col-12 d-flex justify-content-end align-items-center flex-wrap gap-2">
-        <button type="button" class="docs-modal__btn" (click)="cerrar()">Cerrar</button>
-      </div>
+      </footer>
     </div>
   </div>
-</div>
+}
