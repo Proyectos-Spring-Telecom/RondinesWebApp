@@ -8,7 +8,7 @@
       <h2>Bitácora</h2>
     </div>
     <nav class="perm-head__crumbs" aria-label="Ruta">
-      <span class="crumb">Administración</span>
+      <span class="crumb">Operación</span>
       <span class="sep">/</span>
       <span class="crumb active">Bitácora</span>
     </nav>
@@ -41,11 +41,29 @@
         <dxo-header-filter [visible]="showHeaderFilter"></dxo-header-filter>
         <dxo-grouping #expand [autoExpandAll]="autoExpandAllGroups"></dxo-grouping>
         <dxo-sorting mode="multiple"></dxo-sorting>
-        <dxi-column dataField="fecha" caption="Fecha" alignment="center" [width]="200" [allowFiltering]="true"></dxi-column>
-        <dxi-column dataField="usuario" caption="Usuario" alignment="center" [allowFiltering]="true"></dxi-column>
+        <dxi-column dataField="fecha" caption="Fecha" alignment="center" cellTemplate="fechaBitacoraTpl" [width]="220" [allowFiltering]="true"></dxi-column>
+        <dxi-column dataField="usuario" caption="Usuario" alignment="center" cellTemplate="usuarioBitacoraTpl" [allowFiltering]="true"></dxi-column>
         <dxi-column dataField="modulo" caption="Módulo" alignment="center" [allowFiltering]="true"></dxi-column>
         <dxi-column dataField="accion" caption="Acción" alignment="center" cellTemplate="accionBitacoraTpl" [width]="200" [allowFiltering]="true"></dxi-column>
         <dxi-column dataField="descripcion" caption="Descripción" alignment="center" [allowFiltering]="true"></dxi-column>
+        <div *dxTemplate="let cell of 'fechaBitacoraTpl'" class="bit-fecha">
+          <span class="bit-fecha__cal">
+            <span class="bit-fecha__dia">{{ cell.data.dia }}</span>
+            <span class="bit-fecha__mes">{{ cell.data.mes }}</span>
+          </span>
+          <span class="bit-fecha__txt">
+            <span class="bit-fecha__hora"><mat-icon>schedule</mat-icon>{{ cell.data.hora }}</span>
+            <span class="bit-fecha__hace">{{ cell.data.hace }}</span>
+          </span>
+        </div>
+        <div *dxTemplate="let cell of 'usuarioBitacoraTpl'" class="bit-user">
+          <span class="bit-user__txt">
+            <span class="bit-user__nombre">{{ cell.data.usuario }}</span>
+            @if (cell.data.correo && cell.data.correo !== cell.data.usuario) {
+              <span class="bit-user__correo">{{ cell.data.correo }}</span>
+            }
+          </span>
+        </div>
         <div *dxTemplate="let cell of 'accionBitacoraTpl'">
           <span class="bitacora-accion" [ngClass]="cell.data.accionClass">
             {{ cell.data.accion }}

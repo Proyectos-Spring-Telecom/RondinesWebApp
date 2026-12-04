@@ -55,3 +55,89 @@
   border-color: #94a3b8;
   color: #ffffff;
 }
+
+// Usuario: nombre y correo en dos líneas, centrados en la celda
+:host ::ng-deep .bit-user {
+  display: flex !important;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  .bit-user__txt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .bit-user__nombre { color: var(--st-text); font-size: 13px; }
+
+  .bit-user__correo {
+    color: var(--st-muted);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Fecha: mini calendario + hora y tiempo relativo
+:host ::ng-deep .bit-fecha {
+  display: flex !important;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  .bit-fecha__cal {
+    min-width: 62px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--st-surface-2);
+    border: 1px solid var(--st-border);
+    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6);
+  }
+
+  .bit-fecha__dia {
+    width: 100%;
+    padding: 4px 0 2px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.1;
+    color: #fff;
+    background: linear-gradient(135deg, #681330, #b3264f);
+  }
+
+  .bit-fecha__mes {
+    padding: 4px 4px 5px;
+    font-size: 12px;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--st-text);
+  }
+
+  .bit-fecha__txt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .bit-fecha__hora {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--st-text);
+    font-variant-numeric: tabular-nums;
+
+    mat-icon { width: 15px; height: 15px; font-size: 15px; line-height: 15px; color: var(--st-brand); }
+  }
+
+  .bit-fecha__hace { font-size: 11px; color: var(--st-muted); }
+}

@@ -53,7 +53,7 @@
 
 .perfil-title__name {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.92);
 }
 
@@ -71,7 +71,7 @@
   border: 0;
   padding: 10px 12px;
   border-radius: 14px;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.92);
   cursor: pointer;
@@ -193,7 +193,7 @@
   place-items: center;
   color: rgba(230, 234, 240, 0.9);
   font-size: 46px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .chip-status {
@@ -204,7 +204,7 @@
   padding: 9px 16px;
   border-radius: 999px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.04em;
   line-height: 1;
   border: 1px solid #1f2937;
@@ -252,7 +252,7 @@
 
 .side-meta__name {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.92);
   text-align: center;
 }
@@ -296,7 +296,7 @@
 }
 
 .pill span {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -323,7 +323,7 @@
 
 .side-footer__hint span {
   color: rgba(230, 234, 240, 0.88);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .card-main {
@@ -361,7 +361,7 @@
   background: rgba(21, 26, 32, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.06);
   color: rgba(230, 234, 240, 0.88);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 12px;
 }
 
@@ -385,7 +385,7 @@
   background: linear-gradient(135deg, rgba(104, 23, 49, 0.75), rgba(104, 23, 49, 0.35));
   border: 1px solid rgba(104, 23, 49, 0.25);
   color: rgba(255, 255, 255, 0.9);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 12px;
 }
 
@@ -443,7 +443,7 @@
 }
 
 .info-card__title {
-  font-weight: 700;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.92);
   letter-spacing: 0.01em;
 }
@@ -465,7 +465,7 @@
 
 .kv__k {
   color: rgba(230, 234, 240, 0.62);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.06em;
   /* */
@@ -473,7 +473,7 @@
 
 .kv__v {
   color: rgba(230, 234, 240, 0.92);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -486,7 +486,7 @@
   gap: 8px;
   padding: 6px 10px;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(21, 26, 32, 0.55);
@@ -582,7 +582,7 @@
 }
 
 .action-tile__t {
-  font-weight: 700;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.92);
 }
 
@@ -898,7 +898,7 @@
   background: transparent;
   color: rgba(230, 234, 240, 0.92);
   font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 13px;
 }
 

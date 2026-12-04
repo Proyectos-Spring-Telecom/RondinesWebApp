@@ -1,94 +1,131 @@
 <div class="ss">
   <header class="st-page-head">
     <div>
-      <span class="st-page-head__eyebrow">Gestión</span>
-      <h1 class="st-page-head__title">Sesiones Y Accesos</h1>
-      <p class="st-page-head__sub">Quién está conectado, desde dónde y el historial de ingresos al sistema.</p>
-    </div>
-    <div class="st-page-head__actions">
-      <div class="ss-seg">
-        <button type="button" [class.is-on]="pestana === 'activas'" (click)="cambiar('activas')">
-          <i-tabler name="plug-connected" class="icon-16"></i-tabler> Activas
-        </button>
-        <button type="button" [class.is-on]="pestana === 'historial'" (click)="cambiar('historial')">
-          <i-tabler name="history" class="icon-16"></i-tabler> Historial
-        </button>
-      </div>
+      <span class="st-page-head__eyebrow">Gestión · Seguridad</span>
+      <h1 class="st-page-head__title">Sesiones Del Sistema</h1>
+      <p class="st-page-head__sub">Quién está conectado al panel o a la app en este momento, desde dónde, y el historial de inicios de sesión.</p>
     </div>
   </header>
 
+  <!-- Pestañas -->
+  <nav class="ss-tabs" aria-label="Vista">
+    <button type="button" class="ss-tab" [class.is-on]="pestana === 'activas'" (click)="cambiar('activas')">
+      <span class="ss-tab__ic"><i-tabler name="plug-connected" class="icon-20 d-flex"></i-tabler></span>
+      <span class="ss-tab__txt"><strong>Conectados Ahora</strong><small>Sesiones abiertas en este momento</small></span>
+      <span class="ss-tab__n">{{ cargando ? '–' : activas.length }}</span>
+    </button>
+    <button type="button" class="ss-tab" [class.is-on]="pestana === 'historial'" (click)="cambiar('historial')">
+      <span class="ss-tab__ic"><i-tabler name="history" class="icon-20 d-flex"></i-tabler></span>
+      <span class="ss-tab__txt"><strong>Historial</strong><small>Inicios y cierres de sesión por fecha</small></span>
+      @if (historial.length) { <span class="ss-tab__n">{{ historial.length }}</span> }
+    </button>
+  </nav>
+
   @if (pestana === 'activas') {
-    <section class="st-kpis">
-      <div class="st-kpi" style="--kpi-color: #10d9a0">
-        <div class="st-kpi__icon"><i-tabler name="users" class="icon-20 d-flex"></i-tabler></div>
-        <div class="st-kpi__label">Sesiones activas</div>
-        <div class="st-kpi__value">{{ cargando ? '–' : activas.length }}</div>
+    <!-- Indicadores -->
+    <section class="ss-kpis">
+      <div class="ss-kpi" style="--k: #10b981">
+        <span class="ss-kpi__ic"><i-tabler name="users" class="icon-22 d-flex"></i-tabler></span>
+        <div><small>Conectados</small><strong>{{ cargando ? '–' : activas.length }}</strong></div>
       </div>
-      @for (r of porRol; track r.rol) {
-        <div class="st-kpi" style="--kpi-color: var(--st-brand)">
-          <div class="st-kpi__icon"><i-tabler name="user-shield" class="icon-20 d-flex"></i-tabler></div>
-          <div class="st-kpi__label">{{ r.rol }}</div>
-          <div class="st-kpi__value">{{ r.n }}</div>
+      <div class="ss-kpi" style="--k: #0ea5e9">
+        <span class="ss-kpi__ic"><i-tabler name="device-laptop" class="icon-22 d-flex"></i-tabler></span>
+        <div><small>En Panel Web</small><strong>{{ cargando ? '–' : enWeb }}</strong></div>
+      </div>
+      <div class="ss-kpi" style="--k: #a855f7">
+        <span class="ss-kpi__ic"><i-tabler name="device-mobile" class="icon-22 d-flex"></i-tabler></span>
+        <div><small>En App / Reloj</small><strong>{{ cargando ? '–' : activas.length - enWeb }}</strong></div>
+      </div>
+      @for (r of porRol.slice(0, 3); track r.rol) {
+        <div class="ss-kpi" style="--k: #b3264f">
+          <span class="ss-kpi__ic"><i-tabler name="user-shield" class="icon-22 d-flex"></i-tabler></span>
+          <div><small>{{ r.rol }}</small><strong>{{ r.n }}</strong></div>
         </div>
       }
     </section>
 
-    <section class="st-card ss-card">
-      <div class="ss-card__head">
-        <h2><i-tabler name="plug-connected" class="icon-18"></i-tabler> Conectados Ahora</h2>
-        <button type="button" class="st-btn st-btn--sm" (click)="cargarActivas()">
-          <i-tabler name="refresh" class="icon-16"></i-tabler> Actualizar
+    <section class="ss-panel">
+      <div class="ss-panel__bar">
+        <label class="ss-search">
+          <i-tabler name="search" class="icon-18 d-flex"></i-tabler>
+          <input type="text" [value]="filtro" (input)="filtro = $any($event.target).value" placeholder="Buscar Usuario, Rol O IP…" aria-label="Buscar Sesión" />
+        </label>
+        <button type="button" class="ss-btn" (click)="cargarActivas()" [disabled]="cargando">
+          <i-tabler name="refresh" class="icon-18 d-flex" [class.ss-spin]="cargando"></i-tabler> Actualizar
         </button>
       </div>
 
       @if (error) {
-        <div class="ss-note"><i-tabler name="plug-connected-x" class="icon-18"></i-tabler> No fue posible consultar <code>/sesiones/activas</code>.</div>
+        <div class="ss-note"><i-tabler name="plug-connected-x" class="icon-18 d-flex"></i-tabler> No fue posible consultar las sesiones activas.</div>
       }
 
       <div class="ss-grid">
-        @for (s of activas; track s.id) {
-          <article class="ss-item" [class.is-me]="s.actual">
-            <span class="ss-item__icon"><i-tabler [name]="icono(s.dispositivo)" class="icon-22 d-flex"></i-tabler></span>
-            <div class="ss-item__body">
-              <strong>{{ s.usuario }} @if (s.actual) { <span class="st-chip st-chip--brand">Tú</span> }</strong>
-              <small>{{ s.rol }}</small>
-              <dl>
-                <div><dt>IP</dt><dd>{{ s.ip }}</dd></div>
-                <div><dt>Dispositivo</dt><dd>{{ s.dispositivo }}</dd></div>
-                <div><dt>Inicio</dt><dd>{{ s.inicio }}</dd></div>
-                <div><dt>Última Actividad</dt><dd>{{ s.ultimaActividad }}</dd></div>
-              </dl>
+        @for (s of activasFiltradas; track s.id; let i = $index) {
+          <article class="ss-item" [class.is-me]="s.actual" [style.--i]="i">
+            <div class="ss-item__top">
+              <span class="ss-item__av">{{ iniciales(s.usuario) }}<i class="ss-item__live"></i></span>
+              <div class="ss-item__who">
+                <strong>{{ s.usuario }}</strong>
+                <small>{{ s.rol || 'Sin Rol' }}</small>
+              </div>
+              @if (s.actual) { <span class="ss-item__me">Tu Sesión</span> }
             </div>
+
+            <ul class="ss-item__data">
+              <li><i-tabler [name]="icono(s.dispositivo)" class="icon-16 d-flex"></i-tabler><span>{{ s.dispositivo || 'Desconocido' }}</span></li>
+              <li><i-tabler name="world" class="icon-16 d-flex"></i-tabler><span>{{ s.ip || 'Sin IP' }}</span></li>
+              <li><i-tabler name="login" class="icon-16 d-flex"></i-tabler><span>Entró {{ s.inicio }}</span></li>
+              <li><i-tabler name="activity" class="icon-16 d-flex"></i-tabler><span>Activo {{ s.ultimaActividad }}</span></li>
+            </ul>
+
             @if (!s.actual) {
-              <button type="button" class="ss-kill" title="Cerrar sesión" (click)="cerrar(s)">
-                <i-tabler name="power" class="icon-18 d-flex"></i-tabler>
+              <button type="button" class="ss-kill" (click)="cerrar(s)">
+                <i-tabler name="power" class="icon-18 d-flex"></i-tabler> Cerrar Sesión
               </button>
             }
           </article>
         } @empty {
-          <div class="st-empty">
-            <i-tabler name="plug-off" class="icon-30 d-flex"></i-tabler>
-            {{ cargando ? 'Cargando sesiones…' : 'No hay sesiones activas para mostrar.' }}
+          <div class="ss-empty">
+            <i-tabler [name]="cargando ? 'loader-2' : 'plug-off'" class="icon-30 d-flex" [class.ss-spin]="cargando"></i-tabler>
+            {{ cargando ? 'Cargando Sesiones…' : (filtro ? 'Ninguna Sesión Coincide Con La Búsqueda' : 'No Hay Sesiones Activas') }}
           </div>
         }
       </div>
     </section>
   } @else {
-    <section class="st-card ss-card">
+    <section class="ss-panel">
       <form class="ss-filters" (ngSubmit)="cargarHistorial()">
-        <div class="ss-f"><span>Desde</span><dx-date-box [(value)]="fechaInicio" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [max]="fechaFin" [showClearButton]="true" stylingMode="outlined"></dx-date-box></div>
-        <div class="ss-f"><span>Hasta</span><dx-date-box [(value)]="fechaFin" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [min]="fechaInicio" [showClearButton]="true" stylingMode="outlined"></dx-date-box></div>
-        <div class="ss-f"><span>Usuario</span><dx-text-box [(value)]="usuario" placeholder="Todos" [showClearButton]="true" stylingMode="outlined"></dx-text-box></div>
-        <button type="submit" class="st-btn st-btn--primary" [disabled]="cargandoHist">
-          <i-tabler name="search" class="icon-16"></i-tabler> Consultar
+        <div class="ss-f">
+          <span class="ss-f__ic"><i-tabler name="calendar" class="icon-18 d-flex"></i-tabler></span>
+          <div class="ss-f__main"><label>Desde</label><dx-date-box [(value)]="fechaInicio" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [max]="fechaFin" stylingMode="outlined"></dx-date-box></div>
+        </div>
+        <div class="ss-f">
+          <span class="ss-f__ic"><i-tabler name="calendar-check" class="icon-18 d-flex"></i-tabler></span>
+          <div class="ss-f__main"><label>Hasta</label><dx-date-box [(value)]="fechaFin" type="date" displayFormat="dd/MM/yyyy" dateSerializationFormat="yyyy-MM-dd" [min]="fechaInicio" stylingMode="outlined"></dx-date-box></div>
+        </div>
+        <div class="ss-f">
+          <span class="ss-f__ic"><i-tabler name="user" class="icon-18 d-flex"></i-tabler></span>
+          <div class="ss-f__main"><label>Usuario</label><dx-text-box [(value)]="usuario" placeholder="Todos" [showClearButton]="true" stylingMode="outlined"></dx-text-box></div>
+        </div>
+        <button type="submit" class="ss-btn ss-btn--primary" [disabled]="cargandoHist">
+          <i-tabler [name]="cargandoHist ? 'loader-2' : 'search'" class="icon-18 d-flex" [class.ss-spin]="cargandoHist"></i-tabler> Consultar
         </button>
       </form>
 
+      @if (historial.length) {
+        <div class="ss-resumen">
+          <span class="ss-resumen__item" style="--k: #10b981"><i-tabler name="login" class="icon-16 d-flex"></i-tabler>{{ conteoEventos.ok }} Correctos</span>
+          <span class="ss-resumen__item" style="--k: #ef4444"><i-tabler name="shield-x" class="icon-16 d-flex"></i-tabler>{{ conteoEventos.fallo }} Fallidos O Bloqueados</span>
+          <span class="ss-resumen__item" style="--k: #64748b"><i-tabler name="logout" class="icon-16 d-flex"></i-tabler>{{ conteoEventos.otro }} Otros</span>
+        </div>
+      }
+
       @if (errorHist) {
-        <div class="ss-note"><i-tabler name="plug-connected-x" class="icon-18"></i-tabler> No fue posible consultar <code>/sesiones/historial</code>.</div>
+        <div class="ss-note"><i-tabler name="plug-connected-x" class="icon-18 d-flex"></i-tabler> No fue posible consultar el historial.</div>
       }
 
       <dx-data-grid
+        class="ss-hist"
         [dataSource]="historial"
         keyExpr="id"
         [showBorders]="false"
@@ -96,20 +133,26 @@
         [showColumnLines]="false"
         [columnHidingEnabled]="true"
         [columnAutoWidth]="true"
-        [noDataText]="cargandoHist ? 'Consultando…' : 'Sin registros en el periodo.'"
+        [noDataText]="cargandoHist ? 'Consultando…' : 'Sin Registros En El Periodo'"
       >
-        <dxo-search-panel [visible]="true" [width]="220" placeholder="Buscar…"></dxo-search-panel>
+        <dxo-search-panel [visible]="true" [width]="240" placeholder="Buscar…"></dxo-search-panel>
         <dxo-paging [pageSize]="20"></dxo-paging>
         <dxo-pager [visible]="true" [showInfo]="true" infoText="Página {0} de {1} ({2} registros)"></dxo-pager>
         <dxo-load-panel [enabled]="false"></dxo-load-panel>
-        <dxi-column dataField="fecha" caption="Fecha"></dxi-column>
-        <dxi-column dataField="usuario" caption="Usuario"></dxi-column>
-        <dxi-column dataField="evento" caption="Evento" cellTemplate="tpl-ev"></dxi-column>
-        <dxi-column dataField="ip" caption="IP"></dxi-column>
-        <dxi-column dataField="dispositivo" caption="Dispositivo"></dxi-column>
-        <dxi-column dataField="motivo" caption="Motivo"></dxi-column>
+        <dxi-column dataField="fecha" caption="Fecha" alignment="center"></dxi-column>
+        <dxi-column dataField="usuario" caption="Usuario" cellTemplate="tpl-us" alignment="center"></dxi-column>
+        <dxi-column dataField="evento" caption="Evento" cellTemplate="tpl-ev" alignment="center"></dxi-column>
+        <dxi-column dataField="ip" caption="IP" alignment="center"></dxi-column>
+        <dxi-column dataField="dispositivo" caption="Dispositivo" cellTemplate="tpl-dev" alignment="center"></dxi-column>
+        <dxi-column dataField="motivo" caption="Motivo" alignment="center"></dxi-column>
+        <div *dxTemplate="let c of 'tpl-us'">
+          <span class="ss-user"><span class="ss-user__av">{{ iniciales(c.value) }}</span>{{ c.value }}</span>
+        </div>
         <div *dxTemplate="let c of 'tpl-ev'">
           <span class="st-chip st-chip--{{ tonoEvento(c.value) }}">{{ c.value }}</span>
+        </div>
+        <div *dxTemplate="let c of 'tpl-dev'">
+          <span class="ss-dev"><i-tabler [name]="icono(c.value)" class="icon-16 d-flex"></i-tabler>{{ c.value || 'Desconocido' }}</span>
         </div>
       </dx-data-grid>
     </section>

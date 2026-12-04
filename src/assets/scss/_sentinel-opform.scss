@@ -87,7 +87,7 @@ html body {
       border-radius: 13px;
       display: grid;
       place-items: center;
-      font: 800 15px var(--st-font);
+      font: 500 15px var(--st-font);
       color: var(--st-text-2);
       background: var(--st-surface);
       border: 1.5px solid var(--st-border-strong);
@@ -150,7 +150,7 @@ html body {
         align-items: center;
         gap: 10px;
         margin: 0;
-        font: 800 20px/1.2 var(--st-font);
+        font: 500 20px/1.2 var(--st-font);
         letter-spacing: -.01em;
         color: var(--st-text);
       }
@@ -185,7 +185,7 @@ html body {
     border-radius: 99px;
     display: inline-grid;
     place-items: center;
-    font: 800 12px var(--st-font);
+    font: 500 12px var(--st-font);
     color: #fff;
     background: linear-gradient(135deg, var(--rf-wine), var(--rf-wine-3));
   }
@@ -211,13 +211,13 @@ html body {
     margin-left: 4px;
     padding: 1px 7px;
     border-radius: 6px;
-    font: 600 10px var(--st-font);
+    font: 500 10px var(--st-font);
     color: var(--st-muted);
     background: var(--st-surface-2);
   }
 
   .rf-err {
-    font: 600 12px var(--st-font);
+    font: 500 12px var(--st-font);
     color: var(--st-danger);
   }
 
@@ -266,7 +266,7 @@ html body {
 
       label {
         margin: 0;
-        font: 700 12px/1.2 var(--st-font);
+        font: 500 12px/1.2 var(--st-font);
         letter-spacing: .01em;
         color: var(--st-muted);
         transition: color .2s;
@@ -302,7 +302,7 @@ html body {
       min-height: 26px !important;
       height: 26px;
       padding: 0 !important;
-      font: 600 15px/26px var(--st-font) !important;
+      font: 500 15px/26px var(--st-font) !important;
       color: var(--st-text) !important;
     }
 
@@ -394,7 +394,7 @@ html body {
       height: 34px;
       padding: 0 12px;
       border-radius: 99px;
-      font: 800 12px var(--st-font);
+      font: 500 12px var(--st-font);
       white-space: nowrap;
       color: var(--st-brand);
       background: color-mix(in srgb, var(--st-brand) 12%, transparent);
@@ -430,7 +430,7 @@ html body {
     border-radius: 14px;
     text-align: left;
     cursor: pointer;
-    font: 700 14px var(--st-font);
+    font: 500 14px var(--st-font);
     color: var(--st-text-2);
     background: var(--st-surface-2);
     box-shadow: inset 0 0 0 1px var(--st-border);
@@ -518,7 +518,7 @@ html body {
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font: 800 14px var(--st-font);
+      font: 500 14px var(--st-font);
       color: #fff;
       background: linear-gradient(135deg, var(--rf-wine), var(--rf-wine-3));
       box-shadow: 0 0 0 4px var(--st-surface), 0 8px 18px -8px rgba(104, 19, 48, 1);
@@ -558,7 +558,7 @@ html body {
           display: inline-flex;
           align-items: center;
           padding: 0 14px;
-          font: 800 13px var(--st-font);
+          font: 500 13px var(--st-font);
           white-space: nowrap;
           color: #22d3ee;
           background: color-mix(in srgb, #22d3ee 13%, transparent);
@@ -589,7 +589,7 @@ html body {
     height: 30px;
     padding: 0 6px 0 10px;
     border-radius: 99px;
-    font: 700 12px var(--st-font);
+    font: 500 12px var(--st-font);
     font-variant-numeric: tabular-nums;
     color: var(--st-ok);
     background: color-mix(in srgb, var(--st-ok) 10%, transparent);
@@ -624,7 +624,7 @@ html body {
     margin-top: 12px;
     border: 1.5px dashed color-mix(in srgb, var(--st-brand) 45%, var(--st-border));
     border-radius: 16px;
-    font: 800 14px var(--st-font);
+    font: 500 14px var(--st-font);
     color: var(--st-brand);
     background: color-mix(in srgb, var(--st-brand) 5%, transparent);
     cursor: pointer;
@@ -717,7 +717,7 @@ html body {
 
     h3 {
       margin: 2px 0 0;
-      font: 800 19px/1.2 var(--st-font);
+      font: 500 19px/1.2 var(--st-font);
       color: #fff;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -728,7 +728,7 @@ html body {
   }
 
   .rf-summary__eyebrow {
-    font: 800 11px var(--st-font);
+    font: 500 11px var(--st-font);
     letter-spacing: .06em;
     color: rgba(255, 255, 255, .7);
   }
@@ -748,7 +748,7 @@ html body {
     height: 32px;
     padding: 0 12px;
     border-radius: 10px;
-    font: 800 12px var(--st-font);
+    font: 500 12px var(--st-font);
     color: #fff;
     background: rgba(255, 255, 255, .13);
     border: 1px solid rgba(255, 255, 255, .18);
@@ -777,9 +777,9 @@ html body {
     transition: background .4s;
 
     span {
-      font: 900 16px var(--st-font);
+      font: 500 16px var(--st-font);
       color: #fff;
-      small { font-size: 10px; font-weight: 800; opacity: .8; margin-left: 1px; }
+      small { font-size: 10px; font-weight: 500; opacity: .8; margin-left: 1px; }
     }
   }
 
@@ -817,10 +817,10 @@ html body {
       mat-icon { width: 17px; height: 17px; font-size: 17px; line-height: 17px; }
     }
 
-    small { font: 700 11px var(--st-font); color: var(--st-muted); }
+    small { font: 500 11px var(--st-font); color: var(--st-muted); }
 
     strong {
-      font: 800 13px/1.3 var(--st-font);
+      font: 500 13px/1.3 var(--st-font);
       color: var(--st-muted);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -851,12 +851,12 @@ html body {
       justify-content: space-between;
       margin-bottom: 12px;
 
-      span { font: 800 13px var(--st-font); color: var(--st-text); }
+      span { font: 500 13px var(--st-font); color: var(--st-text); }
 
       b {
         padding: 3px 10px;
         border-radius: 99px;
-        font: 800 11px var(--st-font);
+        font: 500 11px var(--st-font);
         color: var(--st-brand);
         background: color-mix(in srgb, var(--st-brand) 13%, transparent);
       }
@@ -901,7 +901,7 @@ html body {
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font: 800 11px var(--st-font);
+      font: 500 11px var(--st-font);
       color: #fff;
       background: linear-gradient(135deg, #681330, #b3264f);
       box-shadow: 0 0 0 3px var(--st-surface-2);
@@ -910,7 +910,7 @@ html body {
     &__name {
       flex: 1;
       min-width: 0;
-      font: 700 13px var(--st-font);
+      font: 500 13px var(--st-font);
       color: var(--st-text);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -919,7 +919,7 @@ html body {
 
     li.is-empty {
       .rf-mini__dot { color: var(--st-muted); background: var(--st-surface); box-shadow: 0 0 0 3px var(--st-surface-2), inset 0 0 0 1.5px var(--st-border-strong); }
-      .rf-mini__name { color: var(--st-muted); font-style: italic; font-weight: 600; }
+      .rf-mini__name { color: var(--st-muted); font-style: italic; font-weight: 500; }
     }
 
     &__gps { width: 18px; height: 18px; font-size: 18px; line-height: 18px; color: var(--st-ok); }
@@ -935,8 +935,8 @@ html body {
       align-items: baseline;
       margin-bottom: 10px;
 
-      span { font: 800 13px var(--st-font); color: var(--st-text); }
-      strong { font: 800 12px var(--st-font); color: var(--st-muted); }
+      span { font: 500 13px var(--st-font); color: var(--st-text); }
+      strong { font: 500 12px var(--st-font); color: var(--st-muted); }
     }
   }
 
@@ -972,7 +972,7 @@ html body {
       height: 26px;
       padding: 0 10px;
       border-radius: 99px;
-      font: 700 11px var(--st-font);
+      font: 500 11px var(--st-font);
       color: var(--st-text-2);
       background: var(--st-surface-2);
       border: 1px dashed var(--st-border-strong);
@@ -988,7 +988,7 @@ html body {
     margin: 12px 0 0;
     padding: 10px 12px;
     border-radius: 12px;
-    font: 800 13px var(--st-font);
+    font: 500 13px var(--st-font);
     color: var(--st-ok);
     background: color-mix(in srgb, var(--st-ok) 12%, transparent);
 
@@ -1009,7 +1009,7 @@ html body {
     height: 50px;
     border: 0;
     border-radius: 12px;
-    font: 800 15px var(--st-font);
+    font: 500 15px var(--st-font);
     color: #fff;
     cursor: pointer;
     transition: transform .15s, filter .2s;
@@ -1206,7 +1206,7 @@ html body {
   .rf-sublabel {
     display: block;
     margin: 18px 0 10px;
-    font: 800 13px var(--st-font);
+    font: 500 13px var(--st-font);
     color: var(--st-text-2);
 
   }
@@ -1296,7 +1296,7 @@ html body {
     padding: 0 12px;
     border: 0;
     border-radius: 9px;
-    font: 800 12px var(--st-font);
+    font: 500 12px var(--st-font);
     color: var(--st-brand);
     background: color-mix(in srgb, var(--st-brand) 13%, transparent);
     cursor: pointer;
@@ -1351,8 +1351,8 @@ html body {
       flex-direction: column;
       gap: 2px;
 
-      strong { font: 800 15px var(--st-font); color: var(--st-text); font-variant-numeric: tabular-nums; }
-      small { font: 600 12px var(--st-font); color: var(--st-muted); }
+      strong { font: 500 15px var(--st-font); color: var(--st-text); font-variant-numeric: tabular-nums; }
+      small { font: 500 12px var(--st-font); color: var(--st-muted); }
     }
 
     &__acts { display: flex; align-items: center; gap: 6px; }
@@ -1365,7 +1365,7 @@ html body {
       padding: 0 16px;
       border: 0;
       border-radius: 12px;
-      font: 800 13px var(--st-font);
+      font: 500 13px var(--st-font);
       color: #fff;
       background: linear-gradient(135deg, #0e7490, #22d3ee);
       box-shadow: 0 10px 22px -12px rgba(34, 211, 238, .9);
@@ -1493,3 +1493,242 @@ html body {
 @keyframes rl-brinca { 0% { opacity: 0; transform: scale(.6); } 100% { opacity: 1; transform: none; } }
 @keyframes rl-gira { 0% { opacity: 0; transform: scale(.5) rotate(-25deg); } 100% { opacity: 1; transform: none; } }
 @keyframes rl-fila { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+// ---------------------------------------------------------------------
+// Formularios con grid de Bootstrap (row / col) + diseño de Operación
+// ---------------------------------------------------------------------
+html body {
+  // Paso sin riel numerado (formularios de una sola sección)
+  .rf-step--solo {
+    grid-template-columns: 1fr;
+    gap: 0;
+
+    .rf-step__card { margin-bottom: 0; }
+  }
+
+  .rf .row > [class*="col"] > .rf-summary { position: sticky; top: calc(var(--st-bar-h, 64px) + 28px); }
+
+  .rf-segs--2 { grid-template-columns: repeat(2, 1fr); }
+  .rf-segs--3 { grid-template-columns: repeat(3, 1fr); }
+
+  .rf-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--st-text-2);
+    background: color-mix(in srgb, #22d3ee 8%, var(--st-surface-2));
+    border: 1px dashed color-mix(in srgb, #22d3ee 40%, var(--st-border));
+
+    mat-icon { width: 20px; height: 20px; font-size: 20px; line-height: 20px; color: #22d3ee; flex-shrink: 0; }
+    b { color: var(--st-text); }
+  }
+
+  // Tablet y móvil: el resumen va debajo y sin quedarse fijo
+  @media (max-width: 991.98px) {
+    .rf .row > [class*="col"] > .rf-summary { position: static; }
+  }
+
+  @media (max-width: 575.98px) {
+    .rf-step--solo .rf-step__card { padding: 16px; border-radius: 18px; }
+    .rf-step--solo .rf-step__head { margin: -16px -16px 16px; padding: 14px 16px; }
+    .rf-tip { font-size: 12px; }
+  }
+}
+
+// Guardar y Cancelar siempre en una sola fila (lado a lado)
+html body .rf-actions {
+  grid-template-columns: 1fr 1fr !important;
+}
+
+// Textos del encabezado del resumen siempre en blanco
+html body .rf-summary__head {
+  .rf-summary__eyebrow,
+  .rf-summary__name h3,
+  .rf-summary__name h3.is-empty {
+    color: #fff !important;
+    opacity: 1 !important;
+  }
+}
+
+// =====================================================================
+//  Formularios heredados (Usuarios, Clientes y otros .perm-form-nc):
+//  mismo aspecto que .rf-box — mosaico de icono a la izquierda, etiqueta
+//  y editor a la derecha — y botones Guardar / Cancelar como .rf-btn.
+// =====================================================================
+html.dark-theme,
+html.light-theme {
+  .perm-form-nc .row > [class*="col"]:has(> .perm-ig) {
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "ic lbl"
+      "ic field"
+      "msg msg" !important;
+    column-gap: 12px !important;
+    row-gap: 0 !important;
+    min-height: 66px;
+    padding: 10px 14px 8px 10px !important;
+    border-radius: 18px !important;
+    background: var(--st-surface-2) !important;
+    border: 1.5px solid var(--st-border) !important;
+    background-clip: padding-box;
+    animation: rf-sube .45s cubic-bezier(.2, .8, .2, 1) backwards;
+
+    &::after { left: 18px; right: 18px; }
+
+    > .perm-label {
+      align-self: end;
+      font: 500 12px/1.2 var(--st-font) !important;
+      letter-spacing: 0 !important;
+      color: var(--st-muted) !important;
+    }
+
+    > .perm-ig > .input-group-text {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 13px !important;
+      align-self: center;
+
+      mat-icon, .mat-icon {
+        width: 21px !important;
+        height: 21px !important;
+        font-size: 21px !important;
+        line-height: 21px !important;
+      }
+    }
+
+    &:focus-within {
+      border-color: color-mix(in srgb, var(--st-brand) 60%, transparent) !important;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--st-brand) 14%, transparent),
+        0 14px 30px -18px rgba(104, 19, 48, .8) !important;
+    }
+
+    .dx-texteditor .dx-texteditor-input { min-height: 30px; padding: 0 !important; }
+    .dx-texteditor .dx-placeholder::before { padding: 0 !important; }
+  }
+
+  // Entrada escalonada de los campos
+  @for $i from 1 through 24 {
+    .perm-form-nc .row > [class*="col"]:has(> .perm-ig):nth-child(#{$i}) {
+      animation-delay: #{$i * 35}ms;
+    }
+  }
+
+  // Guardar / Cancelar en fila, mitad y mitad
+  .perm-form-nc div:has(> .button-success + .button-danger) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px !important;
+    max-width: 520px;
+  }
+
+  .perm-form-nc .button-success,
+  .perm-form-nc .button-danger {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100% !important;
+    height: 50px !important;
+    padding: 0 18px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    font: 400 15px var(--st-font) !important;
+    color: #fff !important;
+    cursor: pointer;
+    transition: transform .15s, filter .2s;
+
+    &:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+  }
+
+  .perm-form-nc .button-success {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    box-shadow: 0 12px 26px -14px rgba(5, 150, 105, .95) !important;
+  }
+
+  .perm-form-nc .button-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    box-shadow: 0 12px 26px -14px rgba(220, 38, 38, .95) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html body .perm-form-nc div:has(> .button-success + .button-danger) { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .perm-form-nc .row > [class*="col"]:has(> .perm-ig) { animation: none !important; }
+}
+
+// =====================================================================
+//  Extras rf para formularios grandes (Usuarios, Clientes)
+// =====================================================================
+html body {
+  // La barra de captura se ajusta a cualquier número de pasos
+  .rf-segs:not(.rf-segs--2):not(.rf-segs--3) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  // Botón de ver contraseña dentro de la caja
+  .rf-eye {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 11px;
+    color: var(--st-text-2);
+    background: transparent;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+
+    &:hover { color: var(--st-brand); background: color-mix(in srgb, var(--st-brand) 12%, transparent); }
+    mat-icon { width: 20px; height: 20px; font-size: 20px; line-height: 20px; }
+  }
+
+  // Aviso pequeño bajo un campo (reglas de contraseña)
+  .rf-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0 4px;
+    font-size: 12.5px;
+    color: var(--st-danger);
+
+    &.is-ok { color: #10b981; }
+    mat-icon { width: 16px; height: 16px; font-size: 16px; line-height: 16px; }
+  }
+
+  .rf-label {
+    display: block;
+    margin: 0 0 8px 4px;
+    font-size: 12px;
+    color: var(--st-muted);
+  }
+
+  // Permisos dentro de un paso: sin tarjeta propia
+  .rf-step .perm-wrapper.rf-perms {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+
+    .rf-perms__sub { font-size: 13px; color: var(--st-text-2); }
+    .perm-modules-scroll { max-height: none; overflow: visible; }
+  }
+
+  // Foto en el resumen
+  img.rf-summary__logo--img {
+    object-fit: cover;
+    padding: 0;
+  }
+}

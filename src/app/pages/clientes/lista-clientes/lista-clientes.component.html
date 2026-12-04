@@ -1,4 +1,4 @@
-<div [@routeAnimation] class="card card--panel perm-wrapper inm-lista">
+<div [@routeAnimation] class="card card--panel perm-wrapper inm-lista rl">
     <header class="perm-head" role="region" aria-label="Sección: Clientes">
         <div class="perm-head__icon" aria-hidden="true">
             <mat-icon>contacts</mat-icon>
@@ -17,20 +17,19 @@
         <div class="d-flex flex-wrap gap-10 justify-content-end w-100 inm-lista__toolbar">
             <div *appHasPermission="'3'">
                 <button (click)="agregarCliente()" mat-flat-button class="bg-secondary">
-                    <i class="fa fa-plus"></i> Agregar
+                    <mat-icon>add</mat-icon> Agregar
                 </button>
             </div>
             <button (click)="limpiarCampos()" mat-flat-button class="bg-success">
-                <i class="fa fa-eraser"></i>
-                Limpiar
+                <mat-icon>cleaning_services</mat-icon> Limpiar
             </button>
             <button (click)="toggleExpandGroups()" mat-flat-button class="bg-warn">
-                <i [class]="autoExpandAllGroups ? 'fa fa-expand' : 'fa fa-compress'" aria-hidden="true"></i>
+                <mat-icon>{{ autoExpandAllGroups ? 'unfold_less' : 'unfold_more' }}</mat-icon>
                 {{ autoExpandAllGroups ? ' Contraer Grupos' : ' Expandir Grupos' }}
             </button>
         </div>
         <div class="mt-3">
-            <dx-data-grid #gridContainer id="gridContainer" class="inm-data-grid inm-data-grid--master-ops" [columnHidingEnabled]="true"
+            <dx-data-grid #gridContainer id="gridContainer" class="inm-data-grid" [columnHidingEnabled]="true"
                 [hoverStateEnabled]="false" [showBorders]="true" [showColumnLines]="false" [showRowLines]="true"
                 [rowAlternationEnabled]="true" [dataSource]="listaClientes" [keyExpr]="'id'" [width]="'100%'"
                 [remoteOperations]="{ paging: true }" [paging]="{ pageSize: pageSize }"
@@ -40,9 +39,8 @@
                 showInfo: true,
                 infoText: 'Página {0} de {1}',
                 visible: true
-                }" (onPageIndexChanged)=" onPageIndexChanged($event)"
-                (onOptionChanged)="onGridOptionChanged($event)"
-                (onRowClick)="onMasterRowClick($event)">
+                }" (onPageIndexChanged)=" onPageIndexChanged($event)" (onCellPrepared)="marcarSinRegistro($event)"
+                (onOptionChanged)="onGridOptionChanged($event)">
                 <dxo-search-panel [visible]="true" [width]="240" placeholder="Buscar cliente, RFC, socio, documento..."></dxo-search-panel>
                 <dxo-group-panel [emptyPanelText]="mensajeAgrupar" [visible]="true"></dxo-group-panel>
                 <dxo-filter-row [visible]="showFilterRow"></dxo-filter-row>
@@ -57,32 +55,8 @@
                     alignment="center">
                     <dxo-header-filter [allowSearch]="true"></dxo-header-filter>
                 </dxi-column>
-                <div *dxTemplate="let data of 'imagen'" class="inm-lista-logo" style="text-align: center;">
-                    <img
-                        *ngIf="data.value && esLogotipoImagen(data.value)"
-                        class="inm-lista-logo__img"
-                        style="max-width: 100px;"
-                        [src]="data.value"
-                        [attr.alt]="'Logotipo de ' + (data.data.NombreCompleto || 'cliente')"
-                        loading="lazy"
-                    />
-                    <a
-                        *ngIf="data.value && !esLogotipoImagen(data.value)"
-                        class="inm-lista-logo__link"
-                        [href]="data.value"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Ver logotipo"
-                    >
-                        <i class="fa fa-file-o" aria-hidden="true"></i>
-                    </a>
-                    <img
-                        *ngIf="!data.value"
-                        class="inm-lista-logo__img inm-lista-logo__img--placeholder"
-                        style="max-width: 100px;"
-                        [src]="urlLogotipoPorDefecto"
-                        alt=""
-                    />
+                <div *dxTemplate="let data of 'imagen'">
+                    <img style="max-width: 100px;" [src]="logoCliente(data.value)" alt="Logotipo" (error)="$any($event.target).src = urlLogotipoPorDefecto" />
                 </div>
                 <dxi-column caption="Resumen" cellTemplate="chipsTpl" [width]="240" alignment="center"
                     [allowSorting]="false" [allowFiltering]="false" [visible]="false">
@@ -90,6 +64,7 @@
                 <dxi-column dataField="numArchivos" caption="Documentos" [visible]="false"></dxi-column>
                 <dxi-column dataField="numSocios" caption="Socios" [visible]="false"></dxi-column>
                 <dxi-column dataField="NombreCompleto" caption="Cliente" cellTemplate="clienteTpl" alignment="center" [width]="220" [allowFiltering]="true"></dxi-column>
+                <dxi-column caption="Documentos" cellTemplate="docsTpl" alignment="left" [minWidth]="280" [allowSorting]="false"></dxi-column>
                 <dxi-column dataField="telefono" caption="Teléfono" alignment="center" dataType="string"></dxi-column>
                 <dxi-column dataField="rfc" caption="RFC" alignment="center" dataType="string"></dxi-column>
                 <dxi-column dataField="correo" caption="Correo Electrónico" alignment="center" dataType="string"></dxi-column>
@@ -118,6 +93,25 @@
                         </div> -->
                         <span class="inm-row-card__title">{{ cell.data.NombreCompleto }}</span>
                     </div>
+                </div>
+                <div *dxTemplate="let cell of 'docsTpl'">
+                    @if (archivosDe(cell.data); as docs) {
+                        @if (docs.length) {
+                            <ul class="cl-dl">
+                                @for (a of docs; track a.url) {
+                                    <li>
+                                        <button type="button" class="cl-dl__row" [class.cl-dl__row--img]="esImagenUrl(a.url)" [title]="'Ver ' + a.nombre"
+                                            (click)="verDocumento(a, cell.data); $event.stopPropagation()">
+                                            <mat-icon class="cl-dl__ic">{{ esImagenUrl(a.url) ? 'image' : 'picture_as_pdf' }}</mat-icon>
+                                            <span class="cl-dl__name">{{ a.nombre }}</span>
+                                        </button>
+                                    </li>
+                                }
+                            </ul>
+                        } @else {
+                            <span class="st-sin-registro">Sin registro</span>
+                        }
+                    }
                 </div>
                 <div *dxTemplate="let cell of 'chipsTpl'">
                     <div class="inm-row-chips">
@@ -150,11 +144,9 @@
                         }
                     </div>
                 </div>
-                <div *dxTemplate="let row of 'detail'" class="inm-master-detail">
-                    <app-lista-clientes-detalle [row]="row.data"></app-lista-clientes-detalle>
-                </div>
-                <dxo-master-detail [enabled]="true" template="detail"></dxo-master-detail>
             </dx-data-grid>
         </div>
     </div>
 </div>
+
+<app-documento-preview #docPreview eyebrow="Documento Del Cliente"></app-documento-preview>

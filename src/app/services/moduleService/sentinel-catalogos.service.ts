@@ -206,3 +206,81 @@ export class SesionesService {
     return this.http.delete(`${this.base}/${id}`);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/*  Entrega De Turno (relevo con novedades)                           */
+/* ------------------------------------------------------------------ */
+export interface EntregaTurno {
+  id: number;
+  fecha?: string;
+  idGuardiaSaliente: number;
+  guardiaSaliente?: string;
+  idGuardiaEntrante: number;
+  guardiaEntrante?: string;
+  idTurno: number;
+  turno?: string;
+  zona: string;
+  novedades: string;
+  pendientes?: string;
+  equipoEntregado?: string;
+  incidenciasAbiertas?: number;
+  estado: 'Entregado' | 'Recibido' | 'Con Observaciones';
+  estatus: number;
+}
+
+@Injectable({ providedIn: 'root' })
+export class EntregasTurnoService extends CrudApi<EntregaTurno> {
+  constructor(http: HttpClient) {
+    super(http, 'entregas-turno');
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mensajes supervisor ↔ guardia                                     */
+/* ------------------------------------------------------------------ */
+export interface Conversacion {
+  idUsuario: number;
+  nombre: string;
+  rol?: string;
+  zona?: string;
+  ultimoMensaje?: string;
+  fechaUltimo?: string;
+  noLeidos?: number;
+  enLinea?: boolean;
+}
+
+export interface Mensaje {
+  id: number | string;
+  idRemitente: number;
+  idDestinatario: number | null;
+  texto: string;
+  fecha: string;
+  leido?: boolean;
+  /** true cuando lo envió quien consulta. */
+  propio?: boolean;
+  prioridad?: 'Normal' | 'Urgente';
+}
+
+@Injectable({ providedIn: 'root' })
+export class MensajesService {
+  private base = `${environment.API_SECURITY}/mensajes`;
+
+  constructor(private http: HttpClient) {}
+
+  conversaciones(): Observable<Conversacion[]> {
+    return this.http.get(`${this.base}/conversaciones`).pipe(map(extraerFilas));
+  }
+
+  conversacion(idUsuario: number): Observable<Mensaje[]> {
+    return this.http.get(`${this.base}/conversacion/${idUsuario}`).pipe(map(extraerFilas));
+  }
+
+  /** idDestinatario null = aviso general a todos los guardias del cliente. */
+  enviar(data: { idDestinatario: number | null; texto: string; prioridad?: 'Normal' | 'Urgente' }): Observable<any> {
+    return this.http.post(this.base, data);
+  }
+
+  marcarLeidos(idUsuario: number): Observable<any> {
+    return this.http.patch(`${this.base}/leidos/${idUsuario}`, {});
+  }
+}

@@ -32,7 +32,7 @@ export class TurnosComponent {
       singular: 'Turno',
       descripcion: 'Horarios de servicio, días y tolerancia de entrada para la plantilla de guardias.',
       icono: 'clock-hour-8',
-      hub: 'Gestión',
+      hub: 'Operación',
       color: '#f472b6',
       api,
       kpis: (f) => [

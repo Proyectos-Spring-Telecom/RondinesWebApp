@@ -1,3 +1,4 @@
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -18,6 +19,7 @@ import {
   urlOCadenaDeArchivoApi,
 } from '../clientes-list.mapper';
 import Swal from 'sweetalert2';
+import { CampoFaltante, alertaCamposFaltantes } from 'src/app/shared/sentinel/st-faltantes';
 
 /** Línea base de socios al abrir edición (detectar cambios y no enviar `socios` si no hubo toques). */
 type SocioEdicionSnapshot = {
@@ -76,7 +78,8 @@ export class AgregarClienteComponent implements OnInit {
   @ViewChild('docPreview') docPreview?: DocumentoPreviewComponent;
 
   constructor(
-    private fb: FormBuilder,
+        private sanitizer: DomSanitizer,
+private fb: FormBuilder,
     private clieService: ClientesService,
     private activatedRouted: ActivatedRoute,
     private route: Router,
@@ -305,6 +308,48 @@ export class AgregarClienteComponent implements OnInit {
 
     this.syncSociosEdicionSnapshotsDesdeFormulario();
     this.cdr.markForCheck();
+  }
+
+  // ------------------------------------------------------------------
+  //  Vista previa de documentos (archivo local o URL del API)
+  // ------------------------------------------------------------------
+  private blobUrls = new Map<File, string>();
+  private urlsSeguras = new Map<string, SafeResourceUrl>();
+
+  archivoUrl(ctrl: string): string | null {
+    const v = this.clienteForm?.get(ctrl)?.value;
+    if (typeof v === 'string' && v.trim() && v.trim() !== 'null') return v.trim();
+    if (v instanceof File) {
+      if (!this.blobUrls.has(v)) this.blobUrls.set(v, URL.createObjectURL(v));
+      return this.blobUrls.get(v)!;
+    }
+    return null;
+  }
+
+  esImagenCtrl(ctrl: string): boolean {
+    const v = this.clienteForm?.get(ctrl)?.value;
+    if (v instanceof File) return v.type.startsWith('image/');
+    return /\.(png|jpe?g|gif|webp|jfif)(\?|$|#)/i.test(String(v ?? ''));
+  }
+
+  nombreArchivo(ctrl: string): string {
+    const v = this.clienteForm?.get(ctrl)?.value;
+    if (v instanceof File) return v.name;
+    const s = String(v ?? '');
+    return decodeURIComponent(s.split('?')[0].split('/').pop() || 'Archivo');
+  }
+
+  urlSegura(url: string): SafeResourceUrl {
+    const u = url.startsWith('blob:') ? url : url + '#toolbar=0&navpanes=0&view=FitH';
+    if (!this.urlsSeguras.has(u)) this.urlsSeguras.set(u, this.sanitizer.bypassSecurityTrustResourceUrl(u));
+    return this.urlsSeguras.get(u)!;
+  }
+
+  verArchivo(ctrl: string, titulo: string): void {
+    const url = this.archivoUrl(ctrl);
+    if (!url) return;
+    const subtitulo = String(this.clienteForm.get('nombre')?.value ?? '').trim();
+    this.docPreview?.abrir(url, titulo, subtitulo, this.esImagenCtrl(ctrl));
   }
 
   verArchivoRemoto(url: string | null | undefined, titulo: string): void {
@@ -1036,37 +1081,93 @@ export class AgregarClienteComponent implements OnInit {
     this.submitButton = esActualizar ? 'Actualizar' : 'Guardar';
     this.loading = false;
 
-    const camposFaltantes = this.recolectarCamposInvalidosCliente();
-    const lista = camposFaltantes.length
-      ? camposFaltantes
-          .map(
-            (campo, index) => `
-      <div style="padding:8px 12px;border-left:4px solid #d9534f;background:#caa8a8;text-align:center;margin-bottom:8px;border-radius:4px;">
-        <strong style="color:#b02a37;">${index + 1}. ${campo}</strong>
-      </div>
-    `,
-          )
-          .join('')
-      : `
-      <div style="padding:8px 12px;border-left:4px solid #d9534f;background:#caa8a8;text-align:center;margin-bottom:8px;border-radius:4px;">
-        <strong style="color:#b02a37;">Revise los campos marcados en el formulario.</strong>
-      </div>`;
+    const secciones: Record<string, [string, string]> = {
+      tipoPersona: ['Datos Fiscales', 'account_balance'],
+      rfc: ['Datos Fiscales', 'receipt_long'],
+      idPadre: ['Datos Fiscales', 'business'],
+      nombre: ['Datos Fiscales', 'person'],
+      apellidoPaterno: ['Datos Fiscales', 'badge'],
+      apellidoMaterno: ['Datos Fiscales', 'badge'],
+      telefono: ['Contacto', 'call'],
+      correo: ['Contacto', 'mail'],
+      sitioWeb: ['Contacto', 'language'],
+      nombreEncargado: ['Representante Legal', 'supervisor_account'],
+      telefonoEncargado: ['Representante Legal', 'call'],
+      correoEncargado: ['Representante Legal', 'alternate_email'],
+      calle: ['Domicilio Fiscal', 'signpost'],
+      numeroExterior: ['Domicilio Fiscal', 'tag'],
+      numeroInterior: ['Domicilio Fiscal', 'door_front'],
+      colonia: ['Domicilio Fiscal', 'holiday_village'],
+      cp: ['Domicilio Fiscal', 'markunread_mailbox'],
+      entreCalles: ['Domicilio Fiscal', 'alt_route'],
+      municipio: ['Domicilio Fiscal', 'location_city'],
+      estado: ['Domicilio Fiscal', 'map'],
+    };
 
-    Swal.fire({
-      color: '#ffffff',
-      background: '#141a21',
-      title: '¡Faltan Campos Obligatorios!',
-      html: `
-        <p style="text-align:center;font-size:15px;margin-bottom:16px;color:white">
-          Los siguientes <strong>campos obligatorios</strong> están vacíos.<br>
-          Por favor complétalos antes de continuar:
-        </p>
-        <div style="max-height:350px;overflow-y:auto;">${lista}</div>
-      `,
-      icon: 'error',
-      confirmButtonText: 'Entendido',
-      customClass: { popup: 'swal2-padding swal2-border' },
+    const faltantes: CampoFaltante[] = [];
+    Object.entries(this.clienteForm.controls).forEach(([key, ctrl]) => {
+      if (key === 'socios' || ctrl.disabled || !ctrl.invalid) return;
+      const etiqueta = this.mensajeCampoInvalido(key, ctrl);
+      if (!etiqueta) return;
+      const sec = secciones[key];
+      faltantes.push(
+        sec
+          ? { etiqueta, seccion: sec[0], icono: sec[1], selector: '#' + key }
+          : { etiqueta, seccion: 'Documentos', icono: 'description', selector: '.docs-hero' },
+      );
     });
+
+    // Socios: se toman los mensajes ya armados para cada socio
+    this.recolectarCamposInvalidosCliente()
+      .filter((m) => /Socio \d+/.test(m))
+      .forEach((m) => faltantes.push({ etiqueta: m, seccion: 'Socios', icono: 'groups', selector: '.socios-section' }));
+
+    if (!faltantes.length) {
+      faltantes.push({ etiqueta: 'Revisa los campos marcados', seccion: 'Formulario', icono: 'error', selector: '.rf-steps' });
+    }
+
+    alertaCamposFaltantes(faltantes, {
+      mensaje: 'Para guardar el cliente completa estos datos. Presiona uno para ir directo a él.',
+    });
+  }
+
+  // ------------------------------------------------------------------
+  //  Apoyo visual del formulario
+  // ------------------------------------------------------------------
+  invalido(n: string): boolean {
+    const c = this.clienteForm?.get(n);
+    return !!c && c.invalid && (c.touched || c.dirty);
+  }
+
+  val(n: string): any {
+    return this.clienteForm?.get(n)?.value;
+  }
+
+  get nombreCompleto(): string {
+    return [this.val('nombre'), this.val('apellidoPaterno'), this.val('apellidoMaterno')]
+      .map((x) => String(x ?? '').trim())
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  get pasos(): { texto: string; ok: boolean }[] {
+    const lleno = (n: string) => String(this.val(n) ?? '').trim() !== '';
+    const ok = (n: string) => lleno(n) && !!this.clienteForm?.get(n)?.valid;
+    return [
+      { texto: 'Tipo De Persona', ok: this.tipoPersonaSeleccionada() },
+      { texto: 'RFC', ok: ok('rfc') },
+      { texto: this.esPersonaMoral() ? 'Razón Social' : 'Nombre', ok: ok('nombre') && (this.esPersonaMoral() || ok('apellidoPaterno')) },
+      { texto: 'Contacto', ok: ok('telefono') || ok('correo') },
+      { texto: 'Domicilio', ok: lleno('calle') && lleno('cp') },
+    ];
+  }
+
+  get pasosListos(): number {
+    return this.pasos.filter((p) => p.ok).length;
+  }
+
+  get avance(): number {
+    return Math.round((this.pasosListos / this.pasos.length) * 100);
   }
 
   agregar() {

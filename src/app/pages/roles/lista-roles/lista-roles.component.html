@@ -1,4 +1,4 @@
-<div [@routeAnimation] class="card card--panel perm-wrapper">
+<div [@routeAnimation] class="card card--panel perm-wrapper rl">
     <header class="perm-head" role="region" aria-label="Sección: Roles">
         <div class="perm-head__icon" aria-hidden="true">
             <mat-icon>admin_panel_settings</mat-icon>
@@ -10,7 +10,7 @@
         </div>
 
         <nav class="perm-head__crumbs" aria-label="Ruta">
-            <span class="crumb">Administración</span>
+            <span class="crumb">Gestión</span>
             <span class="sep">/</span>
             <span class="crumb active">Roles</span>
         </nav>
@@ -18,14 +18,13 @@
 
     <div class="surface">
         <div class="d-flex flex-wrap gap-10 justify-content-end w-100">
-            <div *appHasPermission="'30'">
+            <div>
                 <button (click)="agregarRol()" mat-flat-button class="bg-secondary">
-                    <i class="fa fa-plus"></i> Agregar</button>
+                    <mat-icon>add</mat-icon> Agregar</button>
             </div>
-            <button (click)="limpiarCampos()" mat-flat-button class="bg-success"><i class="fa fa-eraser"></i>
-                Limpiar</button>
+            <button (click)="limpiarCampos()" mat-flat-button class="bg-success"><mat-icon>cleaning_services</mat-icon> Limpiar</button>
             <button (click)="toggleExpandGroups()" mat-flat-button class="bg-warn">
-                <i [class]="autoExpandAllGroups ? 'fa fa-expand' : 'fa fa-compress'" aria-hidden="true"></i>
+                <mat-icon>{{ autoExpandAllGroups ? 'unfold_less' : 'unfold_more' }}</mat-icon>
                 {{ autoExpandAllGroups ? ' Contraer Grupos' : ' Expandir Grupos' }}
             </button>
         </div>
@@ -50,7 +49,7 @@
                 <dxo-filter-row [visible]="showFilterRow"></dxo-filter-row>
                 <dxo-header-filter [visible]="showHeaderFilter"></dxo-header-filter>
                 <dxo-grouping #expand [autoExpandAll]="autoExpandAllGroups"></dxo-grouping>
-                <dxi-column caption="Acciones" cellTemplate="acciones" alignment="center" *appHasPermission="['31', '33']" [width]="180"></dxi-column>
+                <dxi-column caption="Acciones" cellTemplate="acciones" alignment="center" [width]="180"></dxi-column>
                 <dxi-column dataField="nombre" caption="Nombre" alignment="center" dataType="string"></dxi-column>
                 <dxi-column dataField="descripcion" caption="Descripción" alignment="center"
                     dataType="string"></dxi-column>
@@ -64,13 +63,13 @@
                     </div>
                 </dxi-column>
                 <div *dxTemplate="let row of 'acciones'" class="st-acts">
-                    <div *appHasPermission="'31'">
+                    <div>
                         <button valueExpr="id" id="actualizarButton" type="button" class="btnAcciones st-act st-act--edit" title="Editar" aria-label="Editar"
                             (click)="actualizarRol(row.data.id)">
                             <mat-icon class="st-act__ic">edit_square</mat-icon><span class="st-act__lbl">Editar</span>
                         </button>
                     </div>
-                    <div *appHasPermission="'33'">
+                    <div>
                         @if (row.data.estatus === 0) {
                         <button id="pinButton" type="button" class="btnAcciones st-act st-act--on" title="Activar" aria-label="Activar" (click)="activar(row.data)">
                             <mat-icon class="st-act__ic">toggle_on</mat-icon><span class="st-act__lbl">Activar</span>

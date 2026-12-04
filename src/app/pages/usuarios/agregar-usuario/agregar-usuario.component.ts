@@ -8,6 +8,7 @@ import { ModulosService } from 'src/app/services/moduleService/modulos.service';
 import { RolesService } from 'src/app/services/moduleService/roles.service';
 import { UsuariosService } from 'src/app/services/moduleService/usuario.service';
 import Swal from 'sweetalert2';
+import { CampoFaltante, alertaCamposFaltantes } from 'src/app/shared/sentinel/st-faltantes';
 
 @Component({
   selector: 'app-agregar-usuario',
@@ -182,7 +183,6 @@ export class AgregarUsuarioComponent implements OnInit {
         idRol: [null, [Validators.required]],
         emailConfirmado: [0, [Validators.required]],
         estatus: [1, [Validators.required]],
-        idCliente: [null],
         permisosIds: this.fb.control<number[]>([]),
       },
       { validators: this.passwordsMatchValidator }
@@ -361,7 +361,6 @@ const permisosAsignadosIds: number[] = Array.from(
           emailConfirmado: Number(u?.emailConfirmado ?? 0),
           estatus: Number(u?.estatus ?? 1),
           idRol: u?.idRol != null ? Number(u.idRol) : null,
-          idCliente: u?.idCliente != null ? Number(u.idCliente) : null,
         });
       });
   }
@@ -399,6 +398,146 @@ const permisosAsignadosIds: number[] = Array.from(
 
   myFunctionPasswordCurrent() {
     this.type = this.type === 'password' ? 'text' : 'password';
+  }
+
+  // ------------------------------------------------------------------
+  //  Apoyo visual del formulario
+  // ------------------------------------------------------------------
+  invalido(n: string): boolean {
+    const c = this.usuarioForm?.get(n);
+    return !!c && c.invalid && (c.touched || c.dirty);
+  }
+
+  val(n: string): any {
+    return this.usuarioForm?.get(n)?.value;
+  }
+
+  // ---------------------------------------------- Contraseña: fortaleza
+  get reglasPwd(): { texto: string; ok: boolean; icono: string }[] {
+    const v = this.pwdValue || '';
+    return [
+      { texto: 'Mayúscula Y Minúscula', ok: /[A-Z]/.test(v) && /[a-z]/.test(v), icono: 'text_fields' },
+      { texto: 'Al Menos Un Número', ok: /\d/.test(v), icono: 'pin' },
+      { texto: 'Un Símbolo (#?!&)', ok: /[^A-Za-z0-9]/.test(v), icono: 'tag' },
+      { texto: 'De 7 A 15 Caracteres', ok: v.length > 6 && v.length < 16, icono: 'straighten' },
+    ];
+  }
+
+  get fuerzaPwd(): number {
+    return this.reglasPwd.filter((r) => r.ok).length;
+  }
+
+  get nivelPwd(): string {
+    if (!this.pwdValue) return 'Escribe Una Contraseña';
+    return ['Muy Débil', 'Débil', 'Regular', 'Buena', 'Segura'][this.fuerzaPwd];
+  }
+
+  get colorPwd(): string {
+    if (!this.pwdValue) return '#64748b';
+    return ['#ef4444', '#ef4444', '#f59e0b', '#0ea5e9', '#10b981'][this.fuerzaPwd];
+  }
+
+  // ---------------------------------------------- Permisos
+  moduloActivo: any = null;
+  filtroPermiso = '';
+
+  get moduloSel(): any {
+    const l = this.listaModulos || [];
+    return l.includes(this.moduloActivo) ? this.moduloActivo : l[0] ?? null;
+  }
+
+  get totalPermisos(): number {
+    return (this.listaModulos || []).reduce((a: number, m: any) => a + (m.permisos?.length || 0), 0);
+  }
+
+  get pctPermisos(): number {
+    return this.totalPermisos ? Math.round((this.permisosSeleccionadosIds.length / this.totalPermisos) * 100) : 0;
+  }
+
+  get modulosConPermisos(): number {
+    return (this.listaModulos || []).filter((m: any) => this.asignadosModulo(m) > 0).length;
+  }
+
+  asignadosModulo(m: any): number {
+    return (m?.permisos || []).filter((p: any) => !!p.asignado).length;
+  }
+
+  pctModulo(m: any): number {
+    const n = m?.permisos?.length || 0;
+    return n ? (this.asignadosModulo(m) / n) * 100 : 0;
+  }
+
+  permisosVisibles(m: any): any[] {
+    const q = this.filtroPermiso.trim().toLowerCase();
+    const l = m?.permisos || [];
+    return q ? l.filter((p: any) => `${p.nombre} ${p.descripcion ?? ''}`.toLowerCase().includes(q)) : l;
+  }
+
+  marcarPermiso(m: any, p: any, valor: boolean): void {
+    this.onPermChange(m, p, { target: { checked: valor } } as any);
+  }
+
+  marcarModulo(m: any, valor: boolean): void {
+    this.onModuleToggle(m, { target: { checked: valor } } as any);
+  }
+
+  marcarTodos(valor: boolean): void {
+    (this.listaModulos || []).forEach((m: any) => this.marcarModulo(m, valor));
+  }
+
+  get nombreCompleto(): string {
+    return [this.val('nombre'), this.val('apellidoPaterno'), this.val('apellidoMaterno')].map((x) => String(x ?? '').trim()).filter(Boolean).join(' ');
+  }
+
+  get nombreRol(): string {
+    const id = this.val('idRol');
+    return (this.listaRoles || []).find((r: any) => r.id === id)?.nombre || '';
+  }
+
+  get pasos(): { texto: string; ok: boolean }[] {
+    const ok = (n: string) => !!this.usuarioForm?.get(n)?.valid && String(this.val(n) ?? '').trim() !== '';
+    const pwdOk = !this.inputContrasena || (ok('passwordHash') && !this.usuarioForm.hasError('passwordMismatch'));
+    return [
+      { texto: 'Nombre', ok: ok('nombre') && ok('apellidoPaterno') },
+      { texto: 'Correo', ok: ok('userName') },
+      { texto: 'Teléfono', ok: ok('telefono') },
+      { texto: 'Rol', ok: this.val('idRol') != null },
+      { texto: 'Contraseña', ok: pwdOk },
+      { texto: 'Permisos', ok: this.permisosSeleccionadosIds.length > 0 },
+    ];
+  }
+
+  get pasosListos(): number {
+    return this.pasos.filter((p) => p.ok).length;
+  }
+
+  get avance(): number {
+    return Math.round((this.pasosListos / this.pasos.length) * 100);
+  }
+
+  private mostrarFaltantes(): void {
+    const f: CampoFaltante[] = [];
+    const c = (n: string) => this.usuarioForm.get(n);
+    const add = (n: string, etiqueta: string, seccion: string, icono: string, selector: string) => {
+      const e = c(n)?.errors;
+      if (!e) return;
+      f.push({ etiqueta: e['required'] ? etiqueta : etiqueta + ' (Formato Inválido)', seccion, icono, selector });
+    };
+    add('nombre', 'Nombre', 'Datos Personales', 'person', '#usuNombre');
+    add('apellidoPaterno', 'Apellido Paterno', 'Datos Personales', 'badge', '#usuApPaterno');
+    add('userName', 'Correo Electrónico', 'Contacto Y Empleo', 'mail', '#usuCorreo');
+    add('telefono', 'Teléfono', 'Contacto Y Empleo', 'phone', '#usuTelefono');
+    add('idRol', 'Rol', 'Contacto Y Empleo', 'admin_panel_settings', '#usuRol');
+    if (this.inputContrasena) {
+      add('passwordHash', 'Contraseña', 'Acceso E Imagen', 'lock', '#usuPassword');
+      if (this.usuarioForm.hasError('passwordMismatch')) {
+        f.push({ etiqueta: 'Las Contraseñas No Coinciden', seccion: 'Acceso E Imagen', icono: 'lock_reset', selector: '#usuConfirm' });
+      }
+    }
+    if (this.permisosSeleccionadosIds.length === 0) {
+      f.push({ etiqueta: 'Al Menos Un Permiso', seccion: 'Permisos', icono: 'verified_user', selector: '#permisosUsuario' });
+    }
+    alertaCamposFaltantes(f, { mensaje: 'Para guardar el usuario completa estos datos. Presiona uno para ir directo a él.' });
   }
 
   submit() {
@@ -524,7 +663,6 @@ const permisosAsignadosIds: number[] = Array.from(
         ? Number(idCliente)
         : NaN;
     if (Number.isFinite(id) && id > 0) {
-      formData.append('idCliente', String(id));
     }
   }
 
@@ -544,7 +682,6 @@ const permisosAsignadosIds: number[] = Array.from(
     formData.append('telefono', v.telefono || '');
     formData.append('estatus', String(v.estatus ?? 1));
     formData.append('idRol', String(v.idRol));
-    this.appendIdClienteSiAplica(formData, v.idCliente);
 
     this.permisosSeleccionadosIds.forEach((id) =>
       formData.append('permisosIds', id.toString())
@@ -574,7 +711,6 @@ const permisosAsignadosIds: number[] = Array.from(
     formData.append('telefono', v.telefono || '');
     formData.append('estatus', String(v.estatus ?? 1));
     formData.append('idRol', String(v.idRol));
-    this.appendIdClienteSiAplica(formData, v.idCliente);
 
     this.permisosSeleccionadosIds.forEach((id) =>
       formData.append('permisosIds', id.toString())
@@ -615,7 +751,6 @@ const permisosAsignadosIds: number[] = Array.from(
       fotoPerfil: 'Foto De Perfil',
       idRol: 'Rol',
       estatus: 'Estatus',
-      idCliente: 'Cliente',
       permisosIds: 'Permisos',
     };
 
@@ -626,6 +761,8 @@ const permisosAsignadosIds: number[] = Array.from(
         const control = this.usuarioForm.get(key);
         if (control?.errors?.['required']) {
           camposFaltantes.push(etiquetas[key] || key);
+        } else if (control?.errors?.['pattern']) {
+          camposFaltantes.push(`${etiquetas[key] || key} (Formato Inválido)`);
         }
       });
 
@@ -650,20 +787,7 @@ const permisosAsignadosIds: number[] = Array.from(
       this.submitButton = 'Guardar';
       this.loading = false;
 
-      Swal.fire({
-        color: '#ffffff',
-          background: '#141a21',
-        title: '¡Faltan Campos Obligatorios!',
-        html: `
-        <p style="text-align:center;font-size:15px;margin-bottom:16px;color:white">
-          Los siguientes <strong>campos</strong> requieren atención:
-        </p>
-        <div style="max-height:350px;overflow-y:auto;">${lista}</div>
-      `,
-        icon: 'error',
-        confirmButtonText: 'Entendido',
-        customClass: { popup: 'swal2-padding swal2-border' },
-      });
+      this.mostrarFaltantes();
       return;
     }
 
@@ -730,7 +854,6 @@ const permisosAsignadosIds: number[] = Array.from(
       apellidoMaterno: 'Apellido Materno',
       idRol: 'Rol',
       estatus: 'Estatus',
-      idCliente: 'Cliente',
       permisosIds: 'Permisos',
     };
 
@@ -745,6 +868,8 @@ const permisosAsignadosIds: number[] = Array.from(
       const control = this.usuarioForm.get(key);
       if (control?.errors?.['required']) {
         camposFaltantes.push(etiquetas[key] || key);
+      } else if (control?.errors?.['pattern']) {
+        camposFaltantes.push(`${etiquetas[key] || key} (Formato Inválido)`);
       }
     });
 
@@ -759,28 +884,7 @@ const permisosAsignadosIds: number[] = Array.from(
     if (this.usuarioForm.invalid || camposFaltantes.length > 0) {
       this.submitButton = 'Actualizar';
       this.loading = false;
-      Swal.fire({
-        color: '#ffffff',
-          background: '#141a21',
-        title: '¡Faltan Campos Obligatorios!',
-        html: `
-        <p style="text-align: center; font-size: 15px; margin-bottom: 16px; color: white">
-          Los siguientes <strong>campos</strong> requieren atención:
-        </p>
-        <div style="max-height: 350px; overflow-y: auto;">
-          ${camposFaltantes
-            .map(
-              (msg, idx) => `
-            <div style="padding:8px 12px;border-left:4px solid #d9534f;background:#caa8a8;text-align:center;margin-bottom:8px;border-radius:4px;">
-              <strong style="color:#b02a37;">${idx + 1}. ${msg}</strong>
-            </div>`
-            )
-            .join('')}
-        </div>`,
-        icon: 'error',
-        confirmButtonText: 'Entendido',
-        customClass: { popup: 'swal2-padding swal2-border' },
-      });
+      this.mostrarFaltantes();
       return;
     }
 

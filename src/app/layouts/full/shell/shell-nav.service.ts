@@ -1,5 +1,5 @@
 import { Injectable, signal, computed } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { AuthenticationService } from 'src/app/services/auth.service';
 import { NAV_HUBS, NavDestino, NavHub } from './nav-hubs';
@@ -19,6 +19,10 @@ export class ShellNavService {
 
   constructor(private router: Router, private auth: AuthenticationService) {
     this.url.set(this.router.url);
+    // Cierra el menú en cuanto empieza la navegación (no al terminar)
+    this.router.events
+      .pipe(filter((e) => e instanceof NavigationStart))
+      .subscribe(() => this.hubAbierto.set(null));
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e) => {

@@ -51,9 +51,11 @@ export class UsuariosService {
   }
 
   private apiUrl = `${environment.API_SECURITY}/usuarios`;
-  updateEstatus(id: number, estatus: number): Observable<string> {
+  /** Cambia el estatus; en bajas se envía el motivo (PDF: Altas Y Bajas De Usuario). */
+  updateEstatus(id: number, estatus: number, motivo?: string): Observable<string> {
     const url = `${this.apiUrl}/estatus/${id}`;
-    const body = { estatus };
+    const body: any = { estatus };
+    if (motivo) body.motivo = motivo;
     return this.http.patch(url, body, { responseType: 'text' }).pipe(
       catchError(error => throwError(() => error))
     );

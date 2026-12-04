@@ -1,117 +1,163 @@
-<div class="ul-root auth-anim-root" [@authViewAnimation]>
-  <div class="ul-bg auth-anim-bg" aria-hidden="true">
-    <div class="ul-bg__wash"></div>
-    <div class="ul-bg__ring ul-bg__ring--a"></div>
-    <div class="ul-bg__ring ul-bg__ring--b"></div>
-    <div class="ul-bg__ring ul-bg__ring--c"></div>
-    <div class="ul-bg__ring ul-bg__ring--d"></div>
-    <div class="ul-bg__ring ul-bg__ring--e"></div>
-    <div class="ul-bg__stars"></div>
+<div class="ul-root lg auth-anim-root" [@authViewAnimation]>
+  <!-- Fondo -->
+  <div class="lg-bg auth-anim-bg" aria-hidden="true">
+    <div class="lg-bg__grid"></div>
+    <div class="lg-bg__orb lg-bg__orb--a"></div>
+    <div class="lg-bg__orb lg-bg__orb--b"></div>
+    <div class="lg-bg__orb lg-bg__orb--c"></div>
+    <div class="lg-bg__noise"></div>
   </div>
 
-  <main class="ul-main" aria-label="Inicio De Sesión">
-    <section class="ul-scene auth-anim-hero" aria-label="Escena">
-      <div class="ul-scene__stack">
-        <div class="ul-scene__logoWrap" aria-hidden="true">
-          <img
-            src="assets/images/logos/SPRING-VERTICAL.webp"
-            alt=""
-            class="ul-scene__logo"
-            loading="lazy"
-          />
+  <main class="lg-main">
+    <!-- ================= Escena: qué es Rondines ================= -->
+    <section class="lg-hero auth-anim-hero" aria-label="Rondines">
+      <header class="lg-brand">
+        <span class="lg-brand__logo">
+          <img src="assets/images/logos/SPRING-VERTICAL.webp" alt="Spring Telecom" />
+        </span>
+        <span class="lg-brand__txt">
+          <strong>Rondines</strong>
+          <small>Gestión De Seguridad Privada</small>
+        </span>
+        <span class="lg-live"><i></i>Operación En Vivo</span>
+      </header>
+
+      <div class="lg-copy">
+        <span class="lg-eyebrow"><i-tabler name="shield-check" class="icon-16 d-flex"></i-tabler>Plataforma Para Supervisores</span>
+        <h1>Cada Rondín, Cada Punto, <em>Bajo Control.</em></h1>
+        <p>Supervisa a tus guardias en tiempo real: recorridos, puntos de control, incidencias, accesos y alertas de pánico desde un solo lugar.</p>
+      </div>
+
+      <!-- Radar con el recorrido de un rondín -->
+      <div class="lg-radar" aria-hidden="true">
+        <div class="lg-radar__screen">
+          <span class="lg-radar__ring lg-radar__ring--1"></span>
+          <span class="lg-radar__ring lg-radar__ring--2"></span>
+          <span class="lg-radar__ring lg-radar__ring--3"></span>
+          <span class="lg-radar__sweep"></span>
+
+          <svg class="lg-route" viewBox="0 0 300 300">
+            <path id="lgRuta" class="lg-route__path" d="M70 210 L95 110 L170 70 L235 120 L215 215 L130 240 Z" />
+            <path class="lg-route__done" d="M70 210 L95 110 L170 70 L235 120" />
+            <circle class="lg-route__pt is-ok" cx="70" cy="210" r="7" />
+            <circle class="lg-route__pt is-ok" cx="95" cy="110" r="7" />
+            <circle class="lg-route__pt is-ok" cx="170" cy="70" r="7" />
+            <circle class="lg-route__pt is-now" cx="235" cy="120" r="8" />
+            <circle class="lg-route__pt" cx="215" cy="215" r="7" />
+            <circle class="lg-route__pt is-alert" cx="130" cy="240" r="7" />
+            <circle class="lg-route__guard" r="6">
+              <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#lgRuta" />
+              </animateMotion>
+            </circle>
+          </svg>
         </div>
-        <div class="ul-scene__headline">
-          <h1 class="ul-titlecase">Operación De Rondines De Seguridad</h1>
-          <p>
-            Supervisa recorridos, puntos de control y guardias desde un solo lugar.
-          </p>
+
+        <div class="lg-chip lg-chip--a">
+          <span class="lg-chip__ic lg-chip__ic--ok"><i-tabler name="map-pin-check" class="icon-18 d-flex"></i-tabler></span>
+          <span><strong>Punto 4 De 6</strong><small>Rondín Nocturno · Torre A</small></span>
+        </div>
+        <div class="lg-chip lg-chip--b">
+          <span class="lg-chip__ic lg-chip__ic--warn"><i-tabler name="alert-triangle" class="icon-18 d-flex"></i-tabler></span>
+          <span><strong>Puerta Abierta</strong><small>Incidente Menor · Hace 2 Min</small></span>
+        </div>
+        <div class="lg-chip lg-chip--c">
+          <span class="lg-chip__ic lg-chip__ic--brand"><i-tabler name="user-shield" class="icon-18 d-flex"></i-tabler></span>
+          <span><strong>12 Guardias</strong><small>En Turno Ahora</small></span>
         </div>
       </div>
 
-      <div class="ul-floating" aria-hidden="true">
-        <div class="ul-tile">
-          <div class="ul-tile__k ul-titlecase">rondines</div>
-          <div class="ul-tile__v ul-titlecase">seguimiento en tiempo real</div>
-        </div>
-        <div class="ul-tile">
-          <div class="ul-tile__k ul-titlecase">guardias</div>
-          <div class="ul-tile__v ul-titlecase">control de recorridos</div>
-        </div>
-        <div class="ul-tile">
-          <div class="ul-tile__k ul-titlecase">cobertura</div>
-          <div class="ul-tile__v ul-titlecase">puntos de control</div>
-        </div>
-      </div>
+      <ul class="lg-feats">
+        <li><span><i-tabler name="route" class="icon-20 d-flex"></i-tabler></span>Rondines Y Puntos De Control</li>
+        <li><span><i-tabler name="urgent" class="icon-20 d-flex"></i-tabler></span>Botón De Pánico Y Alertas</li>
+        <li><span><i-tabler name="id-badge-2" class="icon-20 d-flex"></i-tabler></span>Control De Accesos</li>
+        <li><span><i-tabler name="notebook" class="icon-20 d-flex"></i-tabler></span>Bitácora Y Entrega De Turno</li>
+      </ul>
     </section>
 
-    <section class="ul-login auth-anim-panel" aria-label="Formulario De Acceso">
-      <div class="ul-card">
-        <div class="ul-card__head">
-          <div class="ul-kicker ul-titlecase">Bienvenido</div>
-          <div class="ul-title ul-titlecase">Iniciar Sesión</div>
-          <div class="ul-subtitle ul-titlecase">ingresa tus credenciales para continuar.</div>
+    <!-- ================= Formulario ================= -->
+    <section class="lg-panel auth-anim-panel" aria-label="Formulario De Acceso">
+      <div class="lg-card ul-card">
+        <!-- Cabecera: emblema con anillos y estado -->
+        <div class="lg-top">
+          <span class="lg-top__clock"><i-tabler name="clock" class="icon-16 d-flex"></i-tabler>{{ hora }}</span>
         </div>
 
-        <form class="ul-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-          <div class="ul-field">
-            <mat-label class="ul-label ul-titlecase">correo</mat-label>
-            <mat-form-field appearance="outline" class="w-100" color="primary">
+        <div class="lg-emblem" aria-hidden="true">
+          <span class="lg-emblem__ring lg-emblem__ring--1"></span>
+          <span class="lg-emblem__ring lg-emblem__ring--2"></span>
+          <span class="lg-emblem__ring lg-emblem__ring--3"></span>
+          <span class="lg-emblem__core"><i-tabler name="fingerprint" class="icon-40 d-flex"></i-tabler></span>
+        </div>
+
+        <div class="lg-card__body">
+          <div class="lg-card__head">
+            <span class="lg-card__kicker">Centro De Supervisión</span>
+            <h2>Iniciar Sesión</h2>
+            <p>Ingresa Tus Credenciales Para Continuar.</p>
+          </div>
+
+          <form class="lg-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="lg-fl" [class.is-err]="invalido('userName')">
+              <span class="lg-fl__ic"><i-tabler name="at" class="icon-20 d-flex"></i-tabler></span>
               <input
-                matInput
+                id="lgUser"
+                type="email"
                 formControlName="userName"
                 autocomplete="username"
                 inputmode="email"
-                placeholder="correo@dominio.com"
+                placeholder=" "
               />
-            </mat-form-field>
-          </div>
+              <label for="lgUser">Correo Electrónico</label>
+              <span class="lg-fl__bar" aria-hidden="true"></span>
+            </div>
+            @if (invalido('userName')) { <small class="lg-msg lg-msg--err"><i-tabler name="alert-circle" class="icon-14 d-flex"></i-tabler>Escribe Un Correo Válido.</small> }
 
-          <div class="ul-field">
-            <mat-label class="ul-label ul-titlecase">contraseña</mat-label>
-            <mat-form-field appearance="outline" class="w-100" color="primary">
+            <div class="lg-fl" [class.is-err]="invalido('password')">
+              <span class="lg-fl__ic"><i-tabler name="key" class="icon-20 d-flex"></i-tabler></span>
               <input
-                matInput
+                id="lgPass"
                 [type]="hidePass ? 'password' : 'text'"
                 formControlName="password"
                 autocomplete="current-password"
-                placeholder="••••••••"
+                placeholder=" "
+                (keyup)="revisarMayus($event)"
               />
+              <label for="lgPass">Contraseña</label>
               <button
-                mat-icon-button
-                matSuffix
                 type="button"
+                class="lg-eye"
                 (click)="hidePass = !hidePass"
-                [attr.aria-label]="hidePass ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                [attr.aria-label]="hidePass ? 'Mostrar Contraseña' : 'Ocultar Contraseña'"
                 [attr.aria-pressed]="!hidePass"
               >
-                <mat-icon>{{ hidePass ? 'visibility' : 'visibility_off' }}</mat-icon>
+                <i-tabler [name]="hidePass ? 'eye' : 'eye-off'" class="icon-20 d-flex"></i-tabler>
               </button>
-            </mat-form-field>
-          </div>
+              <span class="lg-fl__bar" aria-hidden="true"></span>
+            </div>
+            @if (mayus) { <small class="lg-msg lg-msg--warn"><i-tabler name="arrow-big-up-lines" class="icon-14 d-flex"></i-tabler>Bloq Mayús Activado</small> }
+            @if (invalido('password')) { <small class="lg-msg lg-msg--err"><i-tabler name="alert-circle" class="icon-14 d-flex"></i-tabler>Escribe Tu Contraseña.</small> }
 
-          <div class="ul-actions">
+            <div class="lg-row">
+              <span class="lg-secure"><i-tabler name="lock-check" class="icon-16 d-flex"></i-tabler>Conexión Cifrada</span>
+              <a [routerLink]="['/solicitud-cambio-password']" class="lg-link">¿Olvidaste Tu Contraseña?</a>
+            </div>
 
-            <a [routerLink]="['/solicitud-cambio-password']" class="ul-link ul-titlecase">
-              ¿olvidaste tu contraseña?
-            </a>
-          </div>
+            <button type="submit" class="lg-submit" [disabled]="isDisabled" [class.is-loading]="loading">
+              <span class="lg-submit__spin" aria-hidden="true"></span>
+              <span>{{ textLogin }}</span>
+              <span class="lg-submit__go"><i-tabler name="arrow-right" class="icon-18 d-flex"></i-tabler></span>
+              <span class="lg-submit__shine" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
 
-          <button
-            mat-flat-button
-            color="primary"
-            type="submit"
-            [disabled]="isDisabled"
-            class="ul-submit w-100"
-            [class.ul-submit--loading]="loading"
-          >
-            <span class="ul-submit__content">
-              <span class="ul-submit__spinner" aria-hidden="true"></span>
-              <span class="ul-titlecase">{{ textLogin }}</span>
-            </span>
-            <span class="ul-submit__shine" aria-hidden="true"></span>
-          </button>
-        </form>
+        <footer class="lg-card__foot">
+          <span><i-tabler name="shield-lock" class="icon-16 d-flex"></i-tabler>Acceso Exclusivo Para Personal Autorizado</span>
+        </footer>
       </div>
+
+      <p class="lg-copy-foot">© {{ anio }} Spring Telecom · Rondines</p>
     </section>
   </main>
 </div>

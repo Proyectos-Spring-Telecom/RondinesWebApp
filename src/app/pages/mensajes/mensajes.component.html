@@ -1,0 +1,129 @@
+<div class="msg">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Operación · Comunicación</span>
+      <h1 class="st-page-head__title">Mensajes</h1>
+      <p class="st-page-head__sub">Comunicación directa con los guardias en servicio: mensajes individuales, avisos generales y respuestas rápidas.</p>
+    </div>
+  </header>
+
+  <div class="msg-box" [class.has-chat]="activa !== undefined">
+    <!-- ================================================ Conversaciones -->
+    <aside class="msg-list">
+      <div class="msg-list__head">
+        <div class="msg-list__stats">
+          <span><i class="msg-dot"></i>{{ enLinea }} En Línea</span>
+          @if (totalNoLeidos) { <span class="msg-badge">{{ totalNoLeidos }} Sin Leer</span> }
+        </div>
+        <label class="msg-search">
+          <mat-icon>search</mat-icon>
+          <input type="text" [(ngModel)]="filtro" placeholder="Buscar Guardia, Zona…" aria-label="Buscar Conversación" />
+        </label>
+      </div>
+
+      <button type="button" class="msg-conv msg-conv--all" [class.is-active]="activa === null" (click)="abrir(null)">
+        <span class="msg-conv__av"><mat-icon>campaign</mat-icon></span>
+        <span class="msg-conv__txt">
+          <strong>Aviso General</strong>
+          <small>Enviar a todos los guardias</small>
+        </span>
+      </button>
+
+      <div class="msg-list__scroll">
+        @for (c of filtradas; track c.idUsuario) {
+          <button type="button" class="msg-conv" [class.is-active]="activa === c" [class.is-unread]="c.noLeidos" (click)="abrir(c)">
+            <span class="msg-conv__av">
+              {{ iniciales(c.nombre) }}
+              <i class="msg-conv__st" [class.is-on]="c.enLinea"></i>
+            </span>
+            <span class="msg-conv__txt">
+              <strong>{{ c.nombre }}</strong>
+              <small>{{ c.ultimoMensaje || (c.zona ? 'Zona ' + c.zona : c.rol || 'Sin Mensajes') }}</small>
+            </span>
+            <span class="msg-conv__meta">
+              @if (c.fechaUltimo) { <small>{{ hora(c.fechaUltimo) }}</small> }
+              @if (c.noLeidos) { <b>{{ c.noLeidos }}</b> }
+            </span>
+          </button>
+        } @empty {
+          <div class="msg-empty msg-empty--sm">
+            <mat-icon>{{ cargando ? 'hourglass_top' : error ? 'cloud_off' : 'forum' }}</mat-icon>
+            {{ cargando ? 'Cargando…' : error ? 'No Fue Posible Cargar Las Conversaciones' : 'Sin Conversaciones' }}
+          </div>
+        }
+      </div>
+    </aside>
+
+    <!-- ================================================ Conversación -->
+    <section class="msg-chat">
+      @if (activa === undefined) {
+        <div class="msg-empty">
+          <span class="msg-empty__ic"><mat-icon>forum</mat-icon></span>
+          <strong>Elige Una Conversación</strong>
+          <small>Selecciona a un guardia o envía un aviso general a todos.</small>
+        </div>
+      } @else {
+        <header class="msg-chat__head">
+          <button type="button" class="msg-back" (click)="activa = undefined" aria-label="Regresar"><mat-icon>arrow_back</mat-icon></button>
+          @if (activa) {
+            <span class="msg-conv__av">{{ iniciales(activa.nombre) }}<i class="msg-conv__st" [class.is-on]="activa.enLinea"></i></span>
+            <div class="msg-chat__who">
+              <strong>{{ activa.nombre }}</strong>
+              <small>{{ activa.enLinea ? 'En Línea' : 'Desconectado' }}{{ activa.zona ? ' · ' + activa.zona : '' }}</small>
+            </div>
+          } @else {
+            <span class="msg-conv__av msg-conv__av--all"><mat-icon>campaign</mat-icon></span>
+            <div class="msg-chat__who">
+              <strong>Aviso General</strong>
+              <small>Lo reciben todos los guardias en servicio</small>
+            </div>
+          }
+        </header>
+
+        <div class="msg-thread" #hilo>
+          @if (activa === null) {
+            <div class="msg-note"><mat-icon>info</mat-icon>Los avisos generales llegan como notificación a la app de todos los guardias activos.</div>
+          }
+          @for (m of mensajes; track m.id; let i = $index) {
+            @if (nuevoDia(i); as dia) { <div class="msg-day"><span>{{ dia }}</span></div> }
+            <div class="msg-bubble" [class.is-mine]="m.propio" [class.is-urgent]="m.prioridad === 'Urgente'" [class.is-failed]="$any(m).fallo">
+              @if (m.prioridad === 'Urgente') { <span class="msg-bubble__tag"><mat-icon>priority_high</mat-icon>Urgente</span> }
+              <p>{{ m.texto }}</p>
+              <span class="msg-bubble__meta">
+                {{ hora(m.fecha) }}
+                @if (m.propio) {
+                  <mat-icon>{{ $any(m).fallo ? 'error' : m.leido ? 'done_all' : 'done' }}</mat-icon>
+                }
+              </span>
+            </div>
+          } @empty {
+            @if (activa) {
+              <div class="msg-empty msg-empty--sm">
+                <mat-icon>{{ cargandoHilo ? 'hourglass_top' : 'chat_bubble_outline' }}</mat-icon>
+                {{ cargandoHilo ? 'Cargando Mensajes…' : 'Aún No Hay Mensajes, Escribe El Primero' }}
+              </div>
+            }
+          }
+        </div>
+
+        <!-- Respuestas rápidas -->
+        <div class="msg-quick">
+          @for (r of rapidos; track r) {
+            <button type="button" (click)="enviar(r)" [disabled]="enviando">{{ r }}</button>
+          }
+        </div>
+
+        <form class="msg-compose" (ngSubmit)="enviar()">
+          <button type="button" class="msg-urg" [class.is-on]="urgente" (click)="urgente = !urgente" [title]="urgente ? 'Quitar Urgente' : 'Marcar Como Urgente'">
+            <mat-icon>priority_high</mat-icon>
+          </button>
+          <textarea name="texto" [(ngModel)]="texto" rows="1" (keydown)="teclaEnter($event)"
+            [placeholder]="activa ? 'Escribe Un Mensaje…' : 'Escribe El Aviso General…'" aria-label="Mensaje"></textarea>
+          <button type="submit" class="msg-send" [disabled]="!texto.trim() || enviando" aria-label="Enviar">
+            <mat-icon>send</mat-icon>
+          </button>
+        </form>
+      }
+    </section>
+  </div>
+</div>

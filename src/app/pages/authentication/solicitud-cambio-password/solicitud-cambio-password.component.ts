@@ -1,3 +1,5 @@
+import { TablerIconsModule } from 'angular-tabler-icons';
+import { OnDestroy } from '@angular/core';
 import { Component } from '@angular/core';
 import {
   FormBuilder,
@@ -15,12 +17,24 @@ import { authViewAnimation } from '../auth-view.animation';
 
 @Component({
   selector: 'app-solicitud-cambio-password',
-  imports: [RouterModule, MaterialModule, FormsModule, ReactiveFormsModule],
+  imports: [RouterModule, MaterialModule, FormsModule, ReactiveFormsModule, TablerIconsModule],
   templateUrl: './solicitud-cambio-password.component.html',
   styleUrls: ['./solicitud-cambio-password.component.scss'],
   animations: [authViewAnimation],
 })
-export class SolicitudCambioPasswordComponent {
+export class SolicitudCambioPasswordComponent implements OnDestroy {
+  readonly anio = new Date().getFullYear();
+  hora = this.horaActual();
+  private reloj = setInterval(() => (this.hora = this.horaActual()), 15000);
+
+  private horaActual(): string {
+    return new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.reloj);
+  }
+
   form: FormGroup;
   loading = false;
   isDisabled = false;

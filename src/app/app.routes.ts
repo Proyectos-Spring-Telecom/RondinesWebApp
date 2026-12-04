@@ -109,7 +109,7 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./pages/reportes/reportes.module').then((m) => m.ReportesModule),
       },
-      // ---- Módulos Sentinel ----
+      // ---- Módulos Rondines ----
       {
         path: 'puntos-control',
         loadChildren: () =>
@@ -139,6 +139,16 @@ export const routes: Routes = [
         path: 'reportes-operativos',
         loadChildren: () =>
           import('./pages/reportes-operativos/reportes-operativos.component').then((m) => m.ReportesOperativosRoutes),
+      },
+      {
+        path: 'entrega-turno',
+        loadChildren: () =>
+          import('./pages/entrega-turno/entrega-turno.component').then((m) => m.EntregaTurnoRoutes),
+      },
+      {
+        path: 'mensajes',
+        loadChildren: () =>
+          import('./pages/mensajes/mensajes.component').then((m) => m.MensajesRoutes),
       },
       {
         path: 'sesiones',

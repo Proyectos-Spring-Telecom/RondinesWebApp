@@ -1,3 +1,5 @@
+import { DocumentoPreviewComponent } from 'src/app/shared/documento-preview/documento-preview.component';
+import { marcarSinRegistro } from 'src/app/shared/sentinel/st-sin-registro';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxDataGridComponent } from 'devextreme-angular';
@@ -43,7 +45,42 @@ export class ListaClientesComponent implements OnInit {
   public filtroActivo: string = '';
 
   readonly urlLogotipoPorDefecto =
-    'https://inmueblespring.s3.us-east-1.amazonaws.com/imagenes/user.png ';
+    'https://nextspring.s3.us-east-1.amazonaws.com/Imagenes/default.png';
+
+  readonly marcarSinRegistro = marcarSinRegistro;
+
+  @ViewChild('docPreview') docPreview?: DocumentoPreviewComponent;
+
+  /** Archivos del cliente (constancia, comprobante, acta, etc.) ya armados por el mapper. */
+  archivosDe(row: any): { url: string; nombre: string }[] {
+    const l = row?.detalle?.archivos;
+    return Array.isArray(l) ? l : [];
+  }
+
+  esImagenUrl(url: string): boolean {
+    return /\.(png|jpe?g|gif|webp|jfif)(\?|$|#)/i.test(url ?? '');
+  }
+
+  /** Iniciales del documento para el mosaico: "Constancia De Situación Fiscal" → "CSF". */
+  siglas(nombre: string): string {
+    return String(nombre ?? '')
+      .split(/\s+/)
+      .filter((p) => p.length > 2 || /^[A-Z]/.test(p))
+      .filter((p) => !/^(de|del|la|el|los|las|y)$/i.test(p))
+      .map((p) => p[0].toUpperCase())
+      .join('')
+      .slice(0, 3);
+  }
+
+  verDocumento(a: { url: string; nombre: string }, row: any): void {
+    this.docPreview?.abrir(a.url, a.nombre, row?.NombreCompleto || '');
+  }
+
+  /** Logotipo del cliente o la imagen por defecto si llega null, vacío o no es imagen. */
+  logoCliente(v: unknown): string {
+    const url = typeof v === 'string' ? v.trim() : '';
+    return url && url !== 'null' && url !== 'undefined' && this.esLogotipoImagen(url) ? url : this.urlLogotipoPorDefecto;
+  }
 
   esLogotipoImagen(url: string | undefined): boolean {
     return !!url?.trim() && esImagenArchivo(url, 'logotipo');

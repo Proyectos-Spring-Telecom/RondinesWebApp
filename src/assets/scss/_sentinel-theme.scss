@@ -163,7 +163,7 @@ html.light-theme {
   padding: 4px 10px;
   border-radius: var(--st-radius-pill);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
 
@@ -220,7 +220,7 @@ html.light-theme .st-chip {
   border: 1px solid var(--st-border);
   background: var(--st-surface-2);
   color: var(--st-text);
-  font: 600 14px/1 var(--st-font);
+  font: 500 14px/1 var(--st-font);
   cursor: pointer;
   transition: transform .15s var(--st-ease), box-shadow .2s, background .2s;
   text-decoration: none;
@@ -257,7 +257,7 @@ html.light-theme .st-chip {
 
   &__eyebrow {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: .12em;
 
     color: var(--st-brand);
@@ -265,7 +265,7 @@ html.light-theme .st-chip {
 
   &__title {
     margin: 4px 0 0;
-    font: 800 clamp(22px, 3vw, 30px)/1.15 var(--st-font);
+    font: 500 clamp(22px, 3vw, 30px)/1.15 var(--st-font);
     color: var(--st-text);
   }
 
@@ -321,8 +321,8 @@ html.light-theme .st-chip {
     background: color-mix(in srgb, var(--kpi-color, var(--st-brand)) 16%, transparent);
   }
 
-  &__label { margin-top: 14px; font-size: 13px; color: var(--st-text-2); font-weight: 600; }
-  &__value { font: 800 30px/1.1 var(--st-font); margin-top: 4px; }
+  &__label { margin-top: 14px; font-size: 13px; color: var(--st-text-2); font-weight: 500; }
+  &__value { font: 500 30px/1.1 var(--st-font); margin-top: 4px; }
   &__foot { margin-top: 8px; font-size: 12px; color: var(--st-muted); }
 }
 

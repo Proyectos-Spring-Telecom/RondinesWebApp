@@ -1,161 +1,226 @@
-/* Mismo modal que lista-clientes (arrendadores) */
-/* Por encima de modales tipo contract-docs (~10051) para poder abrir un comprobante
-   desde el detalle sin quedar detrás del modal padre. */
-.docs-backdrop {
+// =====================================================================
+//  Vista de documentos (PDF / imagen) en modal
+// =====================================================================
+.dp-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10260;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(circle at 50% 30%, rgba(104, 19, 48, .35), rgba(5, 8, 14, .82) 65%);
+  backdrop-filter: blur(6px);
+  animation: dp-fade .25s ease both;
 }
 
-.docs-modal {
-  width: 100%;
-  max-width: 980px;
-  max-height: 90vh;
-  background: #0e141c;
-  border-radius: 18px;
-  border: 1px solid rgba(130, 160, 255, 0.5);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-  padding: 1.2rem 1.4rem 1rem;
+.dp {
+  --c: #ef4444;
+  position: relative;
+  width: min(1100px, 100%);
+  height: min(88dvh, 900px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, rgba(255, 255, 255, .08));
+  background:
+    radial-gradient(520px 200px at 0% 0%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, #1c252e, #141a21);
+  box-shadow: 0 50px 110px -30px rgba(0, 0, 0, .9), 0 0 0 6px color-mix(in srgb, var(--c) 7%, transparent);
+  color: #eef1f4;
+  animation: dp-in .4s cubic-bezier(.34, 1.3, .64, 1) both;
 
-.docs-modal__header {
-  margin: 0 -0.2rem 0.6rem;
-  padding: 0 0.2rem 0.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.docs-modal__eyebrow {
-  display: block;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  /* */
-  color: #9aa6d8;
-  margin-bottom: 0.1rem;
-}
-
-.docs-modal__title {
-  font-size: 1.05rem;
-  color: #f4f6ff;
-  margin: 0;
-}
-
-.docs-modal__subtitle {
-  font-size: 0.8rem;
-  color: #9ca7c9;
-  margin: 0.15rem 0 0.4rem;
-}
-
-.docs-modal__close {
-  background: none;
-  border: none;
-  color: #c1c7e6;
-  font-size: 1rem;
-  cursor: pointer;
-  padding: 0.15rem 0.3rem;
-  border-radius: 999px;
-  transition: background 0.15s ease-out, color 0.15s ease-out, transform 0.1s ease-out;
-}
-
-.docs-modal__close:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  transform: scale(1.05);
-}
-
-.docs-modal__body {
-  flex: 1;
-  margin-top: 0.3rem;
-  margin-bottom: 0.6rem;
-  overflow: hidden;
-}
-
-.docs-modal__viewer {
-  width: 100%;
-  height: 60vh;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(120, 155, 255, 0.35);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
-}
-
-.docs-modal__viewer iframe {
-  width: 100%;
-  height: 100%;
-}
-
-.docs-modal__viewer--image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(13, 18, 28, 0.95);
-}
-
-.docs-modal__viewer--image img {
-  max-width: 100%;
-  max-height: 60vh;
-  object-fit: contain;
-}
-
-.docs-modal__fallback {
-  width: 100%;
-  min-height: 120px;
-  border-radius: 14px;
-  border: 1px dashed rgba(151, 162, 204, 0.7);
-  background: rgba(13, 18, 28, 0.95);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  color: #c0c7e6;
-  font-size: 0.85rem;
-}
-
-.docs-modal__fallback a {
-  color: #7f9bff;
-  text-decoration: none;
-}
-
-.docs-modal__fallback a:hover {
-  text-decoration: underline;
-}
-
-.docs-modal__footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 0.55rem;
-  margin-top: 0.1rem;
-}
-
-.docs-modal__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  color: #a3b3ff;
-  text-decoration: none;
-}
-
-.docs-modal__link:hover {
-  color: #c3d0ff;
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .docs-modal {
-    max-width: 100%;
-    max-height: 95vh;
-    padding: 0.9rem 0.9rem 0.8rem;
+  // franja superior del color del tipo
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--c), #681330, transparent);
   }
 
-  .docs-modal__viewer {
-    height: 55vh;
+  &--img { --c: #0ea5e9; }
+
+  mat-icon { width: 20px; height: 20px; font-size: 20px; line-height: 20px; }
+
+  // ---------------------------------------------------------- Encabezado
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px 16px;
   }
+
+  &__ic {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 75%, #fff), var(--c));
+    box-shadow: 0 14px 28px -12px var(--c);
+
+    mat-icon { width: 26px; height: 26px; font-size: 26px; line-height: 26px; }
+  }
+
+  &__titles {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__eyebrow { font-size: 12px; color: #e0587f; }
+
+  &__title {
+    margin: 0;
+    font-size: 20px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: rgba(238, 241, 244, .65);
+
+    mat-icon { width: 15px; height: 15px; font-size: 15px; line-height: 15px; }
+  }
+
+  &__type {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    color: #fff;
+    background: color-mix(in srgb, var(--c) 30%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  }
+
+  &__tools { display: flex; gap: 6px; flex-shrink: 0; }
+
+  &__tool {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 12px;
+    color: rgba(238, 241, 244, .8);
+    background: rgba(255, 255, 255, .04);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .15s, border-color .2s;
+
+    &:hover { color: #fff; transform: translateY(-1px); background: #b3264f; border-color: #b3264f; }
+
+    &--close:hover { background: #ef4444; border-color: #ef4444; }
+  }
+
+  // ---------------------------------------------------------- Documento
+  &__body {
+    flex: 1;
+    min-height: 0;
+    padding: 0 22px;
+  }
+
+  &__frame {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: #0b0f14;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), 0 20px 40px -24px rgba(0, 0, 0, .9);
+
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    &--img {
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background:
+        repeating-conic-gradient(rgba(255, 255, 255, .03) 0% 25%, transparent 0% 50%) 0 0 / 24px 24px,
+        #0b0f14;
+
+      img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 12px;
+        box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9);
+      }
+    }
+  }
+
+  &__fallback {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 18px;
+    border: 1px dashed rgba(255, 255, 255, .15);
+    color: rgba(238, 241, 244, .7);
+
+    mat-icon { width: 40px; height: 40px; font-size: 40px; line-height: 40px; color: var(--c); }
+    a { color: #e0587f; }
+  }
+
+  // ---------------------------------------------------------- Acciones
+  &__foot {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 22px 20px;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 13px;
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s, filter .2s, box-shadow .2s;
+
+    &:hover { color: #fff; transform: translateY(-2px); filter: brightness(1.1); }
+
+    &--open { background: linear-gradient(135deg, #8a1a40, #681330); box-shadow: 0 12px 26px -14px #681330; }
+    &--down { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 12px 26px -14px #059669; }
+    &--close { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 12px 26px -14px #dc2626; }
+  }
+}
+
+@keyframes dp-fade { from { opacity: 0; } }
+@keyframes dp-in { from { opacity: 0; transform: translateY(26px) scale(.95); } }
+
+// Celular: modal a pantalla casi completa, sin iconos sueltos en el encabezado
+@media (max-width: 767.98px) {
+  .dp-backdrop { padding: 8px; }
+  .dp { height: 94dvh; border-radius: 20px; }
+  .dp__head { padding: 16px 14px 12px; gap: 10px; }
+  .dp__ic { width: 42px; height: 42px; border-radius: 13px; }
+  .dp__type, .dp__tool:not(.dp__tool--close) { display: none; }
+  .dp__body { padding: 0 10px; }
+  .dp__foot { padding: 12px 10px 14px; }
+  .dp__btn { flex: 1 1 140px; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-backdrop, .dp { animation: none; }
 }

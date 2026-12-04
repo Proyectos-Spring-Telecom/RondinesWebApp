@@ -38,7 +38,7 @@ export function cargarGoogleMaps(): Promise<any> {
   return cargando;
 }
 
-/** Estilo de mapa oscuro acorde al tema Sentinel. */
+/** Estilo de mapa oscuro acorde al tema Rondines. */
 export const ESTILO_MAPA_OSCURO = [
   { elementType: 'geometry', stylers: [{ color: '#1c252e' }] },
   { elementType: 'labels.text.fill', stylers: [{ color: '#8b95b8' }] },

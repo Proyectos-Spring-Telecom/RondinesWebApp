@@ -35,7 +35,7 @@
   border-radius: var(--st-radius-pill);
   border: 0;
   cursor: pointer;
-  font: 700 13px var(--st-font);
+  font: 500 13px var(--st-font);
   color: var(--st-ok);
   background: color-mix(in srgb, var(--st-ok) 14%, transparent);
 
@@ -55,7 +55,7 @@
     height: 32px; padding: 0 14px;
     border: 0; border-radius: var(--st-radius-pill);
     background: transparent; color: var(--st-text-2);
-    font: 700 13px var(--st-font); cursor: pointer;
+    font: 500 13px var(--st-font); cursor: pointer;
     &.is-on { background: var(--st-brand); color: #fff; }
     &:disabled { opacity: .4; cursor: not-allowed; }
   }
@@ -102,7 +102,7 @@
 .mv-note {
   display: flex; align-items: center; gap: 8px;
   padding: 10px 14px; border-radius: 14px;
-  font-size: 13px; font-weight: 600;
+  font-size: 13px; font-weight: 500;
   color: var(--st-warn); background: color-mix(in srgb, var(--st-warn) 12%, transparent);
   code { font-size: 12px; }
   &--in { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 2; }
@@ -138,11 +138,11 @@ html.light-theme .mv-note { color: #b45309; }
   &__head {
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 10px;
-    h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: 800 15px var(--st-font); color: var(--st-text); }
+    h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: 500 15px var(--st-font); color: var(--st-text); }
   }
 }
 
-.mv-link { font-size: 12px; font-weight: 700; color: var(--st-brand); text-decoration: none; }
+.mv-link { font-size: 12px; font-weight: 500; color: var(--st-brand); text-decoration: none; }
 
 .mv-scroll {
   max-height: 330px;
@@ -177,7 +177,7 @@ html.light-theme .mv-note { color: #b45309; }
     width: 38px; height: 38px; flex-shrink: 0;
     border-radius: 50%;
     display: grid; place-items: center;
-    font-size: 12px; font-weight: 800; color: #fff;
+    font-size: 12px; font-weight: 500; color: #fff;
     background: var(--c);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent);
   }
@@ -231,7 +231,7 @@ html.light-theme .mv-note { color: #b45309; }
   display: flex; flex-direction: column; gap: 2px;
   font-family: var(--st-font); color: #141a33; min-width: 160px;
   strong { font-size: 14px; }
-  span { font-size: 12px; font-weight: 600; color: var(--st-brand); }
+  span { font-size: 12px; font-weight: 500; color: var(--st-brand); }
   small { font-size: 11px; color: #5b6482; }
 }
 

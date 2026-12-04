@@ -18,9 +18,10 @@ import { CommandBarComponent } from './shell/command-bar.component';
 import { NavDockComponent } from './shell/nav-dock.component';
 import { CommandPaletteComponent } from './shell/command-palette.component';
 import { ShellNavService } from './shell/shell-nav.service';
+import { InactividadService } from 'src/app/services/inactividad.service';
 
 /**
- * Layout principal "Sentinel": barra de comando flotante arriba, dock de
+ * Layout principal "Rondines": barra de comando flotante arriba, dock de
  * hubs abajo y paleta de comandos (Ctrl/⌘+K). Sustituye al sidebar +
  * header tradicional de la plantilla.
  */
@@ -38,6 +39,8 @@ import { ShellNavService } from './shell/shell-nav.service';
   encapsulation: ViewEncapsulation.None,
 })
 export class FullComponent implements OnInit, AfterViewInit {
+  readonly anio = new Date().getFullYear();
+
   @ViewChild('mainScroll') private mainScroll?: ElementRef<HTMLDivElement>;
 
   get options(): AppSettings {
@@ -50,7 +53,10 @@ export class FullComponent implements OnInit, AfterViewInit {
     private layoutScroll: LayoutScrollService,
     private themeService: ThemeService,
     shellNav: ShellNavService,
+    inactividad: InactividadService,
   ) {
+    // Cierre automático de sesión por inactividad (PDF: Control De Sesiones).
+    inactividad.iniciar();
     // Los permisos pueden cambiar entre sesiones.
     shellNav.invalidar();
     this.aplicarTema();

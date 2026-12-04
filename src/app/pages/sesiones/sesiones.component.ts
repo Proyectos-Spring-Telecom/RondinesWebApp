@@ -94,6 +94,35 @@ export class SesionesComponent implements OnInit {
     return 'muted';
   }
 
+  filtro = '';
+
+  get activasFiltradas(): SesionActiva[] {
+    const q = this.filtro.trim().toLowerCase();
+    if (!q) return this.activas;
+    return this.activas.filter((s: any) => [s.usuario, s.rol, s.ip, s.dispositivo].some((v) => String(v ?? '').toLowerCase().includes(q)));
+  }
+
+  /** Sesiones abiertas desde una computadora (panel web). */
+  get enWeb(): number {
+    return this.activas.filter((s) => this.icono(s.dispositivo) === 'device-laptop').length;
+  }
+
+  get conteoEventos(): { ok: number; fallo: number; otro: number } {
+    const r = { ok: 0, fallo: 0, otro: 0 };
+    this.historial.forEach((h) => {
+      const t = this.tonoEvento(h.evento);
+      if (t === 'ok') r.ok++;
+      else if (t === 'danger') r.fallo++;
+      else r.otro++;
+    });
+    return r;
+  }
+
+  iniciales(nombre: string): string {
+    const p = String(nombre ?? '').trim().split(/\s+/).filter(Boolean);
+    return ((p[0]?.[0] ?? '') + (p[1]?.[0] ?? '')).toUpperCase() || '?';
+  }
+
   icono(d: string): string {
     const s = (d ?? '').toLowerCase();
     if (/watch|reloj/.test(s)) return 'device-watch';

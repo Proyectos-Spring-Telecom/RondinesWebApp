@@ -1,172 +1,198 @@
-<div [@routeAnimation] class="card card--panel perm-wrapper">
-    <header class="perm-head perm-head--left" role="region" aria-label="Sección: Permisos">
-        <div class="perm-head__icon" aria-hidden="true">
-            <mat-icon>supervisor_account</mat-icon>
-        </div>
-        <div class="perm-head__text">
-            <span class="eyebrow">Sección</span>
-            <h2>{{title}}</h2>
-        </div>
-        <nav class="perm-head__crumbs" aria-label="Ruta">
-            <span class="crumb">Administración</span>
-            <span class="sep">/</span>
-            <span class="crumb active">Usuarios</span>
-        </nav>
-    </header>
-    <div class="surface">
-        <section class="perm-form-nc container-fluid py-4">
-            <form [formGroup]="usuarioForm" class="perm-form-body" autocomplete="off" novalidate>
-                <div class="row g-4">
-                    <input type="text" autocomplete="username" tabindex="-1" aria-hidden="true"
-                        style="position:absolute;left:-10000px;opacity:0;width:1px;height:1px;">
-                    <input type="password" autocomplete="new-password" tabindex="-1" aria-hidden="true"
-                        style="position:absolute;left:-10000px;opacity:0;width:1px;height:1px;">
-                    <div class="col-12 col-md-4">
-                        <label for="cliente" class="form-label perm-label">Arrendador</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">business</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-select-box class="st-dx" id="cliente" formControlName="idCliente" label="Selecciona Un Arrendador" labelMode="floating" [dataSource]="listaClientes" valueExpr="id" [displayExpr]="nombreCliente" [searchEnabled]="true" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
-                            </div>
-                        </div>
-                    </div>
+<div class="rf">
+  <header class="st-page-head">
+    <div>
+      <span class="st-page-head__eyebrow">Gestión · Usuarios</span>
+      <h1 class="st-page-head__title">{{ title }}</h1>
+      <p class="st-page-head__sub">Registra al usuario, define su rol y elige qué puede hacer en el sistema.</p>
+    </div>
+  </header>
 
-                    <div class="col-12 col-md-4">
-                        <label for="permNombre" class="form-label perm-label">Nombre</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">person</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="nombre" id="permNombre" label="Ej.: Juan" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+  <form [formGroup]="usuarioForm" class="rf-layout" (ngSubmit)="submit()" autocomplete="off" novalidate>
+    <div class="rf-steps">
+      <section class="rf-step" [class.is-done]="pasos[0].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">1</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>person</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Datos Personales</h2>
+              <p>¿Quién es el usuario?</p>
+            </div>
+          </header>
+          <div class="row g-3">
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('nombre')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>person</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuNombre">Nombre <b>*</b></label>
+                      <dx-text-box formControlName="nombre" id="usuNombre" placeholder="Ej. Juan" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-                    <div class="col-12 col-md-4">
-                        <label for="permClave" class="form-label perm-label">Apellido Paterno</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">badge</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="apellidoPaterno" id="permClave" label="Ej.: Pérez" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('nombre')) { <small class="rf-err">Escribe el nombre.</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('apellidoPaterno')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuApPaterno">Apellido Paterno <b>*</b></label>
+                      <dx-text-box formControlName="apellidoPaterno" id="usuApPaterno" placeholder="Ej. Pérez" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-                    <div class="col-12 col-md-4">
-                        <label for="permClave" class="form-label perm-label">Apellido Materno</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">badge</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="apellidoMaterno" id="permClave" label="Ej.: García" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('apellidoPaterno')) { <small class="rf-err">Escribe el apellido paterno.</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="rf-field" [class.is-invalid]="invalido('apellidoMaterno')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>badge</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuApMaterno">Apellido Materno</label>
+                      <dx-text-box formControlName="apellidoMaterno" id="usuApMaterno" placeholder="Ej. García" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-                    <div class="col-12 col-md-4">
-                        <label for="permCorreo" class="form-label perm-label">Correo Electrónico</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">mail</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" formControlName="userName" id="permCorreo" label="Ej.: juan.perez&#64;empresa.com" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                        <label for="permClave" class="form-label perm-label">Teléfono</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">phone</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-text-box class="st-dx" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" [inputAttr]="{ inputmode: 'numeric' }" formControlName="telefono" id="permClave" label="Ej.: 55 1234 5678" labelMode="floating" stylingMode="outlined"></dx-text-box>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                        <label for="permClave" class="form-label perm-label">Rol</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">admin_panel_settings</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1">
-                                <dx-select-box class="st-dx" id="permClave" formControlName="idRol" label="Selecciona Un Rol" labelMode="floating" [dataSource]="listaRoles" valueExpr="id" displayExpr="nombre" [searchEnabled]="true" noDataText="Sin opciones" stylingMode="outlined"></dx-select-box>
-                            </div>
-                        </div>
-                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
 
-                    <div class="col-12 col-md-4" *ngIf="showInputsId">
-                        <label for="permClave" class="form-label perm-label">Contraseña</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">lock</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1 position-relative">
-                                <dx-text-box class="st-dx" formControlName="passwordHash" id="permClave" name="new-password" (onFocusIn)="onPwdFocus()" (onFocusOut)="onPwdBlur()" (onInput)="onPwdInput($any($event.event))" label="Ej.: ********" labelMode="floating" [inputAttr]="{ autocomplete: 'new-password' }" [mode]="hidePass ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
-                                <button type="button" class="btn btn-link p-0 password-eye"
-                                    (mousedown)="$event.preventDefault()" (click)="hidePass = !hidePass"
-                                    [attr.aria-label]="hidePass ? 'Mostrar contraseña' : 'Ocultar contraseña'">
-                                    <i class="fa" [ngClass]="hidePass ? 'fa-eye' : 'fa-eye-slash'"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="mt-3 password-requirements" *ngIf="showPwdHints">
-                            <ng-container [ngSwitch]="currentRuleKey">
-                                <p *ngSwitchCase="'case'" class="pwd-hint text-danger" [@fadeIn]>
-                                    <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
-                                    <span class="ms-2">Al menos una mayúscula y minúsculas.</span>
-                                </p>
-                                <p *ngSwitchCase="'special'" class="pwd-hint text-danger" [@fadeIn]>
-                                    <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
-                                    <span class="ms-2">Un caracter no alfanumérico (ejemplo: #?!&).</span>
-                                </p>
-                                <p *ngSwitchCase="'number'" class="pwd-hint text-danger" [@fadeIn]>
-                                    <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
-                                    <span class="ms-2">Un número.</span>
-                                </p>
-                                <p *ngSwitchCase="'length'" class="pwd-hint text-danger" [@fadeIn]>
-                                    <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
-                                    <span class="ms-2">La contraseña debe tener más de 6 caracteres y menos de
-                                        16.</span>
-                                </p>
-                                <p *ngSwitchCase="'ok'" class="pwd-hint text-success" [@fadeIn]>
-                                    <i class="fa fa-check-circle" aria-hidden="true"></i>
-                                    <span class="ms-2">Contraseña válida y segura.</span>
-                                </p>
-                            </ng-container>
-                        </div>
+      <section class="rf-step" [class.is-done]="pasos[1].ok && pasos[2].ok && pasos[3].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">2</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>work</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Contacto Y Rol</h2>
+              <p>¿Cómo lo contactamos y qué rol tendrá?</p>
+            </div>
+          </header>
+          <div class="row g-3">
+              <div class="col-12 col-xl-6">
+                <div class="rf-field" [class.is-invalid]="invalido('userName')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>mail</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuCorreo">Correo Electrónico <b>*</b></label>
+                      <dx-text-box formControlName="userName" id="usuCorreo" placeholder="Ej. juan.perez&#64;empresa.com" valueChangeEvent="input" stylingMode="outlined"></dx-text-box>
                     </div>
-                    <div class="col-12 col-md-4" *ngIf="showInputsId">
-                        <label for="permConfirm" class="form-label perm-label">Confirmar Contraseña</label>
-                        <div class="input-group input-group-lg perm-ig">
-                            <span class="input-group-text fw-bold">
-                                <mat-icon aria-hidden="true">lock_reset</mat-icon>
-                            </span>
-                            <div class="st-dx-field flex-grow-1 position-relative">
-                                <dx-text-box class="st-dx" id="permConfirm" formControlName="confirmPassword" (onInput)="onConfirmInput($any($event.event))" (onFocusOut)="onConfirmBlur()" label="Confirmar Contraseña" labelMode="floating" [inputAttr]="{ name: confirmName, autocomplete: 'new-password' }" [mode]="hideConfirm ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
-                                <button type="button" class="btn btn-link p-0 password-eye"
-                                    (mousedown)="$event.preventDefault()" (click)="hideConfirm = !hideConfirm"
-                                    [attr.aria-label]="hideConfirm ? 'Mostrar contraseña' : 'Ocultar contraseña'">
-                                    <i class="fa" [ngClass]="hideConfirm ? 'fa-eye' : 'fa-eye-slash'"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="mt-2" *ngIf="confirmHintVisible">
-                            <p class="pwd-hint" [ngClass]="confirmMatch ? 'text-success' : 'text-danger'" [@fadeIn]>
-                                <i class="fa"
-                                    [ngClass]="confirmMatch ? 'fa-check-circle' : 'fa-exclamation-circle'"></i>
-                                <span class="ms-2">{{ confirmMatch ? 'Las contraseñas son iguales.' : 'Las contraseñas no coinciden.' }}</span>
-                            </p>
-                        </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('userName')) { <small class="rf-err">Escribe un correo válido.</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="rf-field" [class.is-invalid]="invalido('telefono')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>phone</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuTelefono">Teléfono <b>*</b></label>
+                      <dx-text-box formControlName="telefono" id="usuTelefono" placeholder="Ej. 55 1234 5678" valueChangeEvent="input" [maxLength]="10" (onKeyDown)="allowOnlyNumbers($any($event.event))" [inputAttr]="{ inputmode: 'numeric' }" stylingMode="outlined"></dx-text-box>
                     </div>
-                    <div class="col-12 col-md-4 uploader-wrap">
-                        <label for="permConfirm" class="form-label perm-label">Imagen Perfil</label>
-                        <div class="uploader-hero">
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('telefono')) { <small class="rf-err">Escribe el teléfono.</small> }
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="rf-field" [class.is-invalid]="invalido('idRol')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>admin_panel_settings</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuRol">Rol <b>*</b></label>
+                      <dx-select-box formControlName="idRol" id="usuRol" [dataSource]="listaRoles" valueExpr="id" displayExpr="nombre" [searchEnabled]="true" placeholder="Selecciona Un Rol" noDataText="Sin Opciones" stylingMode="outlined"></dx-select-box>
+                    </div>
+                    <mat-icon class="rf-box__ok">check_circle</mat-icon>
+                  </div>
+                  @if (invalido('idRol')) { <small class="rf-err">Elige el rol del usuario.</small> }
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rf-step" [class.is-done]="pasos[4].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">3</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>key</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Acceso E Imagen</h2>
+              <p>Credenciales para entrar al sistema y su foto.</p>
+            </div>
+          </header>
+          <input type="text" autocomplete="username" tabindex="-1" aria-hidden="true" style="position:absolute;left:-10000px;opacity:0;width:1px;height:1px;">
+          <input type="password" autocomplete="new-password" tabindex="-1" aria-hidden="true" style="position:absolute;left:-10000px;opacity:0;width:1px;height:1px;">
+          <div class="row g-3">
+            @if (showInputsId) {
+              <div class="col-12 col-md-6">
+                <div class="rf-field" [class.is-invalid]="invalido('passwordHash')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>lock</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuPassword">Contraseña <b>*</b></label>
+                      <dx-text-box formControlName="passwordHash" id="usuPassword" placeholder="********" valueChangeEvent="input" name="new-password" (onFocusIn)="onPwdFocus()" (onFocusOut)="onPwdBlur()" (onInput)="onPwdInput($any($event.event))" [inputAttr]="{ autocomplete: 'new-password' }" [mode]="hidePass ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <button type="button" class="rf-eye" (mousedown)="$event.preventDefault()" (click)="hidePass = !hidePass" [attr.aria-label]="hidePass ? 'Mostrar Contraseña' : 'Ocultar Contraseña'"><mat-icon>{{ hidePass ? 'visibility' : 'visibility_off' }}</mat-icon></button>
+                  </div>
+
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="rf-field" [class.is-invalid]="invalido('confirmPassword')">
+                  <div class="rf-box">
+                    <span class="rf-box__ic"><mat-icon>lock_reset</mat-icon></span>
+                    <div class="rf-box__main">
+                      <label for="usuConfirm">Confirmar Contraseña <b>*</b></label>
+                      <dx-text-box formControlName="confirmPassword" id="usuConfirm" placeholder="********" valueChangeEvent="input" (onInput)="onConfirmInput($any($event.event))" (onFocusOut)="onConfirmBlur()" [inputAttr]="{ name: confirmName, autocomplete: 'new-password' }" [mode]="hideConfirm ? 'password' : 'text'" stylingMode="outlined"></dx-text-box>
+                    </div>
+                    <button type="button" class="rf-eye" (mousedown)="$event.preventDefault()" (click)="hideConfirm = !hideConfirm" [attr.aria-label]="hideConfirm ? 'Mostrar Contraseña' : 'Ocultar Contraseña'"><mat-icon>{{ hideConfirm ? 'visibility' : 'visibility_off' }}</mat-icon></button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="pw-panel" [class.is-ok]="fuerzaPwd === reglasPwd.length" [style.--pw]="colorPwd">
+                  <div class="pw-panel__top">
+                    <div class="pw-panel__shield"><mat-icon>{{ fuerzaPwd === reglasPwd.length ? 'verified_user' : 'shield' }}</mat-icon></div>
+                    <div class="pw-panel__txt">
+                      <small>Seguridad De La Contraseña</small>
+                      <strong>{{ nivelPwd }}</strong>
+                    </div>
+                    <span class="pw-panel__count">{{ fuerzaPwd }}/{{ reglasPwd.length }}</span>
+                  </div>
+                  <div class="pw-meter">
+                    @for (r of reglasPwd; track r.texto; let i = $index) { <span [class.is-on]="i < fuerzaPwd"></span> }
+                  </div>
+                  <ul class="pw-rules">
+                    @for (r of reglasPwd; track r.texto) {
+                      <li [class.is-ok]="r.ok">
+                        <span class="pw-rules__ic"><mat-icon>{{ r.ok ? 'check' : r.icono }}</mat-icon></span>
+                        {{ r.texto }}
+                      </li>
+                    }
+                    <li class="pw-rules__match" [class.is-ok]="pwdValue && confirmValue === pwdValue" [class.is-bad]="confirmValue && confirmValue !== pwdValue">
+                      <span class="pw-rules__ic"><mat-icon>{{ confirmValue && confirmValue !== pwdValue ? 'close' : (pwdValue && confirmValue === pwdValue ? 'check' : 'sync_lock') }}</mat-icon></span>
+                      {{ confirmValue && confirmValue !== pwdValue ? 'Las Contraseñas No Coinciden' : 'Ambas Contraseñas Coinciden' }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            } @else {
+              <div class="col-12">
+                <div class="rf-tip">
+                  <mat-icon>lock</mat-icon>
+                  <span>La contraseña no se cambia desde aquí. El usuario puede cambiarla desde <b>Mi Perfil</b>.</span>
+                </div>
+              </div>
+            }
+            <div class="col-12 uploader-wrap">
+              <label class="rf-label">Imagen De Perfil</label>
+              <div class="uploader-hero">
                             <div class="uploader" [class.dragging]="logoDragging" (dragover)="onLogoDragOver($event)"
                                 (dragleave)="onLogoDragLeave($event)" (drop)="onLogoDrop($event)">
                                 <div class="uploader__glow"></div>
@@ -199,94 +225,169 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                    <!-- Sección Permisos -->
-                    <!-- Sección Permisos -->
-                    <div class="perm-perms-section mt-5">
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <div>
-                                <h3 class="perm-perms-title mb-1">Permisos</h3>
-                                <p class="perm-perms-subtitle mb-0">
-                                    Revisa los módulos y los permisos disponibles para este usuario.
-                                </p>
-                            </div>
-                            <span class="badge rounded-pill perm-perms-badge">
-                                {{ listaModulos.length || 0 }} módulos
-                            </span>
-                        </div>
-
-                        <div class="perm-modules-scroll">
-                            <div class="row g-4">
-                                <div class="col-12 col-lg-4" *ngFor="let modulo of listaModulos">
-                                    <section class="perm-module-card h-100">
-                                        <header class="perm-module-card__head">
-                                            <div class="perm-module-card__icon">
-                                                <mat-icon aria-hidden="true">folder_shared</mat-icon>
-                                            </div>
-
-                                            <div class="perm-module-card__text">
-                                                <h4 class="perm-module-card__title mb-0">
-                                                    {{ modulo.nombre }}
-                                                </h4>
-                                                <p class="perm-module-card__desc mb-0">
-                                                    {{ modulo.descripcion || 'Sin descripción' }}
-                                                </p>
-                                            </div>
-
-                                            <div class="perm-module-card__bulk">
-                                                <span class="perm-module-card__bulk-label">Todos</span>
-                                                <label class="perm-module-card__bulk-toggle">
-                                                    <input type="checkbox" [checked]="isModuleFullyAssigned(modulo)"
-                                                        (change)="onModuleToggle(modulo, $event)" />
-                                                    <span class="perm-switch perm-switch--sm"></span>
-                                                </label>
-                                            </div>
-                                        </header>
-
-                                        <div class="perm-module-card__body">
-                                            <div class="perm-pill" *ngFor="let permiso of modulo.permisos"
-                                                [class.perm-pill--active]="permiso.asignado">
-                                                <div class="perm-pill__icon">
-                                                    <mat-icon aria-hidden="true">verified_user</mat-icon>
-                                                </div>
-
-                                                <div class="perm-pill__content">
-                                                    <span class="perm-pill__name">
-                                                        {{ permiso.nombre }}
-                                                    </span>
-                                                    <span class="perm-pill__desc">
-                                                        {{ permiso.descripcion || 'Sin descripción' }}
-                                                    </span>
-                                                </div>
-
-                                                <label class="perm-pill__toggle">
-                                                    <input type="checkbox" [checked]="permiso.asignado"
-                                                        (change)="onPermChange(modulo, permiso, $event)" />
-                                                    <span class="perm-switch"></span>
-                                                </label>
-                                            </div>
-
-                                            <div class="perm-module-card__empty text-muted"
-                                                *ngIf="!modulo.permisos || modulo.permisos.length === 0">
-                                                Sin permisos configurados para este módulo.
-                                            </div>
-                                        </div>
-                                    </section>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
+      <section class="rf-step rf-step--last" [class.is-done]="pasos[5].ok">
+        <div class="rf-step__rail" aria-hidden="true"><span class="rf-step__num">4</span></div>
+        <div class="rf-step__card">
+          <header class="rf-step__head">
+            <span class="rf-step__ic"><mat-icon>verified_user</mat-icon></span>
+            <div class="rf-step__titles">
+              <h2>Permisos</h2>
+              <p>Qué puede ver y hacer en el sistema.</p>
+            </div>
+          </header>
+          <div class="up" id="permisosUsuario">
+            <!-- Barra superior -->
+            <div class="up-bar">
+              <div class="up-bar__count">
+                <div class="up-ring" [style.--p]="pctPermisos"><span>{{ permisosSeleccionadosIds.length }}</span></div>
+                <div>
+                  <strong>{{ permisosSeleccionadosIds.length }} De {{ totalPermisos }} Permisos</strong>
+                  <small>{{ modulosConPermisos }} De {{ listaModulos.length || 0 }} Módulos Con Acceso</small>
                 </div>
-                <div class="d-flex flex-wrap gap-3 justify-content-start mt-4">
-                    <button class="button-success" role="button" (click)="submit()"><i
-                            class="fa fa-check"></i>&nbsp;&nbsp;{{submitButton}}</button>
-                    <button type="button" class="button-danger" (click)="regresar()"><i
-                            class="fa fa-times">&nbsp;&nbsp;</i>Cancelar</button>
-                </div>
-            </form>
-        </section>
+              </div>
+              <div class="up-bar__tools">
+                <label class="up-search">
+                  <mat-icon>search</mat-icon>
+                  <input type="text" [value]="filtroPermiso" (input)="filtroPermiso = $any($event.target).value" placeholder="Buscar Permiso…" aria-label="Buscar Permiso">
+                </label>
+                <button type="button" class="up-btn up-btn--all" (click)="marcarTodos(true)"><mat-icon>done_all</mat-icon><span>Todo</span></button>
+              </div>
+            </div>
+
+            <div class="up-body">
+              <!-- Módulos -->
+              <nav class="up-mods" aria-label="Módulos">
+                @for (m of listaModulos; track m.id ?? m.nombre) {
+                  <button type="button" class="up-mod" [class.is-active]="moduloSel === m" [class.is-full]="isModuleFullyAssigned(m)" (click)="moduloActivo = m">
+                    <span class="up-mod__ic"><mat-icon>{{ isModuleFullyAssigned(m) ? 'task_alt' : 'folder' }}</mat-icon></span>
+                    <span class="up-mod__txt">
+                      <strong>{{ m.nombre }}</strong>
+                      <span class="up-mod__bar"><i [style.width.%]="pctModulo(m)"></i></span>
+                    </span>
+                    <span class="up-mod__n">{{ asignadosModulo(m) }}/{{ m.permisos?.length || 0 }}</span>
+                  </button>
+                }
+              </nav>
+
+              <!-- Permisos del módulo -->
+              <section class="up-perms">
+                @if (moduloSel; as m) {
+                  <header class="up-perms__head">
+                    <div>
+                      <h3>{{ m.nombre }}</h3>
+                      <p>{{ m.descripcion || 'Sin Descripción' }}</p>
+                    </div>
+                    <button type="button" class="up-switch" [class.is-on]="isModuleFullyAssigned(m)" (click)="marcarModulo(m, !isModuleFullyAssigned(m))" [attr.aria-pressed]="isModuleFullyAssigned(m)">
+                      <span class="up-switch__track"><span class="up-switch__dot"></span></span>
+                      Todo El Módulo
+                    </button>
+                  </header>
+
+                  <div class="up-grid">
+                    @for (p of permisosVisibles(m); track p.id) {
+                      <button type="button" class="up-perm" [class.is-on]="p.asignado" (click)="marcarPermiso(m, p, !p.asignado)" [attr.aria-pressed]="!!p.asignado">
+                        <span class="up-perm__check"><mat-icon>{{ p.asignado ? 'check' : 'add' }}</mat-icon></span>
+                        <span class="up-perm__txt">
+                          <strong>{{ p.descripcion || p.nombre }}</strong>
+                        </span>
+                      </button>
+                    } @empty {
+                      <div class="up-empty"><mat-icon>search_off</mat-icon>{{ filtroPermiso ? 'Ningún Permiso Coincide Con La Búsqueda' : 'Este Módulo No Tiene Permisos' }}</div>
+                    }
+                  </div>
+                } @else {
+                  <div class="up-empty"><mat-icon>inventory_2</mat-icon>No Hay Módulos Disponibles</div>
+                }
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
+
+    <aside class="rf-summary">
+      <div class="rf-summary__card">
+        <header class="rf-summary__head">
+          <div class="rf-summary__brand">
+            @if (logoPreviewUrl || urlFotoPerfilRemota()) {
+              <img class="rf-summary__logo rf-summary__logo--img" [src]="logoPreviewUrl || urlFotoPerfilRemota()" alt="Foto De Perfil">
+            } @else {
+              <span class="rf-summary__logo"><mat-icon>person</mat-icon></span>
+            }
+            <div class="rf-summary__name">
+              <span class="rf-summary__eyebrow">Vista Previa Del Usuario</span>
+              <h3 [class.is-empty]="!(nombreCompleto)">{{ (nombreCompleto) || 'Usuario Sin Nombre' }}</h3>
+            </div>
+          </div>
+          <div class="rf-summary__status">
+            <span class="rf-chip" [class.rf-chip--ok]="pasosListos === pasos.length">
+              <mat-icon>{{ pasosListos === pasos.length ? 'verified' : 'edit_note' }}</mat-icon>
+              {{ pasosListos === pasos.length ? 'Listo' : 'En Captura' }}
+            </span>
+            <div class="rf-ring" [style.--p]="avance" [attr.aria-label]="'Captura ' + avance + '%'">
+              <span>{{ avance }}<small>%</small></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="rf-tiles">
+          <div class="rf-tile" [class.is-set]="val('userName')">
+            <span class="rf-tile__ic"><mat-icon>mail</mat-icon></span>
+            <small>Correo</small>
+            <strong>{{ val('userName') || 'Sin Correo' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="val('telefono')">
+            <span class="rf-tile__ic"><mat-icon>phone</mat-icon></span>
+            <small>Teléfono</small>
+            <strong>{{ val('telefono') || 'Sin Teléfono' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="nombreRol">
+            <span class="rf-tile__ic"><mat-icon>admin_panel_settings</mat-icon></span>
+            <small>Rol</small>
+            <strong>{{ nombreRol || 'Sin Rol' }}</strong>
+          </div>
+          <div class="rf-tile" [class.is-set]="permisosSeleccionadosIds.length">
+            <span class="rf-tile__ic"><mat-icon>verified_user</mat-icon></span>
+            <small>Permisos</small>
+            <strong>{{ permisosSeleccionadosIds.length }}</strong>
+          </div>
+        </div>
+
+        <div class="rf-progress">
+          <div class="rf-progress__top">
+            <span>Captura</span>
+            <strong>{{ pasosListos }} De {{ pasos.length }}</strong>
+          </div>
+          <div class="rf-segs">
+            @for (p of pasos; track p.texto) { <span [class.is-ok]="p.ok" [title]="p.texto"></span> }
+          </div>
+          @if (pasosListos < pasos.length) {
+            <div class="rf-pend">
+              @for (p of pasos; track p.texto) {
+                @if (!p.ok) { <span class="rf-pend__chip"><mat-icon>radio_button_unchecked</mat-icon>{{ p.texto }}</span> }
+              }
+            </div>
+          } @else {
+            <p class="rf-listo"><mat-icon>verified</mat-icon>Todo Listo Para Guardar</p>
+          }
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-btn rf-btn--save" [disabled]="loading">
+            <mat-icon>{{ loading ? 'hourglass_top' : 'check' }}</mat-icon>
+            {{ submitButton }}
+          </button>
+          <button type="button" class="rf-btn rf-btn--cancel" (click)="regresar()">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </form>
 </div>

@@ -1,4 +1,4 @@
-<div [@routeAnimation] class="card card--panel perm-wrapper">
+<div [@routeAnimation] class="card card--panel perm-wrapper rl">
   <header class="perm-head" role="region" aria-label="Sección: Permisos">
     <div class="perm-head__icon" aria-hidden="true">
       <mat-icon>lock</mat-icon>
@@ -8,7 +8,7 @@
       <h2>Permisos</h2>
     </div>
     <nav class="perm-head__crumbs" aria-label="Ruta">
-      <span class="crumb">Administración</span>
+      <span class="crumb">Gestión</span>
       <span class="sep">/</span>
       <span class="crumb active">Permisos</span>
     </nav>
@@ -17,11 +17,11 @@
     <div class="d-flex flex-wrap gap-10 justify-content-end w-100">
       <div *appHasPermission="'13'">
         <button (click)="agregarPermiso()" mat-flat-button class="bg-secondary">
-          <i class="fa fa-plus"></i> Agregar</button>
+          <mat-icon>add</mat-icon> Agregar</button>
       </div>
-      <button (click)="limpiarCampos()" mat-flat-button class="bg-success"><i class="fa fa-eraser"></i> Limpiar</button>
+      <button (click)="limpiarCampos()" mat-flat-button class="bg-success"><mat-icon>cleaning_services</mat-icon> Limpiar</button>
       <button (click)="toggleExpandGroups()" mat-flat-button class="bg-warn">
-        <i [class]="autoExpandAllGroups ? 'fa fa-expand' : 'fa fa-compress'" aria-hidden="true"></i>
+        <mat-icon>{{ autoExpandAllGroups ? 'unfold_less' : 'unfold_more' }}</mat-icon>
         {{ autoExpandAllGroups ? ' Contraer Grupos' : ' Expandir Grupos' }}
       </button>
     </div>
